@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ਸਕੈਮ ਜਾਂਚ AI 🤖 — ਤਸਵੀਰ ਪਾਓ, AI ਦੱਸੇ</title>
+
+  <!-- ✏️ ਬਦਲੋ 1: ਰੰਗ -->
+  <style>
+    body {
+      background-color: #1a1a2e;
+      color: white;
+      font-family: sans-serif;
+      text-align: center;
+      padding: 16px;
+    }
+    .card {
+      background-color: #16213e;
+      border-radius: 16px;
+      padding: 16px;
+      margin: 12px 0;
+    }
+    input, button {
+      font-size: 16px;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      width: 100%;
+      box-sizing: border-box;
+      margin: 6px 0;
+    }
+    button {
+      background-color: #e94560;
+      color: white;
+      font-weight: bold;
+    }
+    #preview {
+      max-width: 100%;
+      border-radius: 12px;
+      display: none;
+      margin: 10px auto;
+    }
+    #natija {
+      display: none;
+      white-space: pre-wrap;
+      text-align: left;
+      border-radius: 16px;
+      padding: 16px;
+      font-size: 17px;
+      line-height: 1.8;
+    }
+    .khatra { background-color: #7f1d1d; }
+    .shakki { background-color: #78350f; }
+    .theek  { background-color: #14532d; }
+    .pairo  { color: #94a3b8; font-size: 13px; }
+    #keyHal { color: #4ade80; }
+  </style>
+</head>
+<body>
+
+  <!-- ✏️ ਬਦਲੋ 2: ਸਿਰਨਾਵਾਂ ਤੇ ਸਲੋਗਨ -->
+  <h1>🛡️ ਸਕੈਮ ਜਾਂਚ AI</h1>
+  <p>ਸਕਰੀਨਸ਼ਾਟ ਪਾਓ — ਅਸਲੀ AI ਦੱਸੇਗਾ ਸਕੈਮ ਹੈ ਜਾਂ ਨਹੀਂ! 🤖</p>
+
+  <!-- ਚਾਵੀ — ਵਿਕਲਪਿਕ (ਆਮ ਲੋਕਾਂ ਨੂੰ ਲੋੜ ਨਹੀਂ) -->
+  <div class="card">
+    <h2>0️⃣ 🔐 ਚਾਵੀ (ਸਿਰਫ਼ ਜੇ ਆਪਣੀ ਪਾਉਣੀ ਹੋਵੇ)</h2>
+    <p>ਆਮ ਲੋਕਾਂ ਨੂੰ ਕੁਝ ਕਰਨ ਦੀ ਲੋੜ ਨਹੀਂ — ਐਪ ਆਪ ਚੱਲਦੀ ਹੈ! ✅</p>
+    <input type="password" id="apiKey" placeholder="ਆਪਣੀ AIza... ਚਾਵੀ (ਵਿਕਲਪਿਕ)">
+    <button onclick="keySaho()">🔑 ਆਪਣੀ ਚਾਵੀ ਸੇਵ ਕਰੋ</button>
+    <p id="keyHal"></p>
+  </div>
+
+  <div class="card">
+    <h2>1️⃣ ਤਸਵੀਰ/ਸਕਰੀਨਸ਼ਾਟ ਚੁਣੋ</h2>
+    <input type="file" id="tasveer" accept="image/*" onchange="tasveerDikhao()">
+    <img id="preview" alt="ਤੁਹਾਡੀ ਤਸਵੀਰ">
+  </div>
+
+  <div class="card">
+    <h2>2️⃣ AI ਤੋਂ ਪੁੱਛੋ</h2>
+    <button onclick="AIKholo()">🤖 ਸਕੈਮ ਦੀ ਜਾਂਚ ਕਰੋ</button>
+    <p id="intezar" style="display:none;">AI ਸੋਚ ਰਿਹਾ ਹੈ... 🤔</p>
+  </div>
+
+  <div id="natija"></div>
+
+  <p class="pairo">AI ਗ਼ਲਤ ਵੀ ਕਹਿ ਸਕਦਾ ਹੈ — ਅਕੱਲ ਜ਼ਰੂਰ ਵਰਤੋ! 🧠<br>ਬਣਾਇਆ: ਲਖਵਿੰਦਰ ✍️ | v2.4</p>
+
+<script>
+  // v2.4 FINAL — ਦੋ AI ਮਾਡਲ + 3 ਕੋਸ਼ਿਸ਼ਾਂ + ਬਿਲਟ-ਇਨ ਚਾਵੀ
+
+  // ✏️ ਬਦਲੋ 3 (ਸਭ ਤੋਂ ਜ਼ਰੂਰੀ!): ਇੱਥੇ ਆਪਣੀ ਚਾਵੀ ਪਾਓ
+  // ਇਹ ਚਾਵੀ ਸਭ ਤੋਂ ਆਪ ਵਰਤੀ ਜਾਵੇਗੀ — ਲੋਕਾਂ ਨੂੰ ਕੁਝ ਨਹੀਂ ਕਰਨਾ!
+  const MERI_KEY = "APNI_KEY_IHAN_PAO";
+
+  // ਆਪਣੀ ਵਾਲੀ ਚਾਵੀ (ਜੇ ਕੋਈ Step 0 ਵਿੱਚ ਪਾਏ) — ਤਿਜੋਰੀ ਵਿੱਚ ਸੇਵ
+  function keyLoad() {
+    var k = localStorage.getItem("gemini_key");
+    if (k) {
+      document.getElementById("apiKey").value = k;
+      document.getElementById("keyHal").innerHTML = "✅ ਤੁਹਾਡੀ ਆਪਣੀ ਚਾਵੀ ਸੇਵ ਹੈ!";
+    }
+  }
+  function keySaho() {
+    var k = document.getElementById("apiKey").value.trim();
+    if (k.length < 10) {
+      alert("Chavi theek laggi nahi! AIza... wali chavi paste karo.");
+      return;
+    }
+    localStorage.setItem("gemini_key", k);
+    document.getElementById("keyHal").innerHTML = "✅ ਚਾਵੀ ਸੇਵ ਹੋ ਗਈ!";
+  }
+  keyLoad();
+
+  // ਤਸਵੀਰ ਦਿਖਾਓ
+  function tasveerDikhao() {
+    var f = document.getElementById("tasveer").files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function(e) {
+      var img = document.getElementById("preview");
+      img.src = e.target.result;
+      img.style.display = "block";
+    };
+    r.readAsDataURL(f);
+  }
+
+  // ਜਾਂਚ ਸ਼ੁਰੂ!
+  function AIKholo() {
+    // ਪਹਿਲਾਂ ਆਪਣੀ ਚਾਵੀ (ਜੇ ਹੋਵੇ), ਨਹੀਂ ਤਾਂ ਮੇਰੀ ਬਿਲਟ-ਇਨ ਚਾਵੀ!
+    var API_KEY = localStorage.getItem("gemini_key") || MERI_KEY;
+    if (!API_KEY || API_KEY.indexOf("IHAN") > -1) {
+      alert("Chavi nahi mili! Code vich MERI_KEY wali line vich apni key bhro.");
+      return;
+    }
+    var f = document.getElementById("tasveer").files[0];
+    if (!f) {
+      alert("Pehle screenshot ya tasveer chuno!");
+      return;
+    }
+
+    var r = new FileReader();
+    r.onload = function(e) {
+      var dataURL = e.target.result;
+      var base64 = dataURL.split(",")[1];
+      var mime = dataURL.split(",")[0].split(":")[1].split(";")[0];
+      AIKholo2(base64, mime, API_KEY, 0);
+    };
+    r.readAsDataURL(f);
+  }
+
+  // koshish = kitni vaar dubara koshish kar chuke haan (0, 1, 2)
+  function AIKholo2(base64, mime, API_KEY, koshish) {
+    document.getElementById("intezar").style.display = "block";
+    document.getElementById("natija").style.display = "none";
+
+    // 🔄 ਪਹਿਲੀ ਵਾਰੀ ਵੱਡਾ AI (Flash) — ਭੀੜ ਤੇ ਹਲਕਾ AI (Lite)!
+    var model = (koshish === 0) ? "gemini-flash-latest" : "gemini-flash-lite-latest";
+
+    // ✏️ ਬਦਲੋ 4: AI ਦਾ ਸਵਾਲ (ਭਾਸ਼ਾ ਵੀ ਇੱਥੋਂ ਬਦਲੋ)
+    var sawal = "ਇਹ ਇੱਕ ਸੁਨੇਹੇ/ਈਮੇਲ/ਚੈਟ ਦੀ ਸਕਰੀਨਸ਼ਾਟ ਹੈ। ਦੱਸੋ: (1) ਪਹਿਲੀ ਲਾਈਨ ਵਿੱਚ ਸਿਰਫ਼ ਇਹ ਲਿਖੋ — ਜੇ ਸਕੈਮ ਹੈ ਤਾਂ 🚨 ਸਕੈਮ, ਜੇ ਸ਼ੱਕੀ ਹੈ ਤਾਂ ⚠️ ਸ਼ੱਕੀ, ਜੇ ਠੀਕ ਹੈ ਤਾਂ ✅ ਠੀਕ। (2) ਫਿਰ 2-3 ਲਾਈਨਾਂ ਵਿੱਚ ਕਾਰਨ ਦੱਸੋ। (3) ਫਿਰ ਇੱਕ ਸਲਾਹ ਦਿਓ ਕਿ ਕੀ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ। ਸਿਰਫ਼ ਸਧਾਰਨ ਪੰਜਾਬੀ ਵਿੱਚ ਲਿਖੋ। ਤਾਰੇ/ਸਟਾਰ (*) ਦੀ ਵਰਤੋਂ ਨਾ ਕਰੋ।";
+
+    fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": API_KEY
+      },
+      body: JSON.stringify({
+        contents: [{
+          parts: [
+            { inline_data: { mime_type: mime, data: base64 } },
+            { text: sawal }
+          ]
+        }]
+      })
+    })
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+      document.getElementById("intezar").style.display = "none";
+      if (data.error) {
+        var gal = data.error.message;
+
+        // ਜੇ AI ਰੁਝਿਆ ਹੋਵੇ — 20 ਸਕਿੰਟ ਬਾਅਦ ਆਪ ਦੁਬਾਰਾ (ਹਲਕੇ ਮਾਡਲ ਨਾਲ)! ਵੱਧ ਤੋਂ ਵੱਧ 2 ਵਾਰੀ
+        var busy = (gal.indexOf("high demand") > -1 || gal.indexOf("overloaded") > -1 || gal.indexOf("503") > -1);
+        if (busy && koshish < 2) {
+          var agla = (koshish === 0) ? "ਹਲਕੇ AI 'ਤੇ ਜਾ ਰਹੇ ਹਾਂ..." : "ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰ ਰਹੇ ਹਾਂ...";
+          dikhao("⏳ AI ਰੁਝਿਆ ਹੈ — " + agla + " (" + (koshish + 1) + "/2) 🔄", "shakki");
+          setTimeout(function() {
+            AIKholo2(base64, mime, API_KEY, koshish + 1);
+          }, 20000);
+          return;
+        }
+        if (busy) {
+          gal = "ਦੋਵੇਂ AI ਰੁਝੇ ਹੋਏ ਹਨ 😅 — 10-15 ਮਿੰਟ ਬਾਅਦ ਦੁਬਾਰਾ ਦਬਾਓ (ਰਾਤ/ਦੁਪਹਿਰ ਤੁਰੰਤ ਚੱਲਦਾ ਹੈ)!";
+        }
+        if (gal.indexOf("quota") > -1 || gal.indexOf("429") > -1) {
+          gal = "ਅੱਜ ਦੀ ਮੁਫ਼ਤ ਲਿਮਟ ਪੂਰੀ ਹੋ ਗਈ 😅 — ਆਪਣੀ ਮੁਫ਼ਤ ਚਾਵੀ Step 0 ਵਿੱਚ ਪਾਓ (2 ਮਿੰਟ)!";
+        }
+        dikhao("⚠️ ਗ਼ਲਤੀ: " + gal, "shakki");
+        return;
+      }
+      var jawab = data.candidates[0].content.parts[0].text;
+      var rang = "shakki";
+      if (jawab.indexOf("🚨") > -1) rang = "khatra";
+      else if (jawab.indexOf("✅") > -1) rang = "theek";
+      dikhao(jawab, rang);
+    })
+    .catch(function() {
+      document.getElementById("intezar").style.display = "none";
+      dikhao("⚠️ ਕੁਝ ਗ਼ਲਤ ਹੋ ਗਿਆ — ਇੰਟਰਨੈੱਟ ਚੈੱਕ ਕਰੋ!", "shakki");
+    });
+  }
+
+  function dikhao(payem, rang) {
+    var n = document.getElementById("natija");
+    n.className = rang;
+    payem = payem.replace(/\*\*(.*?)\*\*/g, "<b>$1</b>").replace(/\*/g, "");
+    n.innerHTML = payem;
+    n.style.display = "block";
+  }
+</script>
+</body>
+</html>
