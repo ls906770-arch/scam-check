@@ -3,246 +3,236 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ਸਕੈਮ ਜਾਂਚ 🛡️ — ਲੋਕਾਂ ਦੀ ਮਦਦਗਾਰ ਐਪ</title>
+  <title>ਸਕੈਮ ਜਾਂਚ 🛡️ v2</title>
 
   <!-- ✏️ ਬਦਲੋ 1: ਰੰਗ -->
   <style>
     body {
-      background-color: #0c4a6e;
+      background-color: #1a1a2e;
       color: white;
       font-family: sans-serif;
       text-align: center;
       padding: 16px;
     }
     .card {
-      background-color: #312e81;
-      border-radius: 18px;
-      padding: 20px;
-      margin: 12px auto;
-      max-width: 440px;
-      text-align: left;
-    }
-    h1 { color: #ff6600; font-size: 32px; margin-bottom: 4px; text-align: center; }
-    h2 { color: #fbbf24; font-size: 20px; }
-    h3 { color: #fbbf24; font-size: 17px; margin-top: 14px; }
-    p { font-size: 16px; line-height: 1.7; text-align: center; }
-    textarea {
-      width: 100%;
-      min-height: 130px;
-      border-radius: 14px;
-      border: 3px solid #4f46e5;
-      padding: 14px;
-      font-size: 16px;
-      background: white;
-      color: #1f2937;
-    }
-    button {
-      background-color: #4f46e5;
-      color: white;
-      padding: 14px 22px;
-      margin: 7px 4px;
-      border: none;
-      border-radius: 12px;
-      font-size: 16px;
-      font-weight: bold;
-    }
-    .btn-chota { padding: 10px 16px; font-size: 14px; background-color: #6d28d9; }
-    .btn-jaanch { background-color: #16a34a; font-size: 18px; width: 100%; }
-    .patti-bg {
-      background: #e5e7eb;
-      border-radius: 999px;
-      height: 20px;
-      overflow: hidden;
-      margin: 10px 0;
-    }
-    .patti {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      transition: width 0.8s ease;
-    }
-    .verdict {
-      text-align: center;
+      background-color: #16213e;
+      border-radius: 16px;
       padding: 16px;
-      border-radius: 14px;
-      font-size: 21px;
-      font-weight: bold;
       margin: 12px 0;
     }
-    .khatra { background: #fee2e2; color: #b91c1c; }
-    .shakki { background: #fef3c7; color: #b45309; }
-    .theek { background: #dcfce7; color: #15803d; }
-    ul { padding-left: 22px; }
-    li {
-      font-size: 15.5px;
-      line-height: 1.6;
-      margin: 8px 0;
+    textarea {
+      width: 100%;
+      height: 150px;
+      border-radius: 12px;
+      border: none;
+      padding: 12px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    button {
+      font-size: 16px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: none;
+      margin: 6px 3px;
+      font-weight: bold;
+      color: white;
+    }
+    .check { background-color: #16a34a; width: 100%; box-sizing: border-box; }
+    .namuna { background-color: #7c3aed; font-size: 14px; padding: 10px 14px; }
+    #natija {
+      display: none;
+      border-radius: 16px;
+      padding: 18px;
+      margin: 12px 0;
+      text-align: left;
+      font-size: 17px;
+      line-height: 1.8;
+    }
+    .khatra { background-color: #7f1d1d; }
+    .shakki { background-color: #78350f; }
+    .theek  { background-color: #14532d; }
+    .wajah  {
       background: rgba(255,255,255,0.1);
       border-radius: 10px;
-      padding: 9px 12px;
-      list-style: none;
+      padding: 10px 12px;
+      margin: 10px 0;
+      font-size: 15px;
     }
-    .score-text { text-align: center; font-size: 16px; margin: 6px 0; }
-    .disclaimer {
-      background: rgba(255,255,255,0.12);
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 13.5px;
-      line-height: 1.7;
-    }
+    .pairo { color: #94a3b8; font-size: 13px; }
   </style>
 </head>
 <body>
 
-  <!-- ✏️ ਬਦਲੋ 2: ਸਿਰਲੇਖ ਤੇ ਸੁਨੇਹਾ -->
-  <h1>🛡️ ਸਕੈਮ ਜਾਂਚ</h1>
-  <p>ਸ਼ੱਕੀ ਸੁਨੇਹਾ ਪਾਓ — ਪਤਾ ਲਗਾਓ ਇਹ <b>ਸੱਚ</b> ਹੈ ਜਾਂ <b>ਠਗੀ</b>!<br>ਲੋਕਾਂ ਨੂੰ ਬਚਾਓ — ਆਪਣੇ ਪਰਿਵਾਰ ਨੂੰ ਵੀ ਦਿਖਾਓ। 💪</p>
+  <!-- ✏️ ਬਦਲੋ 2: ਸਿਰਨਾਵਾਂ ਤੇ ਸਲੋਗਨ -->
+  <h1>🛡️ ਸਕੈਮ ਜਾਂਚ v2</h1>
+  <p>ਸੁਨੇਹਾ ਪਾਓ — ਪਤਾ ਲਗਾਓ ਇਹ ਸਕੈਮ ਹੈ ਜਾਂ ਨਹੀਂ!<br>ਲੋਕਾਂ ਨੂੰ ਬਚਾਓ — ਆਪਣੇ ਪਰਿਵਾਰ ਨੂੰ ਵੀ ਦਿਖਾਓ! 💪</p>
 
-  <textarea id="sandeshBox" placeholder="ਇੱਥੇ ਸ਼ੱਕੀ ਸੁਨੇਹਾ/ਈਮੇਲ/ਮੈਸਜ ਪੇਸਟ ਕਰੋ..."></textarea>
-
-  <button class="btn-jaanch" onclick="jaanchKaro()">ਜਾਂਚ ਕਰੋ 🔍</button>
-  <br>
-  <button class="btn-chota" onclick="namoona1()">🚨 ਨਮੂਨਾ: ਠਗੀ ਵਾਲਾ ਸੁਨੇਹਾ</button>
-  <button class="btn-chota" onclick="namoona2()">✅ ਨਮੂਨਾ: ਆਮ ਸੁਨੇਹਾ</button>
-
-  <div class="card" id="resultBox" style="display:none">
-    <div class="verdict" id="verdict">...</div>
-    <div class="patti-bg"><div class="patti" id="patti"></div></div>
-    <div class="score-text" id="scoreText"></div>
-
-    <h3>🚩 ਮਿਲੇ ਸੰਕੇਤ</h3>
-    <ul id="flagsList"></ul>
-
-    <h3>✅ ਤੁਹਾਨੂੰ ਕੀ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ</h3>
-    <ul id="sallahList"></ul>
+  <div class="card">
+    <textarea id="payem" placeholder="ਇੱਥੇ ਸ਼ੱਕੀ ਸੁਨੇਹਾ ਪੇਸਟ ਕਰੋ..."></textarea>
+    <button class="check" onclick="janch()">ਜਾਂਚ ਕਰੋ 🔍</button>
+    <button class="namuna" onclick="namuna('scam')">🚨 ਨਮੂਨਾ: ਖ਼ਤਰਾ ਵਾਲਾ ਸੁਨੇਹਾ</button>
+    <button class="namuna" onclick="namuna('safe')">✅ ਨਮੂਨਾ: ਅਸਲ ਸੁਨੇਹਾ</button>
   </div>
 
-  
+  <div id="natija"></div>
 
-  <script>
-    // ✏️ ਬਦਲੋ 3: ਸਕੈਮ ਦੇ ਸ਼ਬਦਾਂ ਦੀ ਸੂਚੀ — ਨਵੇਂ ਸ਼ਬਦ ਜੋੜੋ!
-    // shabd = ਲੱਭਣ ਵਾਲਾ ਸ਼ਬਦ | anka = ਖ਼ਤਰੇ ਦੇ ਅੰਕ | kyon = ਕਿਉਂ ਸ਼ੱਕੀ
-    var shikari = [
-      { shabd: "OTP", anka: 25, kyon: "OTP ਕਦੇ ਵੀ ਕਿਸੇ ਨੂੰ ਨਾ ਦਿਓ — ਇਹ ਖਾਤੇ ਦੀ ਕੁੰਜੀ ਹੈ!" },
-      { shabd: "ਲਾਟਰੀ", anka: 25, kyon: "ਲਾਟਰੀ ਦਾ ਝਾਂਸਾ — ਸਭ ਤੋਂ ਪੁਰਾਣੀ ਠਗੀ" },
-      { shabd: "lottery", anka: 25, kyon: "ਲਾਟਰੀ ਦਾ ਝਾਂਸਾ" },
-      { shabd: "winner", anka: 15, kyon: "ਅਣਜਾਣ 'ਜਿੱਤ' — ਕੋਈ ਤੁਹਾਨੂੰ ਫ਼ਸਾਉਣਾ ਚਾਹੁੰਦਾ ਹੈ" },
-      { shabd: "ਇਨਾਮ", anka: 15, kyon: "ਇਨਾਮ ਦਾ ਲਾਲਚ" },
-      { shabd: "ਪੈਸੇ ਭੇਜੋ", anka: 30, kyon: "ਪੈਸੇ ਭੇਜਣ ਦੀ ਮੰਗ — ਸਭ ਤੋਂ ਵੱਡਾ ਖ਼ਤਰਾ!" },
-      { shabd: "send money", anka: 30, kyon: "ਪੈਸੇ ਭੇਜਣ ਦੀ ਮੰਗ — ਸਭ ਤੋਂ ਵੱਡਾ ਖ਼ਤਰਾ!" },
-      { shabd: "ਰੁਪਏ", anka: 12, kyon: "ਪੈਸਿਆਂ ਦੀ ਗੱਲ ਹੋ ਰਹੀ ਹੈ — ਸਾਵਧਾਨ" },
-      { shabd: "KYC", anka: 20, kyon: "KYC ਦੇ ਬਹਾਨੇ ਡੇਟਾ ਜਾਂ ਪੈਸੇ ਚੁੱਕਣਾ — ਮਸ਼ਹੂਰ ਠਗੀ" },
-      { shabd: "ਬੰਦ ਕਰ ਦਿੱਤਾ", anka: 18, kyon: "ਅਕਾਊਂਟ ਬੰਦ ਕਰਨ ਦਾ ਡਰ ਦਿਖਾ ਕੇ ਜਲਦਬਾਜ਼ੀ" },
-      { shabd: "ਜਲਦੀ ਕਰੋ", anka: 12, kyon: "ਜਲਦਬਾਜ਼ੀ ਦਾ ਦਬਾਅ — ਸੋਚਣ ਦਾ ਸਮਾਂ ਨਾ ਦੇਣਾ" },
-      { shabd: "click", anka: 15, kyon: "ਲਿੰਕ 'ਤੇ ਦਬਾਉਣ ਲਈ ਕਿਹਾ ਜਾ ਰਿਹਾ ਹੈ" },
-      { shabd: "http", anka: 10, kyon: "ਸੁਨੇਹੇ ਵਿੱਚ ਲਿੰਕ ਹੈ — ਬਿਨਾਂ ਸੋਚੇ ਨਾ ਦਬਾਓ" },
-      { shabd: "ਨੌਕਰੀ", anka: 12, kyon: "ਨੌਕਰੀ ਦਾ ਝਾਂਸਾ — ਅੱਗੇ ਪੈਸੇ ਮੰਗ ਸਕਦੇ ਹਨ" },
-      { shabd: "loan", anka: 12, kyon: "ਲੋਨ ਦਾ ਲਾਲਚ" },
-      { shabd: "double", anka: 18, kyon: "ਪੈਸੇ ਡਬਲ ਕਰਨ ਦਾ ਝਾਂਸਾ — ਅਸੰਭਵ ਗੱਲ!" }
-    ];
+  <p class="pairo">AI ਨਹੀਂ — ਸ਼ਬਦਾਂ ਦੀ ਸਮਝ! 🧠 ਫਿਰ ਵੀ ਅਕੱਲ ਜ਼ਰੂਰ ਵਰਤੋ!<br>ਬਣਾਇਆ: ਲਖਵਿੰਦਰ ✍️ | v2.0</p>
 
-    // ✏️ ਬਦਲੋ 4: ਸਲਾਹ ਦੇ ਸੁਨੇਹੇ
-    var sallahKhatra = [
-      "🚫 ਕੋਈ ਵੀ ਪੈਸਾ, OTP, ਪਾਸਵਰਡ ਜਾਂ ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਨਾ ਭੇਜੋ",
-      "🚫 ਲਿੰਕ 'ਤੇ ਕਲਿੱਕ ਨਾ ਕਰੋ ਤੇ ਕੋਈ ਫਾਈਲ ਡਾਊਨਲੋਡ ਨਾ ਕਰੋ",
-      "📞 ਕੰਪਨੀ/ਬੈਂਕ ਨੂੰ ਆਪਣੇ ਪੱਧਰ 'ਤੇ ਫ਼ੋਨ ਕਰਕੇ ਪੁਸ਼ਟੀ ਕਰੋ",
-      "👮 ਸਾਈਬਰ ਕ੍ਰਾਈਮ ਹੈਲਪਲਾਈਨ ਨੂੰ ਰਿਪੋਰਟ ਕਰੋ"
-    ];
-    var sallahShakki = [
-      "🔍 ਭੇਜਣ ਵਾਲੇ ਦਾ ਨੰਬਰ/ਪਤਾ ਦੀ ਪੜਚੋਲ ਕਰੋ",
-      "🕐 ਕੋਈ ਵੀ ਫ਼ੈਸਲਾ ਜਲਦਬਾਜ਼ੀ ਵਿੱਚ ਨਾ ਲਓ",
-      "👨‍👩‍👧 ਕਿਸੇ ਭਰੋਸੇਮੰਦ ਵਿਅਕਤੀ ਨਾਲ ਗੱਲ ਕਰੋ"
-    ];
-    var sallahTheek = [
-      "✅ ਲੱਗਦਾ ਤਾਂ ਠੀਕ ਹੈ — ਫਿਰ ਵੀ ਪਾਸਵਰਡ/OTP ਕਦੇ ਨਾ ਦਿਓ",
-      "🔐 ਅਜਿਹੇ ਲਿੰਕ ਤੋਂ ਬਚੋ ਜੋ ਲਾਗਇਨ ਮੰਗਣ",
-      "🧠 ਹਰ ਸੁਨੇਹੇ ਨੂੰ ਇਸੇ ਤਰ੍ਹਾਂ ਪਰਖਦੇ ਰਹੋ — ਤੁਸੀਂ ਸਿਆਣੇ ਹੋ!"
-    ];
+<script>
+  // ✏️ ਬਦਲੋ 3 (ਸਭ ਤੋਂ ਮਜ਼ੇਦਾਰ!): ਸ਼ਬਦਾਂ ਦੀ ਸੂਚੀ!
+  // ਨਵਾਂ ਸਕੈਮ-ਸ਼ਬਦ ਸੁਣਣ ਤੇ? ਇੱਥੇ ਪਾ ਦਿਓ — { shabd, anka, kyon }
+  var NISANA = [
+    { shabd:"otp", anka:15, kyon:"OTP ਮੰਗਿਆ — OTP ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ!" },
+    { shabd:"one time", anka:15, kyon:"OTP ਦੀ ਗੱਲ — ਧੋਖਾਧੜੀ ਦਾ ਤਰੀਕਾ!" },
+    { shabd:"ਪਾਸਕੋਡ", anka:15, kyon:"ਪਾਸਕੋਡ ਮੰਗਿਆ!" },
+    { shabd:"ਪਾਸਵਰਡ", anka:15, kyon:"ਪਾਸਵਰਡ ਮੰਗਿਆ!" },
+    { shabd:"password", anka:15, kyon:"ਪਾਸਵਰਡ ਮੰਗਿਆ!" },
+    { shabd:"pin", anka:12, kyon:"PIN ਦੀ ਗੱਲ!" },
+    { shabd:"cvv", anka:15, kyon:"CVV ਮੰਗਿਆ — ਕਦੇ ਨਾ ਦੱਸੋ!" },
+    { shabd:"ਲਾਟਰੀ", anka:15, kyon:"ਲਾਟਰੀ ਦਾ ਲਾਲਚ!" },
+    { shabd:"lottery", anka:15, kyon:"ਲਾਟਰੀ ਦਾ ਲਾਲਚ!" },
+    { shabd:"winner", anka:12, kyon:"'ਤੁਸੀਂ ਜਿੱਤੇ' — ਕਲਾਸਿਕ ਸਕੈਮ!" },
+    { shabd:"ਜਿੱਤ", anka:10, kyon:"ਜਿੱਤਣ ਦਾ ਲਾਲਚ!" },
+    { shabd:"ਇਨਾਮ", anka:12, kyon:"ਇਨਾਮ ਦਾ ਲਾਲਚ!" },
+    { shabd:"prize", anka:12, kyon:"ਇਨਾਮ ਦਾ ਲਾਲਚ!" },
+    { shabd:"lucky", anka:10, kyon:"'ਲੱਕੀ' ਦਾ ਝਾਂਸਾ!" },
+    { shabd:"congrat", anka:10, kyon:"ਵਧਾਈ ਦਾ ਢੋਂਗ!" },
+    { shabd:"kyc", anka:15, kyon:"KYC ਦਾ ਡਰ — ਬੈਂਕ ਕਦੇ KYC ਲਈ ਸੁਨੇਹਾ ਨਹੀਂ ਭੇਜਦੀ!" },
+    { shabd:"ਆਧਾਰ", anka:12, kyon:"ਆਧਾਰ ਦੀ ਗੱਲ!" },
+    { shabd:"aadhaar", anka:12, kyon:"ਆਧਾਰ ਦੀ ਗੱਲ!" },
+    { shabd:"aadhar", anka:12, kyon:"ਆਧਾਰ ਦੀ ਗੱਲ!" },
+    { shabd:"pan card", anka:12, kyon:"PAN card ਦੀ ਗੱਲ!" },
+    { shabd:"ਬੈਂਕ", anka:8, kyon:"ਬੈਂਕ ਦੀ ਗੱਲ!" },
+    { shabd:"bank", anka:8, kyon:"ਬੈਂਕ ਦੀ ਗੱਲ!" },
+    { shabd:"ਅਕਾਊਂਟ", anka:8, kyon:"ਅਕਾਊਂਟ ਦੀ ਗੱਲ!" },
+    { shabd:"account", anka:8, kyon:"ਅਕਾਊਂਟ ਦੀ ਗੱਲ!" },
+    { shabd:"debit", anka:10, kyon:"ਕਾਰਡ ਦੀ ਗੱਲ!" },
+    { shabd:"credit", anka:10, kyon:"ਕਾਰਡ ਦੀ ਗੱਲ!" },
+    { shabd:"upi", anka:10, kyon:"UPI ਦੀ ਗੱਲ!" },
+    { shabd:"paytm", anka:8, kyon:"ਪੇਮੈਂਟ ਐਪ ਦੀ ਗੱਲ!" },
+    { shabd:"whatsapp", anka:6, kyon:"WhatsApp 'ਤੇ ਸ਼ੱਕੀ ਧੰਦਾ!" },
+    { shabd:"ਤੁਰੰਤ", anka:8, kyon:"ਜਲਦਬਾਜ਼ੀ ਦਾ ਡਰ!" },
+    { shabd:"ਜਲਦੀ", anka:8, kyon:"ਜਲਦਬਾਜ਼ੀ ਦਾ ਡਰ!" },
+    { shabd:"jaldi", anka:8, kyon:"ਜਲਦਬਾਜ਼ੀ ਦਾ ਡਰ!" },
+    { shabd:"turant", anka:8, kyon:"ਜਲਦਬਾਜ਼ੀ ਦਾ ਡਰ!" },
+    { shabd:"24", anka:8, kyon:"'24 ਘੰਟੇ' ਦਾ ਡਰ!" },
+    { shabd:"ਬੰਦ", anka:10, kyon:"ਅਕਾਊਂਟ ਬੰਦ ਕਰਨ ਦੀ ਧਮਕੀ!" },
+    { shabd:"block", anka:10, kyon:"ਬਲਾਕ ਕਰਨ ਦੀ ਧਮਕੀ!" },
+    { shabd:"ਸਸਪੈਂਡ", anka:10, kyon:"ਸਸਪੈਂਡ ਕਰਨ ਦੀ ਧਮਕੀ!" },
+    { shabd:"fir", anka:10, kyon:"FIR ਦੀ ਧਮਕੀ!" },
+    { shabd:"f.i.r", anka:12, kyon:"FIR ਦੀ ਧਮਕੀ!" },
+    { shabd:"ਗਿਰਫ਼ਤ", anka:12, kyon:"ਗਿਰਫ਼ਤੀ ਦੀ ਧਮਕੀ!" },
+    { shabd:"ਰੁਪਏ", anka:8, kyon:"ਪੈਸਿਆਂ ਦੀ ਗੱਲ!" },
+    { shabd:"rupee", anka:8, kyon:"ਪੈਸਿਆਂ ਦੀ ਗੱਲ!" },
+    { shabd:"₹", anka:8, kyon:"ਪੈਸਿਆਂ ਦੀ ਗੱਲ!" },
+    { shabd:"ਲੱਖ", anka:8, kyon:"ਵੱਡੀ ਰਕਮ ਦਾ ਲਾਲਚ!" },
+    { shabd:"lakh", anka:8, kyon:"ਵੱਡੀ ਰਕਮ ਦਾ ਲਾਲਚ!" },
+    { shabd:"ਕਰੋੜ", anka:8, kyon:"ਵੱਡੀ ਰਕਮ ਦਾ ਲਾਲਚ!" },
+    { shabd:"crore", anka:8, kyon:"ਵੱਡੀ ਰਕਮ ਦਾ ਲਾਲਚ!" },
+    { shabd:"click", anka:10, kyon:"ਲਿੰਕ 'ਤੇ ਕਲਿੱਕ ਕਰਵਾਉਣਾ!" },
+    { shabd:"ਕਲਿੱਕ", anka:10, kyon:"ਲਿੰਕ 'ਤੇ ਕਲਿੱਕ ਕਰਵਾਉਣਾ!" },
+    { shabd:"link", anka:8, kyon:"ਸ਼ੱਕੀ ਲਿੰਕ!" },
+    { shabd:"ਲਿੰਕ", anka:8, kyon:"ਸ਼ੱਕੀ ਲਿੰਕ!" },
+    { shabd:"http", anka:8, kyon:"ਵੈੱਬ ਲਿੰਕ!" },
+    { shabd:"www", anka:8, kyon:"ਵੈੱਬ ਲਿੰਕ!" },
+    { shabd:".com", anka:6, kyon:"ਵੈੱਬ ਲਿੰਕ!" },
+    { shabd:".in", anka:6, kyon:"ਵੈੱਬ ਲਿੰਕ!" },
+    { shabd:"download", anka:8, kyon:"ਕੁਝ ਡਾਊਨਲੋਡ ਕਰਵਾਉਣਾ!" },
+    { shabd:"ਲੋਨ", anka:10, kyon:"ਲੋਨ ਦਾ ਲਾਲਚ!" },
+    { shabd:"loan", anka:10, kyon:"ਲੋਨ ਦਾ ਲਾਲਚ!" },
+    { shabd:"ਨੌਕਰੀ", anka:8, kyon:"ਨੌਕਰੀ ਦਾ ਲਾਲਚ!" },
+    { shabd:"job", anka:8, kyon:"ਨੌਕਰੀ ਦਾ ਲਾਲਚ!" },
+    { shabd:"ਕਮਾਓ", anka:10, kyon:"ਘਰ ਬੈਠੇ ਕਮਾਈ ਦਾ ਝਾਂਸਾ!" },
+    { shabd:"earn", anka:10, kyon:"ਕਮਾਈ ਦਾ ਝਾਂਸਾ!" },
+    { shabd:"double", anka:10, kyon:"'ਪੈਸੇ ਡਬਲ' ਦਾ ਝਾਂਸਾ!" },
+    { shabd:"bitcoin", anka:10, kyon:"ਕ੍ਰਿਪਟੋ ਦਾ ਝਾਂਸਾ!" },
+    { shabd:"crypto", anka:10, kyon:"ਕ੍ਰਿਪਟੋ ਦਾ ਝਾਂਸਾ!" },
+    { shabd:"share karo", anka:10, kyon:"ਸ਼ੇਅਰ/ਫਾਰਵਰਡ ਕਰਵਾਉਣਾ!" },
+    { shabd:"ਸ਼ੇਅਰ ਕਰੋ", anka:10, kyon:"ਸ਼ੇਅਰ/ਫਾਰਵਰਡ ਕਰਵਾਉਣਾ!" },
+    { shabd:"ਭੇਜੋ", anka:8, kyon:"ਜਾਣਕਾਰੀ ਭੇਜਣ ਲਈ ਕਿਹਾ!" },
+    { shabd:"bhejo", anka:8, kyon:"ਜਾਣਕਾਰੀ ਭੇਜਣ ਲਈ ਕਿਹਾ!" },
+    { shabd:"send karo", anka:8, kyon:"ਜਾਣਕਾਰੀ ਭੇਜਣ ਲਈ ਕਿਹਾ!" }
+  ];
 
-    // ===== ਮੁੱਖ ਜਾਂਚ — ਇੱਥੇ ਅਸਲੀ ਕੰਮ ਹੁੰਦਾ ਹੈ =====
-    function jaanchKaro() {
-      var sandesh = document.getElementById("sandeshBox").value.toLowerCase();
+  // ਛੋਟੇ ਸ਼ਬਦ ਪੂਰੇ ਸ਼ਬਦ ਹੀ ਗਿਣੇ (ਜਿਵੇਂ "shopping" ਵਿੱਚ "pin" ਨਾ ਫਸੇ!)
+  function mila(chota, shabd) {
+    var s = shabd.toLowerCase();
+    if (s.length <= 4 && s.indexOf(".") === -1 && s.indexOf(" ") === -1 && s !== "₹") {
+      var re = new RegExp("(^|[^a-z0-9])" + s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(s|es)?([^a-z0-9]|$)", "i");
+      return re.test(chota);
+    }
+    return chota.indexOf(s) > -1;
+  }
 
-      if (sandesh.trim() === "") {
-        alert("ਪਹਿਲਾਂ ਸੁਨੇਹਾ ਪਾਓ! ✍️");
-        return;
-      }
+  function namuna(kisam) {
+    if (kisam === "scam") {
+      document.getElementById("payem").value = "ਧਨਵਾਦ! ਤੁਹਾਡਾ WhatsApp ਨੰਬਰ ਲਾਟਰੀ ਵਿੱਚ 25 ਲੱਖ ਰੁਪਏ ਦਾ winner ਬਣਿਆ ਹੈ। ਇਹਨਾਂ ਲੈਣ ਲਈ ਆਪਣਾ OTP ਤੇ ਬੈਂਕ ਵੇਰਵਾ ਭੇਜੋ। ਜਲਦੀ ਕਰੋ — 24 ਘੰਟੇ ਵਿੱਚ ਅਕਾਊਂਟ ਬੰਦ ਕਰ ਦਿੱਤਾ ਜਾਵੇਗਾ। https://fake-lottery-link.com";
+    } else {
+      document.getElementById("payem").value = "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ ਭੈਣੀ, ਕੱਲ੍ਹ ਸਵੇਰੇ 10 ਵਜੇ ਮੀਟਿੰਗ ਹੈ। ਹਰ ਕੋਈ ਟਾਈਮ ਤੇ ਪਹੁੰਚਣਾ!";
+    }
+  }
 
-      // ਹਰ ਸ਼ੱਕੀ ਸ਼ਬਦ ਦੀ ਜਾਂਚ — loop (ਗੁੰਝ) ਵਰਤ ਕੇ!
-      var score = 0;
-      var mile = [];
-      for (var i = 0; i < shikari.length; i++) {
-        if (sandesh.includes(shikari[i].shabd.toLowerCase())) {
-          score = score + shikari[i].anka;
-          mile.push(shikari[i]);
-        }
-      }
-      if (score > 100) score = 100;
-
-      // ਨਿਰਣਾ — if/else (ਫ਼ੈਸਲਾ)
-      // ✏️ ਬਦਲੋ 5: ਪੱਧਰ ਬਦਲ ਸਕਦੇ ਹੋ (25 / 50)
-      var verdict, klass, sallah;
-      if (score >= 50) {
-        verdict = "🚨 ਖ਼ਤਰਾ! ਇਹ ਸਕੈਮ ਲੱਗਦਾ ਹੈ!";
-        klass = "khatra";
-        sallah = sallahKhatra;
-      } else if (score >= 25) {
-        verdict = "⚠️ ਸ਼ੱਕੀ ਹੈ — ਸਾਵਧਾਨੀ ਨਾਲ ਪੜ੍ਹੋ!";
-        klass = "shakki";
-        sallah = sallahShakki;
-      } else {
-        verdict = "✅ ਲੱਗਦਾ ਤਾਂ ਠੀਕ ਹੈ — ਫਿਰ ਵੀ ਧਿਆਨ ਰੱਖੋ";
-        klass = "theek";
-        sallah = sallahTheek;
-      }
-
-      // ਨਤੀਜਾ ਦਿਖਾਓ
-      var box = document.getElementById("resultBox");
-      box.style.display = "block";
-
-      var v = document.getElementById("verdict");
-      v.textContent = verdict;
-      v.className = "verdict " + klass;
-
-      document.getElementById("patti").style.width = score + "%";
-      document.getElementById("patti").style.background =
-        score >= 50 ? "#dc2626" : (score >= 25 ? "#f59e0b" : "#16a34a");
-      document.getElementById("scoreText").textContent =
-        "ਖ਼ਤਰੇ ਦਾ ਪੱਧਰ: " + score + " / 100";
-
-      var fl = document.getElementById("flagsList");
-      if (mile.length === 0) {
-        fl.innerHTML = "<li>ℹ️ ਕੋਈ ਸ਼ੱਕੀ ਸ਼ਬਦ ਨਹੀਂ ਮਿਲਿਆ</li>";
-      } else {
-        fl.innerHTML = "";
-        for (var j = 0; j < mile.length; j++) {
-          fl.innerHTML = fl.innerHTML +
-            "<li>🚩 <b>" + mile[j].shabd + "</b> — " + mile[j].kyon + "</li>";
-        }
-      }
-
-      var sl = document.getElementById("sallahList");
-      sl.innerHTML = "";
-      for (var k = 0; k < sallah.length; k++) {
-        sl.innerHTML = sl.innerHTML + "<li>" + sallah[k] + "</li>";
-      }
-
-      box.scrollIntoView({ behavior: "smooth" });
+  function janch() {
+    var payem = document.getElementById("payem").value;
+    var n = document.getElementById("natija");
+    if (!payem.trim()) {
+      alert("Pehle koi sandesh likho ya paste karo!");
+      return;
     }
 
-    // ਨਮੂਨੇ
-    function namoona1() {
-      document.getElementById("sandeshBox").value =
-        "ਵਧਾਈ! ਤੁਹਾਡਾ WhatsApp ਨੰਬਰ ਲਾਟਰੀ ਵਿੱਚ 25 ਲੱਖ ਰੁਪਏ ਦਾ winner ਬਣਿਆ ਹੈ। ਇਨਾਮ ਲੈਣ ਲਈ ਆਪਣਾ OTP ਤੇ ਬੈਂਕ ਵੇਰਵਾ ਭੇਜੋ। ਜਲਦੀ ਕਰੋ — ਨਹੀਂ ਤਾਂ ਅਕਾਊਂਟ ਬੰਦ ਕਰ ਦਿੱਤਾ ਜਾਵੇਗਾ। https://fake-lottery-link.com";
-      jaanchKaro();
+    var chota = payem.toLowerCase();
+    var ank = 0;
+    var karan = [];
+
+    for (var i = 0; i < NISANA.length; i++) {
+      if (mila(chota, NISANA[i].shabd)) {
+        ank += NISANA[i].anka;
+        if (karan.indexOf(NISANA[i].kyon) === -1) karan.push(NISANA[i].kyon);
+      }
     }
 
-    function namoona2() {
-      document.getElementById("sandeshBox").value =
-        "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਭਾਈ, ਕੱਲ੍ਹ ਸਵੇਰੇ 10 ਵਜੇ ਮੀਟਿੰਗ ਹੈ। ਯਾਦ ਰੱਖਣਾ। ਧੰਨਵਾਦ!";
-      jaanchKaro();
+    // ਲਿੰਕ ਹੋਵੇ ਤਾਂ ਹੋਰ ਖ਼ਤਰਾ
+    if (/https?:\/\/|www\.|\.(com|in|net|org|click|xyz)\b/.test(chota)) {
+      ank += 8;
+      karan.push("ਸੁਨੇਹੇ ਵਿੱਚ ਵੈੱਬ ਲਿੰਕ ਹੈ — ਅਣਜਾਣ ਲਿੰਕ 'ਤੇ ਕਦੇ ਨਾ ਦਬਾਓ!");
     }
-  </script>
 
+    if (ank > 100) ank = 100;
+
+    var html = "";
+    if (ank >= 50) {
+      html = "<h2>🚨 ਖ਼ਤਰਾ! ਇਹ ਸਕੈਮ ਲੱਗਦਾ ਹੈ!</h2>";
+    } else if (ank >= 25) {
+      html = "<h2>⚠️ ਸ਼ੱਕੀ ਹੈ — ਸਾਵਧਾਨ ਰਹੋ!</h2>";
+    } else {
+      html = "<h2>✅ ਲੱਗਦਾ ਤਾਂ ਠੀਕ ਹੈ</h2>";
+    }
+
+    if (karan.length > 0) {
+      html += "<div class='wajah'><b>ਕਿਉਂ ਲੱਗਾ:</b><br>";
+      for (var j = 0; j < karan.length && j < 6; j++) {
+        html += "• " + karan[j] + "<br>";
+      }
+      if (karan.length > 6) html += "• ...ਹੋਰ ਵੀ ਸ਼ੱਕੀ ਸ਼ਬਦ ਮਿਲੇ<br>";
+      html += "</div>";
+    } else {
+      html += "<div class='wajah'>ਕੋਈ ਸ਼ੱਕੀ ਸ਼ਬਦ ਨਹੀਂ ਮਿਲਿਆ — ਫਿਰ ਵੀ ਸਾਵਧਾਨ ਰਹੋ!</div>";
+    }
+
+    if (ank >= 50) {
+      html += "<b>ਸਲਾਹ:</b> ਕੋਈ ਵੀ OTP/PIN/ਪਾਸਵਰਡ ਨਾ ਦੱਸੋ। ਲਿੰਕ 'ਤੇ ਨਾ ਦਬਾਓ। ਪੈਸੇ ਨਾ ਭੇਜੋ। ਬਲਾਕ ਤੇ ਰਿਪੋਰਟ ਕਰੋ! 🚫";
+    } else if (ank >= 25) {
+      html += "<b>ਸਲਾਹ:</b> ਪਹਿਲਾਂ ਫ਼ੋਨ ਕਰਕੇ ਪੁਸ਼ਟੀ ਕਰੋ — ਅਣਜਾਣ ਨੰਬਰ/ਲਿੰਕ ਤੋਂ ਸਾਵਧਾਨ! ☎️";
+    } else {
+      html += "<b>ਸਲਾਹ:</b> ਸਾਧਾਰਨ ਸੁਨੇਹਾ ਲੱਗਦਾ ਹੈ। ਫਿਰ ਵੀ ਪੈਸੇ/OTP ਦੀ ਗੱਲ ਆਵੇ ਤਾਂ ਸੋਚ ਸਮਝ ਕੇ! 🧠";
+    }
+
+    n.innerHTML = html;
+    n.className = (ank >= 50) ? "khatra" : (ank >= 25) ? "shakki" : "theek";
+    n.style.display = "block";
+    n.scrollIntoView({ behavior: "smooth" });
+  }
+</script>
 </body>
 </html>
