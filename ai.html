@@ -84,7 +84,7 @@
     <h2>2️⃣ ਜਾਂ ਸਕਰੀਨਸ਼ਾਟ ਤੋਂ ਅੱਖਰ ਕੱਢੋ 📷</h2>
     <input type="file" id="tasveer" accept="image/*" onchange="OCRShuru()">
     <img id="preview" alt="ਤੁਹਾਡੀ ਤਸਵੀਰ">
-    <p id="ocrHal">ਸਕਰੀਨਸ਼ਾਟ ਚੁਣੋ — ਐਪ ਖ਼ੁਦ ਅੱਖਰ ਕੱਢੇਗੀ (ਮੁਫ਼ਤ OCR!) ✨</p>
+    <p id="ocrHal">ਸਕਰੀਨਸ਼ਾਟ ਚੁਣੋ — ਫਿਰ "ਜਾਂਚ ਕਰੋ" ਦਬਾਓ, ਬੱਸ! ✨<br>💡 ਸਲਾਹ: ਸਿਰਫ਼ ਸੁਨੇਹੇ ਵਾਲਾ ਭਾਗ ਕਰਪ ਕਰੋ — ਅੱਖਰ ਸਾਫ਼ ਕੱਢੇ ਜਾਣਗੇ!</p>
   </div>
 
   <div class="card">
@@ -94,15 +94,22 @@
 
   <div id="natija"></div>
 
-  <p class="pairo">AI ਗ਼ਲਤ ਵੀ ਕਹਿ ਸਕਦਾ ਹੈ — ਅਕੱਲ ਜ਼ਰੂਰ ਵਰਤੋ! 🧠<br>ਬਣਾਇਆ: ਲਖਵਿੰਦਰ ✍️ | v3.0 — ਬਿਨਾਂ ਚਾਵੀ! 🔓</p>
+  <p class="pairo">AI ਗ਼ਲਤ ਵੀ ਕਹਿ ਸਕਦਾ ਹੈ — ਅਕੱਲ ਜ਼ਰੂਰ ਵਰਤੋ! 🧠<br>ਬਣਾਇਆ: ਲਖਵਿੰਦਰ ✍️ | v3.1 — ਬਿਨਾਂ ਚਾਵੀ! 🔓</p>
 
 <script>
-  // v3.0 — ਬਿਨਾਂ ਚਾਵੀ (keyless)! ਮੁਫ਼ਤ OCR + ਮੁਫ਼ਤ AI
+  // v3.1 — ਇੱਕ ਦਬਾਅ 'ਤੇ ਪੂਰਾ ਕੰਮ! (ਸਕਰੀਨਸ਼ਾਟ → ਅੱਖਰ → AI → ਨਤੀਜਾ)
+
+  var ocrFile = null;
+  var ocrChalRahi = false;
+  var ocrDone = false;
+  var checkQueue = false;
 
   // ਸਕਰੀਨਸ਼ਾਟ ਦਿਖਾਓ + ਅੱਖਰ ਕੱਢੋ
   function OCRShuru() {
     var f = document.getElementById("tasveer").files[0];
     if (!f) return;
+    ocrFile = f;
+    ocrDone = false;
 
     var r = new FileReader();
     r.onload = function(e) {
@@ -117,7 +124,8 @@
       return;
     }
 
-    document.getElementById("ocrHal").innerHTML = "⏳ ਅੱਖਰ ਕੱਢੇ ਜਾ ਰਹੇ ਹਨ... (ਪਹਿਲੀ ਵਾਰੀ 20-30 ਸਕਿੰਟ) 0%";
+    ocrChalRahi = true;
+    document.getElementById("ocrHal").innerHTML = "⏳ ਅੱਖਰ ਕੱਢੇ ਜਾ ਰਹੇ ਹਨ... 0%";
 
     Tesseract.recognize(f, "eng+pan", {
       logger: function(m) {
@@ -126,32 +134,71 @@
         }
       }
     }).then(function(res) {
-      var txt = (res.data.text || "").trim();
-      if (txt.length > 3) {
+      ocrChalRahi = false;
+      ocrDone = true;
+      var txt = (res.data.text || "").replace(/\n{2,}/g, "\n").trim();
+      if (txt.length >= 8) {
         document.getElementById("payem").value = txt;
-        document.getElementById("ocrHal").innerHTML = "✅ ਅੱਖਰ ਕੱਢੇ ਗਏ! ਉੱਪਰ ਵੇਖੋ — ਚਾਹੋ ਤਾਂ ਠੀਕ ਕਰੋ, ਫਿਰ 'ਜਾਂਚ ਕਰੋ' ਦਬਾਓ!";
+        document.getElementById("ocrHal").innerHTML = "✅ ਅੱਖਰ ਕੱਢੇ ਗਏ! (ਚਾਹੋ ਤਾਂ ਉੱਪਰ ਠੀਕ ਕਰੋ)";
+        if (checkQueue) {
+          checkQueue = false;
+          AIKholo(); // ਆਪਣੇ ਆਪ ਅਗਲਾ ਕਦਮ!
+        }
       } else {
-        document.getElementById("ocrHal").innerHTML = "⚠️ ਅੱਖਰ ਸਾਫ਼ ਨਹੀਂ ਮਿਲੇ — ਵੱਡਾ/ਸਾਫ਼ ਸਕਰੀਨਸ਼ਾਟ ਲਓ ਜਾਂ ਸੁਨੇਹਾ ਉੱਪਰ ਪੇਸਟ ਕਰੋ!";
+        document.getElementById("ocrHal").innerHTML = "⚠️ ਅੱਖਰ ਸਾਫ਼ ਨਹੀਂ ਮਿਲੇ — ਸੁਨੇਹੇ ਦਾ ਭਾਗ ਕਰਪ ਕਰਕੇ ਦੁਬਾਰਾ ਚੁਣੋ, ਜਾਂ ਸੁਨੇਹਾ ਉੱਪਰ ਲਿਖੋ!";
+        if (checkQueue) {
+          checkQueue = false;
+          dikhao("⚠️ ਸਕਰੀਨਸ਼ਾਟ ਤੋਂ ਅੱਖਰ ਨਹੀਂ ਮਿਲੇ 😅 — ਸੁਨੇਹੇ ਦਾ ਭਾਗ ਕਰਪ ਕਰਕੇ ਦੁਬਾਰਾ ਚੁਣੋ, ਜਾਂ ਸੁਨੇਹਾ ਉੱਪਰ ਲਿਖ ਕੇ 'ਜਾਂਚ ਕਰੋ' ਦਬਾਓ!", "shakki");
+        }
       }
     }).catch(function() {
-      document.getElementById("ocrHal").innerHTML = "⚠️ ਅੱਖਰ ਨਹੀਂ ਕੱਢੇ — ਸੁਨੇਹਾ ਉੱਪਰ ਪੇਸਟ ਕਰੋ!";
+      ocrChalRahi = false;
+      ocrDone = true;
+      document.getElementById("ocrHal").innerHTML = "⚠️ ਅੱਖਰ ਨਹੀਂ ਕੱਢੇ — ਸੁਨੇਹਾ ਉੱਪਰ ਲਿਖੋ/ਪੇਸਟ ਕਰੋ!";
+      if (checkQueue) {
+        checkQueue = false;
+        dikhao("⚠️ ਸਕਰੀਨਸ਼ਾਟ ਤੋਂ ਅੱਖਰ ਨਹੀਂ ਕੱਢੇ ਗਏ 😅 — ਸੁਨੇਹਾ ਉੱਪਰ ਲਿਖ ਕੇ 'ਜਾਂਚ ਕਰੋ' ਦਬਾਓ!", "shakki");
+      }
     });
   }
 
-  // ਜਾਂਚ ਸ਼ੁਰੂ!
+  // ਜਾਂਚ ਸ਼ੁਰੂ! (ਇੱਕ ਹੀ ਬਟਨ — ਦੋਵੇਂ ਰਾਹਾਂ ਲਈ!)
   function AIKholo() {
     var payem = document.getElementById("payem").value.trim();
-    if (payem.length < 3) {
-      alert("Pehle sandesh likho ya screenshot chuno!");
+
+    // ਰਾਹ 1: ਟੈਕਸਟ ਲਿਖਿਆ/ਪੇਸਟ ਕੀਤਾ → ਸਿੱਧਾ AI!
+    if (payem.length >= 3) {
+      document.getElementById("intezar").style.display = "block";
+      document.getElementById("natija").style.display = "none";
+      AIKholo2(payem, 0);
       return;
     }
-    document.getElementById("intezar").style.display = "block";
-    document.getElementById("natija").style.display = "none";
-    AIKholo2(payem, 0);
+
+    // ਰਾਹ 2: ਸਕਰੀਨਸ਼ਾਟ ਚੁਣਿਆ → ਐਪ ਆਪ ਉਡੀਕ ਕਰੇਗੀ, ਅੱਖਰ ਕੱਢੇਗੀ, AI ਭੇਜੇਗੀ!
+    if (ocrChalRahi) {
+      checkQueue = true;
+      dikhao("⏳ ਸਕਰੀਨਸ਼ਾਟ ਤੋਂ ਅੱਖਰ ਕੱਢੇ ਜਾ ਰਹੇ ਹਨ... ਫਿਰ ਆਪਣੇ ਆਪ AI ਜਾਂਚ ਹੋਵੇਗੀ! 🔄", "shakki");
+      return;
+    }
+    if (ocrFile && !ocrDone) {
+      checkQueue = true;
+      OCRShuru();
+      dikhao("⏳ ਸਕਰੀਨਸ਼ਾਟ ਤੋਂ ਅੱਖਰ ਕੱਢੇ ਜਾ ਰਹੇ ਹਨ... ਫਿਰ ਆਪਣੇ ਆਪ AI ਜਾਂਚ ਹੋਵੇਗੀ! 🔄", "shakki");
+      return;
+    }
+    if (ocrFile && ocrDone) {
+      dikhao("⚠️ ਸਕਰੀਨਸ਼ਾਟ ਤੋਂ ਅੱਖਰ ਨਹੀਂ ਮਿਲੇ 😅 — ਸੁਨੇਹੇ ਦਾ ਭਾਗ ਕਰਪ ਕਰਕੇ ਦੁਬਾਰਾ ਚੁਣੋ, ਜਾਂ ਸੁਨੇਹਾ ਉੱਪਰ ਲਿਖੋ!", "shakki");
+      return;
+    }
+
+    alert("Pehle sandesh likho ya screenshot chuno!");
   }
 
   // koshish = kitni vaar dubara koshish kar chuke haan (0, 1)
   function AIKholo2(payem, koshish) {
+    document.getElementById("intezar").style.display = "block";
+    document.getElementById("natija").style.display = "none";
+
     // ✏️ ਬਦਲੋ 3: AI ਦਾ ਸਵਾਲ (ਭਾਸ਼ਾ ਵੀ ਇੱਥੋਂ ਬਦਲੋ)
     var sawal = "ਇਹ ਇੱਕ ਸੁਨੇਹੇ/ਈਮੇਲ/ਚੈਟ ਦਾ ਪਾਠ ਹੈ। ਦੱਸੋ: (1) ਪਹਿਲੀ ਲਾਈਨ ਵਿੱਚ ਸਿਰਫ਼ ਇਹ ਲਿਖੋ — ਜੇ ਸਕੈਮ ਹੈ ਤਾਂ 🚨 ਸਕੈਮ, ਜੇ ਸ਼ੱਕੀ ਹੈ ਤਾਂ ⚠️ ਸ਼ੱਕੀ, ਜੇ ਠੀਕ ਹੈ ਤਾਂ ✅ ਠੀਕ। (2) ਫਿਰ 2-3 ਲਾਈਨਾਂ ਵਿੱਚ ਕਾਰਨ ਦੱਸੋ। (3) ਫਿਰ ਇੱਕ ਸਲਾਹ ਦਿਓ ਕਿ ਕੀ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ। ਸਿਰਫ਼ ਸਧਾਰਨ ਪੰਜਾਬੀ ਵਿੱਚ ਲਿਖੋ। ਤਾਰੇ/ਸਟਾਰ (*) ਦੀ ਵਰਤੋਂ ਨਾ ਕਰੋ। ਸੁਨੇਹਾ: " + payem;
 
@@ -181,43 +228,4 @@
       var busy = (gal.indexOf("402") > -1 || gal.indexOf("429") > -1 || gal.indexOf("limit") > -1 || gal.indexOf("Retry") > -1);
 
       if (busy && koshish < 1) {
-        dikhao("⏳ ਮੁਫ਼ਤ AI ਇਸ ਵੇਲੇ ਰੁਝਿਆ/ਲਿਮਟ — 35 ਸਕਿੰਟ ਬਾਅਦ ਆਪਣੇ ਆਪ ਦੁਬਾਰਾ... (1/2) 🔄", "shakki");
-        setTimeout(function() { AIKholo2(payem, koshish + 1); }, 35000);
-        return;
-      }
-      if (busy) {
-        gal = "ਮੁਫ਼ਤ AI ਦੀ ਲਿਮਟ — 30-45 ਸਕਿੰਟ ਬਾਅਦ ਦੁਬਾਰਾ ਦਬਾਓ!";
-      }
-      dikhao("⚠️ AI ਨਾਲ ਗੱਲ ਨਹੀਂ ਹੋ ਸਕੀ: " + gal + "\n\n" + niyamJanch(payem), "shakki");
-    })
-    .catch(function() {
-      document.getElementById("intezar").style.display = "none";
-      dikhao("⚠️ ਇੰਟਰਨੈੱਟ ਜਾਂ AI ਬੰਦ — ਸ਼ਬਦ-ਜਾਂਚ ਅਨੁਸਾਰ:\n\n" + niyamJanch(payem), "shakki");
-    });
-  }
-
-  // AI ਬੰਦ ਹੋਵੇ ਤਾਂ ਸਧਾਰਨ ਨਿਯਮ-ਜਾਂਚ (ਬੈਕਅੱਪ!)
-  function niyamJanch(payem) {
-    var chota = payem.toLowerCase();
-    var nishane = ["otp", "one time", "ਪਾਸਕੋਡ", "ਪਾਸਵਰਡ", "password", "cvv", "ਲਾਟਰੀ", "lottery", "winner", "ਇਨਾਮ", "prize", "kyc", "ਆਧਾਰ", "aadhaar", "aadhar", "pan card", "ਤੁਰੰਤ", "ਜਲਦੀ", "jaldi", "24", "ਬੰਦ", "block", "lakh", "ਲੱਖ", "crore", "ਕਰੋੜ", "click", "ਕਲਿੱਕ", "http", "www", ".com", ".in", "loan", "ਲੋਨ", "job", "ਨੌਕਰੀ", "earn", "ਕਮਾਓ", "share karo", "ਸ਼ੇਅਰ ਕਰੋ", "ਭੇਜੋ", "bhejo", "upi", "debit", "credit", "account", "ਅਕਾਊਂਟ", "bank", "ਬੈਂਕ"];
-    var ank = 0;
-    for (var i = 0; i < nishane.length; i++) {
-      if (chota.indexOf(nishane[i]) > -1) ank += 10;
-    }
-    if (ank > 100) ank = 100;
-    if (ank >= 50) return "🚨 ਨਿਯਮ-ਜਾਂਚ: ਸ਼ੱਕੀ ਸ਼ਬਦ ਬਹੁਤ ਮਿਲੇ — ਸਕੈਮ ਲੱਗਦਾ ਹੈ! (OTP/ਪੈਸੇ ਨਾ ਦਿਓ, ਲਿੰਕ ਨਾ ਦਬਾਓ)";
-    if (ank >= 25) return "⚠️ ਨਿਯਮ-ਜਾਂਚ: ਕੁਝ ਸ਼ੱਕੀ ਸ਼ਬਦ ਮਿਲੇ — ਸਾਵਧਾਨ ਰਹੋ!";
-    return "✅ ਨਿਯਮ-ਜਾਂਚ: ਘੱਟ ਸ਼ੱਕੀ ਸ਼ਬਦ — ਫਿਰ ਵੀ ਅਕੱਲ ਵਰਤੋ!";
-  }
-
-  function dikhao(payem, rang) {
-    var n = document.getElementById("natija");
-    n.className = rang;
-    payem = payem.replace(/\*\*(.*?)\*\*/g, "<b>$1</b>").replace(/\*/g, "");
-    n.innerHTML = payem;
-    n.style.display = "block";
-    n.scrollIntoView({ behavior: "smooth" });
-  }
-</script>
-</body>
-</html>
+        
