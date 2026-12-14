@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ਸਕੈਮ ਜਾਂਚ — ਰੂਲ ਵਾਲਾ 🛡️</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f5f5f5;margin:0;padding:16px;max-width:480px;margin:auto}
+.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+h1{font-size:22px;margin:0 0 4px;color:#333}
+.sub{font-size:13px;color:#777;margin:4px 0}
+button{width:100%;padding:14px;border:none;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer}
+.btn-green{background:#4caf50;color:#fff;margin-top:10px}
+.khatra{background:#ffebee;border:2px solid #f44336}
+.shakki{background:#fff8e1;border:2px solid #ff9800}
+.theek{background:#e8f5e9;border:2px solid #4caf50}
+.badge{font-size:28px;margin-bottom:6px}
+h2{margin:8px 0;font-size:20px}
+ul{margin:6px 0;padding-left:20px;font-size:14px;line-height:1.7}
+textarea{width:100%;min-height:110px;border:2px solid #ddd;border-radius:12px;padding:10px;font-size:14px;box-sizing:border-box}
+#result{display:none}
+#errBox{display:none}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h1>🛡️ ਸਕੈਮ ਜਾਂਚ — ਰੂਲ ਵਾਲਾ</h1>
+<p class="sub">ਸੁਨੇਹਾ ਪੇਸਟ ਕਰੋ — 70+ ਸ਼ਬਦਾਂ ਦੀ ਜਾਂਚ ਹੋਵੇਗੀ! ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ, ਬਿਨਾਂ ਚਾਵੀ 🛡️</p>
+<p class="sub" style="color:#2e7d32;font-weight:bold">✅ v2.0 ਤਿਆਰ ਹੈ — ਸੁਨੇਹਾ ਪਾਓ ਬੱਸ!</p>
+</div>
+
+<div class="card" id="errBox">
+<h2 id="errTitle">⚠️ ਧਿਆਨ ਦਿਓ</h2>
+<p id="errText" class="sub"></p>
+</div>
+
+<div class="card">
+<h2>📝 ਸੁਨੇਹਾ ਇੱਥੇ ਪੇਸਟ ਕਰੋ</h2>
+<textarea id="msgInput" placeholder="ਜਿਵੇਂ: ਵਧਾਈ! ਤੁਸੀਂ 25 ਲੱਖ ਦੀ ਲਾਟਰੀ ਜਿੱਤੀ ਹੈ..."></textarea>
+<button class="btn-green" onclick="janch()">ਜਾਂਚ ਕਰੋ 🔍</button>
+</div>
+
+<div class="card" id="result">
+<div id="badge" class="badge"></div>
+<h2 id="title"></h2>
+<ul id="reasons"></ul>
+<p id="salah" class="sub"></p>
+</div>
+
+<div class="card">
+<p class="sub" style="text-align:center">🔒 ਸਭ ਕੁਝ ਤੁਹਾਡੇ ਫੋਨ 'ਤੇ ਹੀ ਹੁੰਦਾ ਹੈ | v2.0 — ਰੂਲ ਵਾਲਾ! 🛡️</p>
+</div>
+
+<script>
+function dikhaoError(msg){document.getElementById("errText").innerHTML=msg;document.getElementById("errBox").style.display="block";document.getElementById("result").style.display="none";window.scrollTo(0,0);}
+function bandKaroError(){document.getElementById("errBox").style.display="none";}
+
+function mila(s,shabd){
+  var s2=s.toLowerCase();
+  if(shabd.length<=4){
+    var re=new RegExp("(^|[^a-z])"+shabd.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"([^a-z]|$)","i");
+    return re.test(s2);
+  }
+  return s2.indexOf(shabd)>=0;
+}
+
+function janch(){
+  bandKaroError();
+  var msg=document.getElementById("msgInput").value.trim();
+  if(msg.length===0){
+    dikhaoError("ਪਹਿਲਾਂ ਸੁਨੇਹਾ ਪੇਸਟ ਕਰੋ 📝<br><br>ਉੱਪਰ ਵਾਲੇ ਖਾਨੇ ਵਿੱਚ ਸੁਨੇਹਾ ਲਿਖੋ ਜਾਂ ਪੇਸਟ ਕਰੋ, ਫਿਰ 'ਜਾਂਚ ਕਰੋ' ਦਬਾਓ।");
+    return;
+  }
+  niyamJanch(msg);
+}
+
+function niyamJanch(msg){
+  var s=msg.toLowerCase();
+  var score=0;
+  var reasons=[];
+  for(var i=0;i<NISANA.length;i++){
+    if(mila(s,NISANA[i].shabd)){
+      score+=NISANA[i].anka;
+      if(reasons.length<6){reasons.push(NISANA[i].kyon);}
+    }
+  }
+  if(/https?:\/\/|www\.|\.com|\.in|\.net|\.org|\.info|\.biz|\.xyz|\.tk|\.ml|\.cf|\.ga|\.click|\.loan|\.win|\.top/i.test(s)){score+=8;reasons.push("🔗 ਲਿੰਕ ਦਿੱਤਾ ਗਿਆ ਹੈ।");}
+  if(score>100){score=100;}
+  var heading,badge,cls,salah;
+  if(score>=50){heading="🚨 ਇਹ ਸਕੈਮ ਲੱਗਦਾ ਹੈ!";badge="🚨";cls="khatra";salah="👉 ਸਲਾਹ: ਕੋਈ ਵੀ ਪੈਸਾ ਜਾਂ ਜਾਣਕਾਰੀ ਨਾ ਦਿਓ। ਇਸ ਨੰਬਰ/ਅਕਾਊਂਟ ਨੂੰ ਬਲਾਕ ਕਰੋ।";}
+  else if(score>=25){heading="⚠️ ਸ਼ੱਕੀ ਹੈ — ਧਿਆਨ ਰੱਖੋ!";badge="⚠️";cls="shakki";salah="👉 ਸਲਾਹ: ਕੋਈ ਵੀ ਕਦਮ ਚੁੱਕਣ ਤੋਂ ਪਹਿਲਾਂ ਪੁਸ਼ਟੀ ਕਰੋ।";}
+  else{heading="✅ ਇਹ ਸੁਨੇਹਾ ਠੀਕ ਲੱਗਦਾ ਹੈ।";badge="✅";cls="theek";salah="👉 ਸਲਾਹ: ਫਿਰ ਵੀ ਅਜਿਹੇ ਲਿੰਕਾਂ 'ਤੇ ਕਦੇ ਕਲਿੱਕ ਨਾ ਕਰੋ ਜੋ ਅਣਜਾਣ ਹੋਣ।";}
+  document.getElementById("badge").textContent=badge;
+  document.getElementById("title").innerHTML=heading;
+  var reasonsEl=document.getElementById("reasons");
+  reasonsEl.innerHTML="";
+  for(var j=0;j<reasons.length;j++){
+    var li=document.createElement("li");
+    li.textContent=reasons[j];
+    reasonsEl.appendChild(li);
+  }
+  if(reasons.length===0){
+    var li2=document.createElement("li");
+    li2.textContent="ਕੋਈ ਸਕੈਮ ਸ਼ਬਦ ਨਹੀਂ ਮਿਲੇ।";
+    reasonsEl.appendChild(li2);
+  }
+  document.getElementById("salah").innerHTML="<b>"+salah+"</b>";
+  var res=document.getElementById("result");
+  res.className="card "+cls;
+  res.style.display="block";
+  window.scrollTo({top:res.offsetTop,behavior:"smooth"});
+}
+
+window.onerror=function(msg,src,line){
+  dikhaoError("⚠️ ਕੋਡ ਵਿੱਚ ਸਮੱਸਿਆ!<br><br>🔧 ਪੰਨਾ ਰੀਫਰੈਸ਼ ਕਰੋ।");
+  return true;
+};
+</script>
+
+<script>
+const NISANA=[
+{shabd:"lottery",anka:15,kyon:"🎰 ਲਾਟਰੀ ਦਾ ਝਾਂਸਾ।"},
+{shabd:"win",anka:15,kyon:"🏆 ਜਿੱਤਣ ਦਾ ਲਾਲਚ।"},
+{shabd:"won",anka:15,kyon:"🏆 ਜਿੱਤਣ ਦਾ ਦਾਅਵਾ।"},
+{shabd:"winner",anka:15,kyon:"🏆 ਤੁਸੀਂ ਵਿੱਤੂ ਹੋ।"},
+{shabd:"congratulations",anka:15,kyon:"🎉 ਵਧਾਈ ਦਾ ਝਾਂਸਾ।"},
+{shabd:"congrats",anka:15,kyon:"🎉 ਵਧਾਈ ਦਾ ਝਾਂਸਾ।"},
+{shabd:"lakh",anka:12,kyon:"💰 ਲੱਖਾਂ ਦਾ ਲਾਲਚ।"},
+{shabd:"crore",anka:12,kyon:"💰 ਕਰੋੜਾਂ ਦਾ ਲਾਲਚ।"},
+{shabd:"prize",anka:12,kyon:"🎁 ਇਨਾਮ ਦਾ ਲਾਲਚ।"},
+{shabd:"reward",anka:12,kyon:"🎁 ਇਨਾਮ ਦਾ ਲਾਲਚ।"},
+{shabd:"offer",anka:8,kyon:"🎯 ਮੁਫ਼ਤ ਦਾ ਲਾਲਚ।"},
+{shabd:"free",anka:8,kyon:"🆓 ਮੁਫ਼ਤ ਦਾ ਲਾਲਚ।"},
+{shabd:"limited time",anka:12,kyon:"⏰ ਸਮਾਂ ਘੱਟ ਹੈ — ਜਲਦਬਾਜ਼ੀ।"},
+{shabd:"act now",anka:12,kyon:"⚡ ਹੁਣੇ ਕਰੋ — ਜਲਦਬਾਜ਼ੀ।"},
+{shabd:"hurry",anka:12,kyon:"⚡ ਜਲਦੀ ਕਰੋ — ਜਲਦਬਾਜ਼ੀ।"},
+{shabd:"send otp",anka:15,kyon:"🔑 OTP ਮੰਗ ਰਿਹਾ ਹੈ।"},
+{shabd:"your otp",anka:15,kyon:"🔑 OTP ਦੀ ਗੱਲ।"},
+{shabd:"share otp",anka:15,kyon:"🔑 OTP ਸਾਂਝਾ ਕਰੋ।"},
+{shabd:"otp",anka:12,kyon:"🔑 OTP ਦੀ ਗੱਲ — ਸ਼ੱਕੀ।"},
+{shabd:"click here",anka:10,kyon:"👆 ਇੱਥੇ ਕਲਿੱਕ ਕਰੋ — ਸ਼ੱਕੀ ਲਿੰਕ।"},
+{shabd:"click the link",anka:10,kyon:"👆 ਲਿੰਕ ਕਲਿੱਕ ਕਰੋ — ਸ਼ੱਕੀ ਲਿੰਕ।"},
+{shabd:"verify",anka:12,kyon:"🔐 ਪੁਸ਼ਟੀ ਕਰੋ — ਧੋਖਾ।"},
+{shabd:"update kyc",anka:15,kyon:"📄 KYC ਅਪਡੇਟ — ਧੋਖਾ।"},
+{shabd:"kyc update",anka:15,kyon:"📄 KYC ਅਪਡੇਟ — ਧੋਖਾ।"},
+{shabd:"kyc",anka:12,kyon:"📄 KYC ਦੀ ਗੱਲ — ਸ਼ੱਕੀ।"},
+{shabd:"account block",anka:15,kyon:"🚫 ਅਕਾਊਂਟ ਬਲਾਕ ਦੀ ਧਮਕੀ।"},
+{shabd:"account suspend",anka:15,kyon:"🚫 ਅਕਾਊਂਟ ਬੰਦ ਕਰਨ ਦੀ ਧਮਕੀ।"},
+{shabd:"suspicious activity",anka:15,kyon:"⚠️ ਸ਼ੱਕੀ ਗਤੀਵਿਧੀ — ਧਮਕੀ।"},
+{shabd:"login",anka:8,kyon:"🔑 ਲਾਗਇਨ ਦੀ ਗੱਲ।"},
+{shabd:"password",anka:15,kyon:"🔑 ਪਾਸਵਰਡ ਮੰਗ ਰਿਹਾ ਹੈ।"},
+{shabd:"pin",anka:15,kyon:"🔢 PIN ਮੰਗ ਰਿਹਾ ਹੈ।"},
+{shabd:"cvv",anka:15,kyon:"💳 CVV ਮੰਗ ਰਿਹਾ ਹੈ।"},
+{shabd:"bank",anka:8,kyon:"🏦 ਬੈਂਕ ਦੀ ਗੱਲ — ਸਾਵਧਾਨ।"},
+{shabd:"atm",anka:12,kyon:"🏧 ATM ਦੀ ਗੱਲ।"},
+{shabd:"debit card",anka:12,kyon:"💳 ਡੈਬਿਟ ਕਾਰਡ ਦੀ ਗੱਲ।"},
+{shabd:"credit card",anka:12,kyon:"💳 ਕ੍ਰੈਡਿਟ ਕਾਰਡ ਦੀ ਗੱਲ।"},
+{shabd:"upi",anka:15,kyon:"📱 UPI ਦੀ ਗੱਲ — ਸ਼ੱਕੀ।"},
+{shabd:"gpay",anka:12,kyon:"📱 Google Pay ਦੀ ਗੱਲ।"},
+{shabd:"phonepe",anka:12,kyon:"📱 PhonePe ਦੀ ਗੱਲ।"},
+{shabd:"paytm",anka:12,kyon:"📱 Paytm ਦੀ ਗੱਲ।"},
+{shabd:"transfer",anka:12,kyon:"💸 ਪੈਸੇ ਟ੍ਰਾਂਸਫਰ ਕਰੋ।"},
+{shabd:"send money",anka:15,kyon:"💸 ਪੈਸੇ ਭੇਜੋ — ਸ਼ੱਕੀ।"},
+{shabd:"send rs",anka:15,kyon:"💸 ਰੁਪਏ ਭੇਜੋ — ਸ਼ੱਕੀ।"},
+{shabd:"payment",anka:10,kyon:"💳 ਪੇਮੈਂਟ ਦੀ ਗੱਲ।"},
+{shabd:"refund",anka:12,kyon:"↩️ ਰਿਫੰਡ ਦਾ ਲਾਲਚ।"},
+{shabd:"cashback",anka:12,kyon:"💵 ਕੈਸ਼ਬੈਕ ਦਾ ਲਾਲਚ।"},
+{shabd:"double paisa",anka:15,kyon:"💰 ਦੋਗਣੇ ਪੈਸੇ — ਲਾਲਚ।"},
+{shabd:"double money",anka:15,kyon:"💰 ਦੋਗਣੇ ਪੈਸੇ — ਲਾਲਚ।"},
+{shabd:"investment",anka:12,kyon:"📈 ਨਿਵੇਸ਼ ਦਾ ਲਾਲਚ।"},
+{shabd:"profit",anka:10,kyon:"📈 ਮੁਨਾਫ਼ੇ ਦਾ ਲਾਲਚ।"},
+{shabd:"earn",anka:10,kyon:"💵 ਕਮਾਈ ਦਾ ਲਾਲਚ।"},
+{shabd:"job",anka:8,kyon:"💼 ਨੌਕਰੀ ਦਾ ਲਾਲਚ।"},
+{shabd:"part time",anka:12,kyon:"💼 ਪਾਰਟ ਟਾਈਮ ਕੰਮ — ਸ਼ੱਕੀ।"},
+{shabd:"work from home",anka:12,kyon:"🏠 ਘਰੋਂ ਕੰਮ — ਸ਼ੱਕੀ।"},
+{shabd:"whatsapp",anka:10,kyon:"📱 WhatsApp 'ਤੇ ਸੰਪਰਕ ਕਰੋ।"},
+{shabd:"telegram",anka:12,kyon:"📱 Telegram 'ਤੇ ਸੰਪਰਕ — ਸ਼ੱਕੀ।"},
+{shabd:"secret",anka:12,kyon:"🤫 ਗੁਪਤ ਰੱਖੋ — ਸ਼ੱਕੀ।"},
+{shabd:"confidential",anka:12,kyon:"🤫 ਗੁਪਤ — ਸ਼ੱਕੀ।"},
+{shabd:"urgent",anka:12,kyon:"⚡ ਜ਼ਰੂਰੀ — ਜਲਦਬਾਜ਼ੀ।"},
+{shabd:"immediately",anka:12,kyon:"⚡ ਤੁਰੰਤ — ਜਲਦਬਾਜ਼ੀ।"},
+{shabd:"last chance",anka:12,kyon:"⚡ ਆਖਰੀ ਮੌਕਾ — ਜਲਦਬਾਜ਼ੀ।"},
+{shabd:"final notice",anka:12,kyon:"⚡ ਆਖਰੀ ਨੋਟਿਸ — ਧਮਕੀ।"},
+{shabd:"arrest",anka:15,kyon:"🚔 ਗਿਰਫਤਾਰੀ ਦੀ ਧਮਕੀ।"},
+{shabd:"police",anka:12,kyon:"🚔 ਪੁਲਿਸ ਦੀ ਧਮਕੀ।"},
+{shabd:"legal action",anka:15,kyon:"⚖️ ਕਾਨੂੰਨੀ ਕਾਰਵਾਈ ਦੀ ਧਮਕੀ।"},
+{shabd:"court",anka:12,kyon:"⚖️ ਅਦਾਲਤ ਦੀ ਧਮਕੀ।"},
+{shabd:"fine",anka:10,kyon:"💰 ਜੁਰਮਾਨੇ ਦੀ ਧਮਕੀ।"},
+{shabd:"tax",anka:10,kyon:"🧾 ਟੈਕਸ ਦੀ ਗੱਲ — ਸਾਵਧਾਨ।"},
+{shabd:"gift card",anka:12,kyon:"🎁 ਗਿਫਟ ਕਾਰਡ ਦਾ ਲਾਲਚ।"},
+{shabd:"bitcoin",anka:15,kyon:"₿ ਬਿਟਕੌਇਨ — ਸ਼ੱਕੀ।"},
+{shabd:"crypto",anka:15,kyon:"₿ ਕ੍ਰਿਪਟੋ — ਸ਼ੱਕੀ।"},
+{shabd:"hundi",anka:15,kyon:"💰 ਹੁੰਡੀ/ਚਿੱਟਾ — ਸ਼ੱਕੀ।"},
+{shabd:"hawala",anka:15,kyon:"💸 ਹਵਾਲਾ — ਸ਼ੱਕੀ।"},
+{shabd:"angreji",anka:15,kyon:"🎰 ਅੰਗਰੇਜ਼ੀ ਦਾ ਖੇਡ — ਸ਼ੱਕੀ।"},
+{shabd:"satta",anka:15,kyon:"🎰 ਸੱਟਾ — ਸ਼ੱਕੀ।"},
+{shabd:"matka",anka:15,kyon:"🎰 ਮਟਕਾ — ਸ਼ੱਕੀ।"},
+{shabd:"betting",anka:15,kyon:"🎰 ਸੱਟੇਬਾਜ਼ੀ — ਸ਼ੱਕੀ।"},
+{shabd:"lucky draw",anka:15,kyon:"🍀 ਲਕੀ ਡਰਾਅ — ਸ਼ੱਕੀ।"},
+{shabd:"lucky",anka:12,kyon:"🍀 ਲਕੀ — ਲਾਲਚ।"},
+{shabd:"selected",anka:12,kyon:"✅ ਚੁਣੇ ਗਏ — ਲਾਲਚ।"},
+{shabd:"chosen",anka:12,kyon:"✅ ਚੁਣੇ ਗਏ — ਲਾਲਚ।"},
+{shabd:"claim",anka:12,kyon:"🎁 ਦਾਅਵਾ ਕਰੋ — ਸ਼ੱਕੀ।"},
+{shabd:"redeem",anka:12,kyon:"🎁 ਰੀਡੀਮ ਕਰੋ — ਸ਼ੱਕੀ।"},
+{shabd:"customer care",anka:8,kyon:"📞 ਕਸਟਮਰ ਕੇਅਰ — ਸ਼ੱਕੀ।"},
+{shabd:"helpline",anka:8,kyon:"📞 ਹੈਲਪਲਾਈਨ — ਸ਼ੱਕੀ।"},
+{shabd:"support team",anka:8,kyon:"📞 ਸਪੋਰਟ ਟੀਮ — ਸ਼ੱਕੀ।"},
+{shabd:"government",anka:10,kyon:"🏛️ ਸਰਕਾਰ ਦਾ ਨਾਂ — ਸ਼ੱਕੀ।"},
+{shabd:"modi",anka:12,kyon:"🏛️ ਮੋਦੀ ਦਾ ਨਾਂ — ਸ਼ੱਕੀ।"},
+{shabd:"pmo",anka:12,kyon:"🏛️ PMO ਦਾ ਨਾਂ — ਸ਼ੱਕੀ।"},
+{shabd:"sarkar",anka:10,kyon:"🏛️ ਸਰਕਾਰ ਦਾ ਨਾਂ — ਸ਼ੱਕੀ।"}
+];
+</script>
+</body>
+</html>
