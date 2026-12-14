@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ਮੇਰੀ ਪੇਜ 🌟</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f0f2f5;margin:0;padding:20px;max-width:480px;margin:auto}
+.hero{background:linear-gradient(135deg,#7c4dff,#448aff);border-radius:20px;padding:28px 20px;text-align:center;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,0.2)}
+.hero h1{margin:0;font-size:28px}
+.hero p{margin:8px 0 0;font-size:15px;opacity:0.95}
+.card{background:#fff;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+.app-btn{display:block;text-decoration:none;border-radius:16px;padding:18px;margin:12px 0;color:#fff;font-size:18px;font-weight:bold;text-align:center;box-shadow:0 3px 8px rgba(0,0,0,0.15)}
+.app-blue{background:linear-gradient(135deg,#2196f3,#1565c0)}
+.app-green{background:linear-gradient(135deg,#4caf50,#2e7d32)}
+.app-btn small{display:block;font-size:12px;font-weight:normal;opacity:0.9;margin-top:4px}
+.share-btn{width:100%;padding:15px;border:none;border-radius:14px;background:linear-gradient(135deg,#ff9800,#f57c00);color:#fff;font-size:17px;font-weight:bold;cursor:pointer}
+.note{font-size:12px;color:#888;text-align:center;margin:10px 0 0}
+h2{font-size:18px;margin:4px 0 8px;color:#333}
+</style>
+</head>
+<body>
+
+<div class="hero">
+<h1>ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਦੋਸਤੋ! 👋</h1>
+<p>ਇਹ ਮੇਰੀਆਂ ਆਪਣਿਆਂ ਹੱਥਾਂ ਨਾਲ ਬਣਾਈਆਂ ਐਪਾਂ ਹਨ 📱</p>
+</div>
+
+<div class="card">
+<h2>🔍 ਮੇਰੀਆਂ ਐਪਾਂ ਅਜਮਾਓ:</h2>
+
+<a class="app-btn app-blue" href="app.html">📸 AI ਸਕੈਮ ਜਾਂਚ
+<small>ਸਕਰੀਨਸ਼ਾਟ ਪਾਓ — AI ਦੱਸੇਗਾ ਸਕੈਮ ਹੈ ਜਾਂ ਨਹੀਂ 🤖</small></a>
+
+<a class="app-btn app-green" href="janch.html">🛡️ ਸਕੈਮ ਜਾਂਚ (ਰੂਲ ਵਾਲਾ)
+<small>ਸੁਨੇਹਾ ਪੇਸਟ ਕਰੋ — ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ ਜਾਂਚ! ⚡</small></a>
+
+<button class="share-btn" onclick="shareKaro()">📤 ਇਹ ਪੇਜ ਸ਼ੇਅਰ ਕਰੋ</button>
+<p class="note" id="note">ਦੋਸਤਾਂ ਨੂੰ ਭੇਜੋ — ਉਹ ਵੀ ਵਰਤਣ! 😄</p>
+</div>
+
+<div class="card">
+<p class="note">🔒 ਸਭ ਕੁਝ ਮੁਫ਼ਤ — ਕੋਈ ਲਾਗਇਨ ਨਹੀਂ, ਕੋਈ ਵੀ ਜਾਣਕਾਰੀ ਇਕੱਠੀ ਨਹੀਂ ਹੁੰਦੀ!</p>
+<p class="note">ਪਿਆਰ ਨਾਲ ਫ਼ੋਨ 'ਤੇ ਬਣਾਈ ❤️ | ਮੇਰੀ ਪੇਜ v1.0</p>
+</div>
+
+<script>
+function shareKaro(){
+  var data={title:"ਮੇਰੀ ਪੇਜ 🌟",text:"ਮੇਰੀਆਂ ਬਣਾਈਆਂ ਐਪਾਂ ਦੇਖੋ!",url:location.href};
+  if(navigator.share){
+    navigator.share(data).catch(function(){});
+  }else{
+    try{
+      navigator.clipboard.writeText(location.href);
+      document.getElementById("note").innerHTML="✅ ਲਿੰਕ ਕਾਪੀ ਹੋ ਗਿਆ — ਜਿੱਥੇ ਚਾਹੋ ਪੇਸਟ ਕਰੋ!";
+    }catch(e){
+      document.getElementById("note").innerHTML="📋 ਉੱਪਰ ਵਾਲੇ ਲਿੰਕ ਤੋਂ ਕਾਪੀ ਕਰੋ!";
+    }
+  }
+}
+</script>
+</body>
+</html>
