@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR ਬਣਾਓ 🔳</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f0f2f5;margin:0;padding:16px;max-width:480px;margin:auto}
+.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+h1{font-size:24px;margin:0 0 4px;color:#333}
+.sub{font-size:13px;color:#777;margin:4px 0}
+button{width:100%;padding:14px;border:none;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer}
+.btn-purple{background:#7c4dff;color:#fff;margin-top:10px}
+.btn-blue{background:#2196f3;color:#fff;margin-top:10px}
+.btn-gray{background:#eeeeee;color:#333;margin-top:10px}
+input[type=text]{width:100%;border:2px solid #ddd;border-radius:12px;padding:12px;font-size:15px;box-sizing:border-box}
+#qrBox{text-align:center;padding:10px}
+#qrBox img,#qrBox canvas{max-width:100%;height:auto;border-radius:8px}
+#errBox{display:none}
+#result{display:none}
+#ready{color:#2e7d32;font-weight:bold}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h1>🔳 QR ਬਣਾਓ</h1>
+<p class="sub">ਕੁਝ ਵੀ ਲਿਖੋ — ਲਿੰਕ, ਨਾਂ, WiFi, ਸੁਨੇਹਾ... → QR ਕੋਡ ਆਪ ਬਣੇਗਾ! ✨</p>
+<p class="sub" id="ready">✅ v1.0 ਤਿਆਰ ਹੈ — ਲਿਖੋ ਤੇ ਬਣਾਓ!</p>
+</div>
+
+<div class="card" id="errBox">
+<h2>⚠️ ਧਿਆਨ ਦਿਓ</h2>
+<p class="sub" id="errText"></p>
+</div>
+
+<div class="card">
+<h2>✏️ ਇੱਥੇ ਲਿਖੋ</h2>
+<input type="text" id="txtInput" placeholder="ਜਿਵੇਂ: https://ls906770-arch.github.io/scam-check/home.html">
+<button class="btn-gray" onclick="meriPage()">🌟 ਮੇਰੀ ਪੇਜ ਦਾ ਲਿੰਕ ਪਾਓ</button>
+<button class="btn-purple" onclick="banao()">ਬਣਾਓ 🔳</button>
+</div>
+
+<div class="card" id="result">
+<h2>🎉 ਤੁਹਾਡਾ QR ਕੋਡ!</h2>
+<div id="qrBox"></div>
+<button class="btn-blue" onclick="downloadKaro()">📥 ਫੋਟੋ ਡਾਊਨਲੋਡ ਕਰੋ</button>
+<p class="sub" style="text-align:center">ਸਕਰੀਨਸ਼ਾਟ ਵੀ ਲੈ ਸਕਦੇ ਹੋ! 📸</p>
+</div>
+
+<div class="card">
+<p class="sub" style="text-align:center">🔒 ਸਭ ਤੁਹਾਡੇ ਫੋਨ 'ਤੇ | v1.0 — QR ਵਾਲਾ! 🔳</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+function dikhaoError(msg){document.getElementById("errText").innerHTML=msg;document.getElementById("errBox").style.display="block";window.scrollTo(0,0);}
+function bandKaroError(){document.getElementById("errBox").style.display="none";}
+
+function meriPage(){
+  document.getElementById("txtInput").value="https://ls906770-arch.github.io/scam-check/home.html";
+  bandKaroError();
+}
+
+function banao(){
+  bandKaroError();
+  var t=document.getElementById("txtInput").value.trim();
+  if(t.length===0){
+    dikhaoError("ਪਹਿਲਾਂ ਕੁਝ ਲਿਖੋ ✏️<br><br>ਉੱਪਰ ਵਾਲੇ ਖਾਨੇ ਵਿੱਚ ਲਿੰਕ ਜਾਂ ਸੁਨੇਹਾ ਲਿਖੋ, ਫਿਰ 'ਬਣਾਓ' ਦਬਾਓ।");
+    document.getElementById("result").style.display="none";
+    return;
+  }
+  if(typeof QRCode==="undefined"){
+    dikhaoError("ਇੰਟਰਨੈੱਟ ਦੀ ਲੋੜ ਹੈ 🌐<br><br>ਪਹਿਲੀ ਵਾਰ ਲਾਈਬ੍ਰੇਰੀ ਡਾਊਨਲੋਡ ਹੁੰਦੀ ਹੈ। ਇੰਟਰਨੈੱਟ ਚੱਲ ਰਿਹਾ ਹੈ ਤਾਂ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।");
+    return;
+  }
+  var box=document.getElementById("qrBox");
+  box.innerHTML="";
+  new QRCode(box,{text:t,width:230,height:230,colorDark:"#222222",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});
+  document.getElementById("result").style.display="block";
+  window.scrollTo({top:document.getElementById("result").offsetTop,behavior:"smooth"});
+}
+
+function downloadKaro(){
+  var box=document.getElementById("qrBox");
+  var c=box.querySelector("canvas");
+  var url="";
+  if(c){url=c.toDataURL("image/png");}
+  else{
+    var img=box.querySelector("img");
+    if(img&&img.src&&img.src.indexOf("data:")===0){url=img.src;}
+  }
+  if(url===""){
+    dikhaoError("ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ 😕<br><br>ਸਕਰੀਨਸ਼ਾਟ ਲੈ ਲਵੋ 📸");
+    return;
+  }
+  var a=document.createElement("a");
+  a.href=url;
+  a.download="mera-qr.png";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+window.onerror=function(){dikhaoError("⚠️ ਕੋਡ ਵਿੱਚ ਸਮੱਸਿਆ!<br><br>ਪੰਨਾ ਰੀਫਰੈਸ਼ ਕਰੋ।");return true;};
+</script>
+</body>
+</html>
