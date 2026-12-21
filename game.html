@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ਸਕੈਮ-ਪਛਾਣ ਖੇਡ 🎮🕵️</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:"Noto Sans Gurmukhi","Noto Sans",Arial,sans-serif;background:#1a1a2e;margin:0;padding:18px;max-width:480px;margin:auto;color:#eee}
+h1{font-size:26px;color:#ffd166;text-align:center;margin:8px 0}
+.top{display:flex;justify-content:space-between;align-items:center;margin:10px 0 4px}
+.score-chip{background:#ffd166;color:#1a1a2e;border-radius:20px;padding:6px 14px;font-weight:bold;font-size:15px}
+.q-count{font-size:13px;color:#aaa}
+.bar{height:10px;background:#333;border-radius:5px;margin:6px 0 16px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,#06d6a0,#ffd166);border-radius:5px;transition:width .4s}
+.msg-card{background:#fff;color:#222;border-radius:18px;padding:18px;box-shadow:0 8px 22px rgba(0,0,0,0.35)}
+.msg-sender{font-size:12px;font-weight:bold;color:#6a5ae0;margin-bottom:6px}
+.msg-text{font-size:16px;line-height:1.75;white-space:pre-wrap}
+.msg-time{font-size:11px;color:#999;text-align:right;margin-top:8px}
+.btn-row{display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;padding:16px;border:none;border-radius:16px;font-size:17px;font-weight:bold;cursor:pointer;font-family:inherit}
+.btn-scam{background:linear-gradient(135deg,#ef476f,#c9184a);color:#fff}
+.btn-real{background:linear-gradient(135deg,#06d6a0,#059669);color:#fff}
+.btn:disabled{opacity:0.45}
+.btn-next{width:100%;margin-top:12px;background:linear-gradient(135deg,#6a5ae0,#9c27b0);color:#fff;display:none}
+.feedback{border-radius:16px;padding:16px;margin-top:14px;display:none}
+.fb-good{background:#0b3d2e;border:2px solid #06d6a0}
+.fb-bad{background:#3d0b1a;border:2px solid #ef476f}
+.fb-title{font-size:18px;font-weight:bold;margin-bottom:6px}
+.fb-why{font-size:14px;line-height:1.7}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.start-screen,.end-screen{text-align:center}
+.start-btn{width:100%;padding:18px;border:none;border-radius:16px;background:linear-gradient(135deg,#ffd166,#f77f00);color:#1a1a2e;font-size:19px;font-weight:bold;cursor:pointer;font-family:inherit;margin-top:14px}
+.rules{background:#25253e;border-radius:16px;padding:16px;margin-top:16px;text-align:right;font-size:13.5px;line-height:2}
+.ready{color:#06d6a0;font-size:13px;text-align:center;margin:8px 0;font-weight:bold}
+.medal{font-size:76px;margin:10px 0}
+.end-title{font-size:26px;color:#ffd166;font-weight:bold}
+.end-line{font-size:16px;color:#ccc;margin:10px 0;line-height:1.8}
+.share-btn{width:100%;padding:15px;border:none;border-radius:16px;background:linear-gradient(135deg,#118ab2,#073b4c);color:#fff;font-size:16px;font-weight:bold;cursor:pointer;font-family:inherit;margin-top:10px}
+.footer-card{background:#25253e;border-radius:16px;padding:14px;margin-top:18px;text-align:center}
+.footer-card p{margin:5px 0;color:#9aa;line-height:1.7;font-size:12px}
+#errBox{background:#7f1d1d;color:#fecaca;padding:12px;border-radius:12px;font-size:13px;margin:10px 0;display:none}
+</style>
+</head>
+<body>
+
+<h1>🎮 ਸਕੈਮ-ਪਛਾਣ ਖੇਡ 🕵️</h1>
+<div class="ready">✅ v1.0 ਤਿਆਰ ਹੈ — ਖੇਡ ਸ਼ੁਰੂ ਕਰੋ! 🎮</div>
+
+<div id="errBox"></div>
+
+<!-- ਸ਼ੁਰੂਆਤੀ ਸਕਰੀਨ -->
+<div class="start-screen" id="startScreen">
+  <div class="msg-card" style="text-align:right">
+    <div class="msg-text">10 ਸੁਨੇਹੇ ਆਉਣਗੇ — ਕੋਈ <b>ਅਸਲੀ</b>, ਕੋਈ <b>ਸਕੈਮ</b>! 🤔<br>
+    ਹਰੇਕ 'ਤੇ ਆਪਣਾ ਫ਼ੈਸਲਾ ਸੁਣਾਓ — <b>ਸਹੀ</b> = ਪੁਆਇੰਟ! 🏆<br>
+    ਅੰਤ ਵਿੱਚ ਮਿਲੇਗਾ <b>ਮੈਡਲ</b> 🥇🥈🥉</div>
+  </div>
+  <div class="rules">
+    🔹 ਸੁਨੇਹੇ ਪੜ੍ਹੋ ਧਿਆਨ ਨਾਲ<br>
+    🔹 <b>🚨 ਸਕੈਮ!</b> ਜਾਂ <b>✅ ਅਸਲੀ!</b> ਦਬਾਓ<br>
+    🔹 ਹਰ ਜਵਾਬ ਤੋਂ ਬਾਅਦ <b>ਕਾਰਨ</b> ਵੀ ਸਿੱਖੋ!
+  </div>
+  <button class="start-btn" onclick="khedShuru()">▶ ਖੇਡ ਸ਼ੁਰੂ ਕਰੋ!</button>
+</div>
+
+<!-- ਖੇਡ -->
+<div id="gameScreen" style="display:none">
+  <div class="top">
+    <div class="score-chip">🏆 <span id="score">0</span></div>
+    <div class="q-count">ਸਵਾਲ <span id="qNow">1</span>/<span id="qTotal">10</span></div>
+  </div>
+  <div class="bar"><div class="bar-fill" id="barFill" style="width:10%"></div></div>
+
+  <div class="msg-card" id="msgCard">
+    <div class="msg-sender" id="msgSender"></div>
+    <div class="msg-text" id="msgText"></div>
+    <div class="msg-time">ਅੱਜ</div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-scam" id="btnScam" onclick="jawabDo(true)">🚨 ਸਕੈਮ!</button>
+    <button class="btn btn-real" id="btnReal" onclick="jawabDo(false)">✅ ਅਸਲੀ!</button>
+  </div>
+
+  <div class="feedback" id="feedback">
+    <div class="fb-title" id="fbTitle"></div>
+    <div class="fb-why" id="fbWhy"></div>
+  </div>
+
+  <button class="btn btn-next" id="btnNext" onclick="agla()">ਅਗਲਾ ▶</button>
+</div>
+
+<!-- ਅੰਤ -->
+<div class="end-screen" id="endScreen" style="display:none">
+  <div class="medal" id="medal">🥇</div>
+  <div class="end-title" id="endTitle"></div>
+  <div class="end-line" id="endLine"></div>
+  <button class="start-btn" onclick="khedShuru()">🔄 ਮੁੜ ਖੇਡੋ!</button>
+  <button class="share-btn" onclick="shareKaro()">📤 ਸਕੋਰ ਸ਼ੇਅਰ ਕਰੋ!</button>
+</div>
+
+<div class="footer-card">
+  <p>🕵️ ਸਿੱਖੋ — ਤਾਂ ਜੋ ਕੋਈ ਤੁਹਾਨੂੰ ਬੇਵਕੂਫ਼ ਨਾ ਬਣਾ ਸਕੇ!</p>
+  <p>🎮 ਸਕੈਮ-ਪਛਾਣ ਖੇਡ | v1.0 — ਮਜ਼ੇ ਨਾਲ ਸਿੱਖੋ! 🕵️</p>
+</div>
+
+<script>
+window.onerror=function(m,s,l){var b=document.getElementById("errBox");b.style.display="block";b.innerHTML="⚠️ ਛੋਟੀ ਸਮੱਸਿਆ — ਪੰਨਾ ਤਾਜ਼ਾ ਕਰੋ 🔄";};
+
+var sabSavala=[
+ {sender:"📨 SMS: 7788",text:"ਵਧਾਈ ਹੋਵੇ! 🎉 ਤੁਸੀਂ RM50,000 ਦੀ ਲਾਟਰੀ ਜਿੱਤੀ ਹੈ! ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ RM500 ਫ਼ੀਸ ਪਹਿਲਾਂ ਭੇਜੋ।",scam:true,why:"ਇਨਾਮ ਲਈ ਪਹਿਲਾਂ ਪੈਸੇ ਮੰਗਣਾ = 100% ਸਕੈਮ! ਅਸਲੀ ਇਨਾਮ ਵਿੱਚ ਫ਼ੀਸ ਨਹੀਂ ਲੱਗਦੀ। 🚨"},
+ {sender:"💬 WhatsApp: ਮੰਮੀ",text:"Beta, roti ready hai. Jaldi aa ja 🫓",scam:false,why:"ਸਾਦਾ ਘਰੇਲੂ ਸੁਨੇਹਾ — ਨਾ ਪੈਸੇ, ਨਾ ਲਿੰਕ, ਨਾ ਜਲਦਬਾਜ਼ੀ। ਇਹ ਅਸਲੀ ਹੈ! ✅"},
+ {sender:"📨 SMS: TNG",text:"TNG eWallet: ਤੁਹਾਡਾ ਖਾਤਾ ਬੰਦ ਹੋਣ ਵਾਲਾ ਹੈ! ਹੁਣੇ ਲਾਗਇਨ ਕਰੋ: bit.ly/tng-verify",scam:true,why:"ਛੋਟਾ ਕੀਤਾ ਲਿੰਕ (bit.ly) + ਡਰ ਦੀ ਜਲਦਬਾਜ਼ੀ = ਸਕੈਮ! ਅਸਲੀ ਕੰਪਨੀ ਲਿੰਕ ਛੋਟਾ ਨਹੀਂ ਕਰਦੀ। 🔗"},
+ {sender:"📨 SMS: Maybank",text:"Your Maybank OTP is 884521. Do not share this with anyone.",scam:false,why:"ਅਸਲੀ ਬੈਂਕ ਸੁਨੇਹਿਆਂ ਵਿੱਚ ਸਾਵਧਾਨੀ ਲਿਖੀ ਹੁੰਦੀ ਹੈ ਤੇ ਕੋਈ ਲਿੰਕ/ਜਵਾਬ ਨਹੀਂ ਮੰਗਿਆ ਜਾਂਦਾ। ✅"},
+ {sender:"💬 WhatsApp: Unknown",text:"Hi dear, I am stuck in London 😢 Please send RM2000 via Western Union. I will return soon. - Uncle",scam:true,why:"ਅਣਜਾਣ ਬੰਦਾ + ਫ਼ਸਾਉਣ ਵਾਲੀ ਕਹਾਣੀ + Western Union = ਪੁਰਾਣਾ ਪਰ ਅਜੇ ਵੀ ਤਰੁੜਦਾ ਸਕੈਮ! 💸"},
+ {sender:"📨 SMS: WhatsApp",text:"WhatsApp: Your code is 412-998. Don't share it.",scam:false,why:"ਇਹ ਅਸਲੀ WhatsApp ਕੋਡ ਸੁਨੇਹਾ ਹੈ — ਪਰ ਯਾਦ ਱ੱਖੋ: ਇਹ ਕੋਡ ਕਿਸੇ ਨੂੰ ਵੀ ਨਹੀਂ ਦੱਸਣਾ! 🔐"},
+ {sender:"📞 Call: Unknown",text:"Bank Negara: Your ATM card is blocked! Call 011-23456789 now and share your PIN to unblock.",scam:true,why:"ਕੋਈ ਵੀ ਬੈਂਕ ਫ਼ੋਨ 'ਤੇ PIN ਨਹੀਂ ਪੁੱਛਦੀ! ਇਹ ਸਿੱਧਾ ਖਾਤਾ ਲੁੱਟਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਹੈ। 🚨"},
+ {sender:"📨 SMS: Maybank",text:"Your account is credited with RM2,500. Available balance: RM3,120.55",scam:false,why:"ਸਿਰਫ਼ ਜਾਣਕਾਰੀ ਵਾਲਾ ਸੁਨੇਹਾ — ਨਾ ਲਿੰਕ, ਨਾ ਕੋਈ ਮੰਗ। ਇਹ ਅਸਲੀ ਬੈਂਕ ਸੁਨੇਹਾ ਹੈ। ✅"},
+ {sender:"💬 WhatsApp: Unknown",text:"FREE iPhone 17! 🎁 Only 3 left! Claim now: http://free-iphone-win.top/claim",scam:true,why:"ਮੁਫ਼ਤ iPhone + ਗਿਣਤੀ ਦੀ ਜਲਦਬਾਜ਼ੀ + ਸ਼ੱਕੀ '.top' ਵਾਲਾ ਲਿੰਕ = ਸਕੈਮ! ਇੱਦਾਂ ਨੂੰ 'ਫ਼ਸਾਉਣ ਵਾਲਾ ਚਾਰਾ' ਕਹਿੰਦੇ ਹਨ। 🎣"},
+ {sender:"📨 SMS: 3322",text:"CONGRATS! Your number won RM8,888 lucky draw! Send IC copy + RM100 processing fee to claim.",scam:true,why:"ਲਾਟਰੀ + ਪਛਾਣ-ਪੱਤਰ (IC) + ਫ਼ੀਸ — ਤਿੰਨੇ ਸਕੈਮ ਦੇ ਨਿਸ਼ਾਨ ਇੱਕੋ ਜਗ੍ਹਾ! IC ਕਦੇ ਨਾ ਭੇਜੋ। 🚨"}
+];
+
+var hul=0, score=0, jawabDitta=false;
+
+function khedShuru(){
+  hul=0; score=0;
+  document.getElementById("startScreen").style.display="none";
+  document.getElementById("endScreen").style.display="none";
+  document.getElementById("gameScreen").style.display="block";
+  document.getElementById("score").textContent="0";
+  savalDikhao();
+}
+
+function savalDikhao(){
+  jawabDitta=false;
+  var s=sabSavala[hul];
+  document.getElementById("qNow").textContent=(hul+1);
+  document.getElementById("qTotal").textContent=sabSavala.length;
+  document.getElementById("barFill").style.width=((hul+1)/sabSavala.length*100)+"%";
+  document.getElementById("msgSender").textContent=s.sender;
+  document.getElementById("msgText").textContent=s.text;
+  document.getElementById("feedback").style.display="none";
+  document.getElementById("feedback").className="feedback";
+  document.getElementById("btnNext").style.display="none";
+  document.getElementById("btnScam").disabled=false;
+  document.getElementById("btnReal").disabled=false;
+}
+
+function jawabDo(pasand){
+  if(jawabDitta) return;
+  jawabDitta=true;
+  document.getElementById("btnScam").disabled=true;
+  document.getElementById("btnReal").disabled=true;
+  var s=sabSavala[hul];
+  var sahi=(pasand===s.scam);
+  if(sahi){ score++; document.getElementById("score").textContent=score; }
+  var fb=document.getElementById("feedback");
+  fb.style.display="block";
+  fb.className="feedback "+(sahi?"fb-good":"fb-bad shake");
+  document.getElementById("fbTitle").innerHTML=sahi?"✅ ਸਹੀ ਜਵਾਬ! +1 🏆":"❌ ਗ਼ਲਤ!";
+  document.getElementById("fbWhy").innerHTML="<b>ਕਾਰਨ:</b> "+s.why;
+  document.getElementById("btnNext").style.display="block";
+  if(hul>=sabSavala.length-1){
+    document.getElementById("btnNext").innerHTML="ਨਤੀਜਾ ਵੇਖੋ 🏁";
+  }
+}
+
+function agla(){
+  if(hul>=sabSavala.length-1){
+    antDikhao();
+    return;
+  }
+  hul++;
+  savalDikhao();
+}
+
+function antDikhao(){
+  document.getElementById("gameScreen").style.display="none";
+  document.getElementById("endScreen").style.display="block";
+  var total=sabSavala.length;
+  var medal="🎯",title="",line="";
+  if(score>=9){ medal="🥇"; title="ਸਕੈਮ ਖੋਜੀ ਮਾਸਟਰ! 🕵️‍♂️"; line="ਤੁਸੀਂ ਤਾਂ ਸਕੈਮਾਂ ਦੇ ਬਾਪ ਹੋ! ਕੋਈ ਤੁਹਾਨੂੰ ਬੇਵਕੂਫ਼ ਨਹੀਂ ਬਣਾ ਸਕਦਾ! 💪"; }
+  else if(score>=7){ medal="🥈"; title="ਸ਼ਾਨਦਾਰ ਪਛਾਣ! 👏"; line="ਬਹੁਤ ਵਧੀਆ! ਥੋੜ੍ਹੇ ਨਿਸ਼ਾਨ ਹੋਰ ਸਿੱਖ ਲਓ — ਮਾਸਟਰ ਬਣ ਜਾਓਗੇ! 🎯"; }
+  else if(score>=5){ medal="🥉"; title="ਚੱਲੇਗਾ — ਹੋਰ ਸਿੱਖੋ! 📚"; line="ਅੱਧੇ ਸਹੀ! ਹਰ ਗ਼ਲਤੀ ਤੋਂ ਇੱਕ ਸਿੱਖ — ਦੁਬਾਰਾ ਖੇਡੋ! 🔄"; }
+  else{ medal="🎯"; title="ਹੁਣ ਸਿੱਖ ਗਏ! 🌱"; line="ਕੋਈ ਗੱਲ ਨਹੀਂ — ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਸਿੱਖਣ ਵਾਲੇ ਹੀ ਜਿੱਤਦੇ ਹਨ! ਮੁੜ ਖੇਡੋ! 💪"; }
+  document.getElementById("medal").textContent=medal;
+  document.getElementById("endTitle").textContent=title;
+  document.getElementById("endLine").innerHTML="ਤੁਹਾਡਾ ਸਕੋਰ: <b>"+score+" / "+total+"</b><br>"+line;
+}
+
+function shareKaro(){
+  var data={title:"🎮 ਸਕੈਮ-ਪਛਾਣ ਖੇਡ",text:"ਮੈਂ ਸਕੈਮ-ਪਛਾਣ ਖੇਡ ਵਿੱਚ "+score+"/"+sabSavala.length+" ਸਹੀ ਕੀਤੇ! 🕵️ ਤੁਸੀਂ ਅਜ਼ਮਾਓ!",url:location.href};
+  if(navigator.share){
+    navigator.share(data).catch(function(){});
+  }else{
+    try{
+      navigator.clipboard.writeText(location.href);
+      alert("📋 ਲਿੰਕ ਕਾਪੀ ਹੋ ਗਿਆ!");
+    }catch(e){
+      alert("📋 ਉੱਪਰ ਵਾਲਾ ਲਿੰਕ ਕਾਪੀ ਕਰਕੇ ਸ਼ੇਅਰ ਕਰੋ!");
+    }
+  }
+}
+</script>
+</body>
+</html>
