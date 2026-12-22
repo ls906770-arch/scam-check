@@ -1,0 +1,3295 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ਖੇਡ ਮੇਲਾ — ਮੁਫ਼ਤ ਪੰਜਾਬੀ ਗੇਮ ਹੱਬ</title>
+<style>
+  /* ===== Theme Variables ===== */
+  :root {
+    --bg: #FFF7EB;
+    --bg-pattern: rgba(217, 119, 6, 0.065);
+    --surface: #FFFFFF;
+    --surface-soft: #FFF1DC;
+    --surface-alt: #FDF6EC;
+    --ink: #1F1B44;
+    --ink-body: #3E3960;
+    --ink-muted: #6C6588;
+    --border: #E8D5BC;
+    --shadow-edge: #DBC19E;
+    --primary: #D97706;
+    --primary-bright: #F59E0B;
+    --primary-dark: #B45309;
+    --primary-soft: #FEF3C7;
+    --accent: #C2185B;
+    --accent-bright: #E91E63;
+    --accent-dark: #8E0E42;
+    --accent-soft: #FCE4EC;
+    --teal: #0F766E;
+    --teal-bright: #14B8A6;
+    --teal-dark: #115E59;
+    --teal-soft: #CCFBF1;
+    --indigo: #4338CA;
+    --indigo-soft: #E0E7FF;
+    --good: #15803D;
+    --good-soft: #DCFCE7;
+    --bad: #B91C1C;
+    --bad-soft: #FEE2E2;
+    --gold: #F59E0B;
+    --radius: 20px;
+    --radius-sm: 14px;
+    --font: 'Noto Sans Gurmukhi', 'Kohinoor Gurmukhi', 'Gurmukhi Sangam MN', 'Gurmukhi MN', 'Nirmala UI', 'Raavi', 'Mukta Mahee', 'FreeSans', system-ui, -apple-system, sans-serif;
+    --phulkari-1: #C2185B;
+    --phulkari-2: #F59E0B;
+    --phulkari-3: #0F766E;
+    --phulkari-4: #4338CA;
+  }
+
+  [data-theme="phulkari"] {
+    --bg: #FFF1F5;
+    --bg-pattern: rgba(194, 24, 91, 0.06);
+    --surface: #FFFFFF;
+    --surface-soft: #FDE4EC;
+    --surface-alt: #FFF5F8;
+    --border: #F2C6D5;
+    --shadow-edge: #E5A9BE;
+    --primary: #C2185B;
+    --primary-bright: #EC407A;
+    --primary-dark: #8E0E42;
+    --primary-soft: #FCE4EC;
+    --accent: #D97706;
+    --accent-bright: #F59E0B;
+    --accent-dark: #A15204;
+    --accent-soft: #FEF3C7;
+    --teal: #0F766E;
+  }
+
+  [data-theme="raat"] {
+    --bg: #17142D;
+    --bg-pattern: rgba(245, 158, 11, 0.07);
+    --surface: #231F42;
+    --surface-soft: #2E2954;
+    --surface-alt: #1E1A39;
+    --ink: #FFF6E5;
+    --ink-body: #E2D9F3;
+    --ink-muted: #ABA2CC;
+    --border: #3C356A;
+    --shadow-edge: #0E0B1E;
+    --primary: #F59E0B;
+    --primary-bright: #FBBF24;
+    --primary-dark: #B45309;
+    --primary-soft: rgba(245, 158, 11, 0.16);
+    --accent: #F43F5E;
+    --accent-bright: #FB7185;
+    --accent-dark: #BE123C;
+    --accent-soft: rgba(244, 63, 94, 0.18);
+    --teal: #2DD4BF;
+    --teal-bright: #5EEAD4;
+    --teal-dark: #0F766E;
+    --teal-soft: rgba(45, 212, 191, 0.16);
+    --indigo: #818CF8;
+    --indigo-soft: rgba(129, 140, 248, 0.18);
+    --good: #4ADE80;
+    --good-soft: rgba(74, 222, 128, 0.16);
+    --bad: #FB7185;
+    --bad-soft: rgba(251, 113, 133, 0.18);
+  }
+
+  /* ===== Base Reset ===== */
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: var(--font);
+    background-color: var(--bg);
+    color: var(--ink-body);
+    line-height: 1.5;
+    min-height: 100vh;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+
+  /* Subtle Phulkari diamond tapestry background */
+  body {
+    background-image:
+      linear-gradient(45deg, var(--bg-pattern) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--bg-pattern) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--bg-pattern) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--bg-pattern) 75%);
+    background-size: 48px 48px;
+    background-position: 0 0, 0 24px, 24px -24px, -24px 0;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  button, input, select, textarea { font-family: inherit; }
+  button { cursor: pointer; }
+  .hidden { display: none !important; }
+
+  /* ===== Phulkari Ribbon ===== */
+  .phulkari-ribbon {
+    height: 10px;
+    width: 100%;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--phulkari-1) 0 18px,
+      var(--phulkari-2) 18px 36px,
+      var(--phulkari-3) 36px 54px,
+      var(--phulkari-4) 54px 72px
+    );
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+
+  /* ===== Container ===== */
+  .app-shell {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 16px 16px 40px;
+  }
+
+  /* ===== Header ===== */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    box-shadow: 0 4px 0 var(--shadow-edge);
+    border-radius: var(--radius);
+    padding: 10px 16px;
+    margin-bottom: 18px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: var(--ink);
+    text-align: left;
+  }
+  .brand-logo {
+    width: 44px; height: 44px; flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+  .brand:hover .brand-logo { transform: rotate(-6deg) scale(1.06); }
+  .brand-title {
+    font-size: 1.32rem;
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .brand-sub {
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+    font-weight: 600;
+    display: block;
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pill-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    border: 2px solid var(--primary-bright);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+  [data-theme="raat"] .pill-stat { color: #FDE68A; }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 38px;
+    padding: 0 11px;
+    border-radius: 12px;
+    background: var(--surface-alt);
+    border: 2px solid var(--border);
+    box-shadow: 0 2px 0 var(--shadow-edge);
+    color: var(--ink);
+    font-size: 0.84rem;
+    font-weight: 700;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+  }
+  .icon-btn:hover { background: var(--surface-soft); }
+  .icon-btn:active { transform: translateY(2px); box-shadow: 0 0 0 var(--shadow-edge); }
+  .icon-btn.square { width: 38px; padding: 0; font-size: 1.05rem; }
+
+  .profile-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 12px 4px 5px;
+    border-radius: 999px;
+    background: var(--surface-alt);
+    border: 2px solid var(--border);
+    box-shadow: 0 2px 0 var(--shadow-edge);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.85rem;
+    max-width: 170px;
+  }
+  .profile-btn span.pname {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .profile-avatar {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    display: grid; place-items: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  /* ===== Buttons ===== */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 11px 20px;
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 0.96rem;
+    border: 2px solid transparent;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    text-decoration: none;
+  }
+  .btn:active { transform: translateY(3px); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .btn-primary {
+    background: linear-gradient(180deg, var(--primary-bright), var(--primary));
+    color: #FFFFFF;
+    border-color: var(--primary-dark);
+    box-shadow: 0 4px 0 var(--primary-dark);
+  }
+  .btn-primary:hover:not(:disabled) { filter: brightness(1.04); }
+  .btn-primary:active:not(:disabled) { box-shadow: 0 1px 0 var(--primary-dark); }
+
+  [data-theme="raat"] .btn-primary { color: #1B1638; }
+
+  .btn-accent {
+    background: linear-gradient(180deg, var(--accent-bright), var(--accent));
+    color: #FFFFFF;
+    border-color: var(--accent-dark);
+    box-shadow: 0 4px 0 var(--accent-dark);
+  }
+  .btn-accent:active:not(:disabled) { box-shadow: 0 1px 0 var(--accent-dark); }
+
+  .btn-teal {
+    background: linear-gradient(180deg, #14B8A6, var(--teal));
+    color: #FFFFFF;
+    border-color: var(--teal-dark);
+    box-shadow: 0 4px 0 var(--teal-dark);
+  }
+  .btn-teal:active:not(:disabled) { box-shadow: 0 1px 0 var(--teal-dark); }
+
+  .btn-soft {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--border);
+    box-shadow: 0 3px 0 var(--shadow-edge);
+  }
+  .btn-soft:hover:not(:disabled) { background: var(--surface-soft); }
+  .btn-soft:active:not(:disabled) { box-shadow: 0 0 0 var(--shadow-edge); }
+
+  .btn-sm { padding: 7px 14px; font-size: 0.85rem; border-radius: 11px; }
+
+  /* ===== Hero ===== */
+  .hero {
+    position: relative;
+    background: linear-gradient(135deg, #FFF3D1 0%, #FFE1EA 52%, #D9F7F3 100%);
+    border: 2px solid var(--border);
+    box-shadow: 0 6px 0 var(--shadow-edge);
+    border-radius: 26px;
+    padding: 24px 24px 22px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 18px;
+    align-items: center;
+  }
+  [data-theme="raat"] .hero {
+    background: linear-gradient(135deg, #2D2352 0%, #3F1D3F 55%, #163C40 100%);
+  }
+
+  .free-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 2px solid var(--teal);
+    color: var(--teal-dark);
+    font-size: 0.79rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  [data-theme="raat"] .free-badge { color: var(--teal-bright); }
+
+  .hero h1 {
+    margin: 0 0 6px;
+    font-size: clamp(1.55rem, 3.2vw, 2.25rem);
+    line-height: 1.2;
+    color: var(--ink);
+    font-weight: 800;
+  }
+  .hero p {
+    margin: 0 0 14px;
+    font-size: 0.98rem;
+    color: var(--ink-body);
+    max-width: 52ch;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    align-items: center;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .stat-tile {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    box-shadow: 0 3px 0 var(--shadow-edge);
+    border-radius: 16px;
+    padding: 12px 14px;
+    text-align: center;
+  }
+  .stat-tile .val {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+  .stat-tile .lbl {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-top: 3px;
+  }
+
+  /* ===== Daily gift strip ===== */
+  .gift-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: var(--primary-soft);
+    border: 2px dashed var(--primary);
+    border-radius: 18px;
+    padding: 12px 18px;
+    margin-bottom: 20px;
+  }
+  .gift-banner strong { color: var(--ink); font-size: 0.96rem; }
+  .gift-banner span.sub { display: block; font-size: 0.8rem; color: var(--ink-muted); }
+
+  /* ===== Section Header ===== */
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: var(--ink);
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ===== Game Cards Grid ===== */
+  .games-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 26px;
+  }
+  @media (min-width: 640px) {
+    .games-grid { grid-template-columns: repeat(2, 1fr); }
+    .games-grid .game-card:nth-child(5) { grid-column: span 2; }
+  }
+  @media (min-width: 900px) {
+    .games-grid { grid-template-columns: repeat(6, 1fr); }
+    .games-grid .game-card:nth-child(1),
+    .games-grid .game-card:nth-child(2),
+    .games-grid .game-card:nth-child(3) { grid-column: span 2; }
+    .games-grid .game-card:nth-child(4),
+    .games-grid .game-card:nth-child(5) { grid-column: span 3; }
+  }
+
+  .game-card {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    box-shadow: 0 5px 0 var(--shadow-edge);
+    border-radius: 22px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .game-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 0 var(--shadow-edge);
+    border-color: var(--primary-bright);
+  }
+  .game-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: var(--card-accent, var(--primary));
+  }
+
+  .game-card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .game-icon {
+    width: 68px; height: 68px;
+    border-radius: 18px;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+    background: var(--card-tint, var(--primary-soft));
+    border: 2px solid var(--card-accent, var(--primary));
+  }
+  .game-icon svg { width: 46px; height: 46px; }
+
+  .game-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--card-tint, var(--primary-soft));
+    color: var(--card-accent, var(--primary-dark));
+    margin-bottom: 4px;
+  }
+  [data-theme="raat"] .game-tag {
+    color: #FFF8EB;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .game-card h3 {
+    margin: 0;
+    font-size: 1.16rem;
+    color: var(--ink);
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  .game-card p {
+    margin: 0;
+    font-size: 0.89rem;
+    color: var(--ink-muted);
+    flex: 1;
+  }
+  .game-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+  .game-best {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+  .game-best b { color: var(--ink); }
+
+  /* ===== Quick Info Strip ===== */
+  .info-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .info-box {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    box-shadow: 0 3px 0 var(--shadow-edge);
+    border-radius: 18px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+  }
+  .info-box .ico { font-size: 1.45rem; flex-shrink: 0; line-height: 1; }
+  .info-box h4 { margin: 0 0 2px; font-size: 0.94rem; color: var(--ink); }
+  .info-box p { margin: 0; font-size: 0.82rem; color: var(--ink-muted); }
+
+  /* ===== Game View Container ===== */
+  .game-view {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    box-shadow: 0 6px 0 var(--shadow-edge);
+    border-radius: 26px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+  .game-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 2px dashed var(--border);
+  }
+  .game-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .game-header h2 {
+    margin: 0;
+    font-size: 1.32rem;
+    color: var(--ink);
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .game-header .g-sub {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  .hud-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .hud-chip {
+    background: var(--surface-alt);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 6px 14px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hud-chip.hot { background: var(--primary-soft); border-color: var(--primary); }
+  .hud-chip.good { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+  .hud-chip.danger { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+
+  /* Mode / Category Pills */
+  .seg-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .seg-btn {
+    padding: 8px 15px;
+    border-radius: 999px;
+    background: var(--surface-alt);
+    border: 2px solid var(--border);
+    color: var(--ink-body);
+    font-weight: 700;
+    font-size: 0.86rem;
+    transition: all 0.15s ease;
+  }
+  .seg-btn:hover { background: var(--surface-soft); }
+  .seg-btn.active {
+    background: var(--primary);
+    border-color: var(--primary-dark);
+    color: #fff;
+    box-shadow: 0 2px 0 var(--primary-dark);
+  }
+
+  /* ===== Result Box ===== */
+  .result-box {
+    text-align: center;
+    background: var(--surface-alt);
+    border: 2px solid var(--border);
+    border-radius: 22px;
+    padding: 26px 18px;
+    max-width: 520px;
+    margin: 10px auto;
+  }
+  .result-box .trophy { font-size: 3.1rem; line-height: 1.1; margin-bottom: 6px; }
+  .result-box h3 { margin: 0 0 6px; font-size: 1.45rem; color: var(--ink); }
+  .result-box .big-score {
+    font-size: 2.3rem; font-weight: 800; color: var(--primary);
+    margin: 6px 0;
+  }
+  .result-box .reward-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 14px; border-radius: 999px;
+    background: var(--good-soft); color: var(--good);
+    font-weight: 800; font-size: 0.9rem; margin: 6px 0 14px;
+  }
+  .result-actions {
+    display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  /* ===== GAME 1: QUIZ ===== */
+  .quiz-progress {
+    height: 10px;
+    background: var(--surface-soft);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    border: 1px solid var(--border);
+  }
+  .quiz-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--primary-bright));
+    transition: width 0.35s ease;
+    border-radius: 999px;
+  }
+  .quiz-timer-bar {
+    height: 8px;
+    background: var(--surface-soft);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .quiz-timer-fill {
+    height: 100%;
+    background: var(--teal);
+    transition: width 0.25s linear, background-color 0.25s ease;
+  }
+  .quiz-timer-fill.warn { background: var(--primary); }
+  .quiz-timer-fill.urgent { background: var(--bad); }
+
+  .quiz-card {
+    background: var(--surface-alt);
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .quiz-cat-badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--indigo-soft);
+    color: var(--indigo);
+    margin-bottom: 10px;
+  }
+  .quiz-q {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin: 0 0 18px;
+    line-height: 1.45;
+  }
+  .quiz-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 11px;
+  }
+  .quiz-opt {
+    padding: 13px 14px;
+    border-radius: 15px;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    box-shadow: 0 3px 0 var(--shadow-edge);
+    color: var(--ink);
+    font-size: 0.98rem;
+    font-weight: 700;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .quiz-opt:hover:not(:disabled) { background: var(--surface-soft); border-color: var(--primary); }
+  .quiz-opt:active:not(:disabled) { transform: translateY(2px); }
+  .quiz-opt .letter {
+    width: 28px; height: 28px; border-radius: 9px;
+    background: var(--surface-soft); color: var(--ink);
+    display: grid; place-items: center; font-weight: 800; font-size: 0.85rem; flex-shrink: 0;
+  }
+  .quiz-opt.correct {
+    background: var(--good-soft);
+    border-color: var(--good);
+    color: var(--good);
+    box-shadow: 0 3px 0 var(--good);
+  }
+  .quiz-opt.correct .letter { background: var(--good); color: #fff; }
+  .quiz-opt.wrong {
+    background: var(--bad-soft);
+    border-color: var(--bad);
+    color: var(--bad);
+    box-shadow: 0 3px 0 var(--bad);
+  }
+  .quiz-opt.wrong .letter { background: var(--bad); color: #fff; }
+  .quiz-opt.eliminated { opacity: 0.25; text-decoration: line-through; pointer-events: none; }
+
+  .quiz-explain {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--surface);
+    border-left: 5px solid var(--teal);
+    font-size: 0.9rem;
+    color: var(--ink-body);
+  }
+  .quiz-lifelines {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+
+  /* ===== GAME 2: MEMORY ===== */
+  .memory-grid {
+    display: grid;
+    gap: 12px;
+    max-width: 640px;
+    margin: 0 auto;
+    perspective: 1000px;
+  }
+  .memory-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .memory-grid.cols-6 { grid-template-columns: repeat(6, 1fr); max-width: 780px; }
+
+  .mem-card {
+    aspect-ratio: 1 / 1;
+    position: relative;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    padding: 0;
+  }
+  .mem-inner {
+    position: relative;
+    width: 100%; height: 100%;
+    transition: transform 0.42s cubic-bezier(.34,1.35,.64,1);
+    transform-style: preserve-3d;
+  }
+  .mem-card.flipped .mem-inner,
+  .mem-card.matched .mem-inner {
+    transform: rotateY(180deg);
+  }
+  .mem-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 6px;
+    border: 2px solid var(--border);
+    box-shadow: 0 4px 0 var(--shadow-edge);
+  }
+  .mem-back {
+    background: linear-gradient(135deg, #D97706 0%, #C2185B 100%);
+    border-color: #8E0E42;
+    box-shadow: 0 4px 0 #8E0E42;
+    color: #FFF8E7;
+  }
+  .mem-front {
+    background: var(--surface);
+    transform: rotateY(180deg);
+    border-color: var(--primary-bright);
+  }
+  .mem-card.matched .mem-front {
+    background: var(--good-soft);
+    border-color: var(--good);
+    box-shadow: 0 3px 0 var(--good);
+  }
+  .mem-front svg { width: 58%; height: 58%; }
+  .mem-front .mem-lbl {
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  /* ===== GAME 3: KITE CATCH ===== */
+  .kite-arena {
+    position: relative;
+    width: 100%;
+    height: 410px;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 3px solid var(--teal-dark);
+    box-shadow: 0 6px 0 var(--shadow-edge);
+    background: linear-gradient(180deg, #60B6F5 0%, #9FD8FA 52%, #FDE7B6 86%, #F6C177 100%);
+    user-select: none;
+    touch-action: manipulation;
+  }
+  [data-theme="raat"] .kite-arena {
+    background: linear-gradient(180deg, #10163B 0%, #24235E 56%, #4D2F59 88%, #2B1D36 100%);
+    border-color: var(--primary);
+  }
+  .kite-sky-bg {
+    position: absolute; inset: 0;
+    pointer-events: none;
+  }
+  .kite-entity {
+    position: absolute;
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    transition: transform 0.08s ease;
+    display: flex; align-items: center; justify-content: center;
+    touch-action: manipulation;
+  }
+  .kite-entity:hover { filter: brightness(1.1); }
+  .kite-entity:active { transform: translate(-50%, -50%) scale(0.86); }
+  .kite-entity svg { width: 100%; height: 100%; filter: drop-shadow(0 4px 5px rgba(0,0,0,0.2)); pointer-events: none; }
+
+  .float-pop {
+    position: absolute;
+    font-weight: 800;
+    font-size: 1.08rem;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    animation: floatUp 0.78s ease-out forwards;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.25);
+    z-index: 15;
+    white-space: nowrap;
+  }
+  @keyframes floatUp {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(0.85); }
+    35% { transform: translate(-50%, -95%) scale(1.15); }
+    100% { opacity: 0; transform: translate(-50%, -165%) scale(1); }
+  }
+  .kite-overlay {
+    position: absolute; inset: 0;
+    background: rgba(25, 20, 56, 0.56);
+    backdrop-filter: blur(4px);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 12px; padding: 20px; text-align: center;
+    color: #fff;
+    z-index: 20;
+  }
+  .kite-overlay h3 { margin: 0; font-size: 1.5rem; }
+  .kite-overlay p { margin: 0; max-width: 42ch; font-size: 0.92rem; opacity: 0.95; }
+  .kite-legend {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+    margin-top: 12px; font-size: 0.82rem; font-weight: 700;
+  }
+  .kite-legend span {
+    background: var(--surface-alt); border: 1.5px solid var(--border);
+    padding: 4px 11px; border-radius: 999px; color: var(--ink);
+  }
+
+  /* ===== GAME 4: TRIKADI ===== */
+  .trikadi-layout {
+    display: grid;
+    grid-template-columns: minmax(260px, 380px) 1fr;
+    gap: 22px;
+    align-items: start;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .trikadi-board-wrap {
+    background: linear-gradient(145deg, #E6BE8A, #C9965B);
+    border: 4px solid #7C4D1E;
+    box-shadow: 0 7px 0 #5B3611;
+    border-radius: 24px;
+    padding: 18px;
+    position: relative;
+  }
+  .trikadi-board-wrap svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+  }
+  .trikadi-node { cursor: pointer; }
+  .trikadi-node circle.hit { fill: transparent; }
+  .trikadi-node:hover circle.ring { stroke-opacity: 1; }
+  @keyframes pulseRing {
+    0%, 100% { transform: scale(1); opacity: 0.95; }
+    50% { transform: scale(1.16); opacity: 0.55; }
+  }
+  .hint-dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulseRing 1.1s ease-in-out infinite;
+  }
+  .trikadi-panel {
+    background: var(--surface-alt);
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: 16px 18px;
+  }
+  .trikadi-turn {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; border-radius: 14px;
+    background: var(--surface); border: 2px solid var(--border);
+    font-weight: 800; color: var(--ink); font-size: 0.98rem;
+    margin-bottom: 12px;
+  }
+  .token-swatch {
+    width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+    border: 3px solid rgba(0,0,0,0.22);
+  }
+  .token-swatch.p1 { background: #F59E0B; border-color: #92400E; }
+  .token-swatch.p2 { background: #C2185B; border-color: #6B0731; }
+  .trikadi-rules {
+    font-size: 0.86rem; color: var(--ink-body);
+    padding-left: 18px; margin: 10px 0 0;
+  }
+  .trikadi-rules li { margin-bottom: 6px; }
+  .score-pair {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;
+  }
+  .score-pair div {
+    background: var(--surface); border: 2px solid var(--border);
+    border-radius: 12px; padding: 8px 10px; text-align: center;
+    font-size: 0.8rem; font-weight: 700; color: var(--ink-muted);
+  }
+  .score-pair b { display: block; font-size: 1.35rem; color: var(--ink); }
+
+  /* ===== GAME 5: WORD SCRAMBLE ===== */
+  .word-box {
+    max-width: 640px;
+    margin: 0 auto;
+    background: var(--surface-alt);
+    border: 2px solid var(--border);
+    border-radius: 22px;
+    padding: 20px;
+    text-align: center;
+  }
+  .word-clue {
+    background: var(--surface);
+    border: 2px solid var(--indigo-soft);
+    border-left: 6px solid var(--indigo);
+    border-radius: 14px;
+    padding: 12px 16px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 18px;
+  }
+  .word-slots, .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    min-height: 64px;
+    margin-bottom: 18px;
+  }
+  .akkhar-slot {
+    min-width: 58px; height: 58px;
+    padding: 0 12px;
+    border-radius: 15px;
+    border: 2.5px dashed var(--primary);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 1.45rem;
+    font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: transform 0.1s ease, background 0.15s ease;
+  }
+  .akkhar-slot.filled {
+    border-style: solid;
+    border-color: var(--teal);
+    background: var(--teal-soft);
+    box-shadow: 0 3px 0 var(--teal-dark);
+    cursor: pointer;
+  }
+  .akkhar-slot.wrong {
+    border-color: var(--bad);
+    background: var(--bad-soft);
+    animation: shake 0.35s ease;
+  }
+  .akkhar-slot.good {
+    border-color: var(--good);
+    background: var(--good-soft);
+    box-shadow: 0 3px 0 var(--good);
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+  .akkhar-tile {
+    min-width: 60px; height: 58px;
+    padding: 0 14px;
+    border-radius: 15px;
+    border: 2px solid var(--primary-dark);
+    background: linear-gradient(180deg, #FFE4A0, #FBC249);
+    box-shadow: 0 4px 0 var(--primary-dark);
+    color: #3D1F00;
+    font-size: 1.45rem;
+    font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: transform 0.1s ease, opacity 0.15s ease;
+  }
+  .akkhar-tile:hover:not(:disabled) { transform: translateY(-2px); }
+  .akkhar-tile:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--primary-dark); }
+  .akkhar-tile:disabled { opacity: 0.25; cursor: default; transform: none; box-shadow: none; }
+
+  /* ===== Modals ===== */
+  .modal-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(18, 14, 42, 0.58);
+    backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+  .modal {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+    border-radius: 24px;
+    padding: 22px;
+    width: 100%;
+    max-width: 560px;
+    max-height: 88vh;
+    overflow-y: auto;
+    position: relative;
+  }
+  .modal-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px; margin-bottom: 16px;
+    border-bottom: 2px dashed var(--border);
+  }
+  .modal-head h3 { margin: 0; font-size: 1.25rem; color: var(--ink); font-weight: 800; }
+
+  .avatar-grid {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px;
+    margin: 10px 0 16px;
+  }
+  .av-opt {
+    height: 48px; border-radius: 14px;
+    border: 2px solid var(--border); background: var(--surface-alt);
+    font-size: 1.4rem;
+    display: grid; place-items: center;
+  }
+  .av-opt.active { border-color: var(--primary); background: var(--primary-soft); transform: scale(1.06); }
+
+  .text-input, .share-box {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--ink);
+    font-size: 0.96rem;
+    font-weight: 600;
+  }
+  .share-box { min-height: 110px; resize: vertical; }
+
+  .badge-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+  }
+  .badge-card {
+    background: var(--surface-alt);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 12px;
+    text-align: center;
+    opacity: 0.55;
+    filter: grayscale(0.75);
+  }
+  .badge-card.unlocked {
+    opacity: 1; filter: none;
+    background: var(--primary-soft);
+    border-color: var(--primary-bright);
+  }
+  .badge-card .b-ico { font-size: 1.8rem; margin-bottom: 4px; }
+  .badge-card .b-name { font-size: 0.85rem; font-weight: 800; color: var(--ink); }
+  .badge-card .b-desc { font-size: 0.72rem; color: var(--ink-muted); margin-top: 2px; }
+
+  .lb-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  .lb-table th, .lb-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  .lb-table th { color: var(--ink-muted); font-size: 0.78rem; }
+  .lb-table td.num { text-align: right; font-weight: 800; color: var(--ink); }
+  .lb-tag {
+    display: inline-block; font-size: 0.68rem; font-weight: 800;
+    padding: 1px 7px; border-radius: 999px;
+    background: var(--surface-soft); color: var(--ink-muted); margin-left: 5px;
+  }
+  .lb-tag.you { background: var(--good-soft); color: var(--good); }
+
+  .theme-card {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--surface-alt); border: 2px solid var(--border);
+    border-radius: 16px; padding: 12px 14px; margin-bottom: 10px;
+  }
+  .theme-card.active { border-color: var(--teal); background: var(--teal-soft); }
+  .theme-swatches { display: flex; gap: 4px; }
+  .theme-swatches i {
+    width: 18px; height: 18px; border-radius: 50%; display: block;
+    border: 1.5px solid rgba(0,0,0,0.2);
+  }
+
+  /* ===== Toast & Confetti ===== */
+  .toast {
+    position: fixed;
+    bottom: 22px; left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--surface);
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    z-index: 200;
+    max-width: 90vw;
+    text-align: center;
+  }
+  [data-theme="raat"] .toast { background: #FBBF24; color: #1E1B4B; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  #confetti-canvas {
+    position: fixed; inset: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 150;
+  }
+
+  /* ===== Footer ===== */
+  footer.app-footer {
+    text-align: center;
+    padding: 18px 14px 8px;
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    border-top: 2px dashed var(--border);
+    margin-top: 12px;
+  }
+  footer.app-footer strong { color: var(--ink); }
+  .footer-links {
+    display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .footer-links button {
+    background: none; border: none; color: var(--teal);
+    font-weight: 800; font-size: 0.82rem; padding: 2px 6px;
+    text-decoration: underline;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 780px) {
+    .hero { grid-template-columns: 1fr; padding: 20px 18px; }
+    .hero-stats { grid-template-columns: repeat(4, 1fr); }
+    .stat-tile { padding: 9px 6px; }
+    .stat-tile .val { font-size: 1.15rem; }
+    .stat-tile .lbl { font-size: 0.68rem; }
+    .trikadi-layout { grid-template-columns: 1fr; }
+    .quiz-options { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .app-shell { padding: 10px 10px 30px; }
+    .topbar { padding: 10px 12px; }
+    .brand-title { font-size: 1.15rem; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .memory-grid.cols-6 { grid-template-columns: repeat(4, 1fr); }
+    .kite-arena { height: 340px; }
+    .game-view { padding: 14px; }
+    .avatar-grid { grid-template-columns: repeat(3, 1fr); }
+    .hide-xs { display: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+<div class="phulkari-ribbon" aria-hidden="true"></div>
+
+<div class="app-shell">
+  <!-- ===== Top Bar ===== -->
+  <header class="topbar">
+    <button class="brand" id="btn-home" title="ਮੁੱਖ ਪੰਨਾ">
+      <svg class="brand-logo" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect x="4" y="4" width="56" height="56" rx="16" fill="#D97706" stroke="#92400E" stroke-width="3"/>
+        <path d="M32 10 L50 30 L32 48 L14 30 Z" fill="#FCE4EC" stroke="#8E0E42" stroke-width="3"/>
+        <path d="M32 10 L32 48 M14 30 L50 30" stroke="#0F766E" stroke-width="2.5"/>
+        <path d="M32 48 L24 56 L40 56 Z" fill="#C2185B"/>
+        <circle cx="32" cy="30" r="6" fill="#F59E0B" stroke="#8E0E42" stroke-width="2.5"/>
+      </svg>
+      <span>
+        <span class="brand-title">ਖੇਡ ਮੇਲਾ</span>
+        <span class="brand-sub">ਮੁਫ਼ਤ ਪੰਜਾਬੀ ਗੇਮ ਹੱਬ</span>
+      </span>
+    </button>
+
+    <div class="topbar-right">
+      <span class="pill-stat" title="ਮੁਫ਼ਤ ਵਰਚੁਅਲ ਸਿੱਕੇ (ਕੋਈ ਅਸਲ ਪੈਸਾ ਨਹੀਂ)">
+        <span>🪙</span>
+        <span id="coin-count">100</span>
+        <span class="hide-xs" style="font-size:0.72rem;opacity:0.8">ਵਰਚੁਅਲ</span>
+      </span>
+      <button class="icon-btn" id="btn-themes" title="ਰੰਗ ਥੀਮ">🎨 <span class="hide-xs">ਥੀਮ</span></button>
+      <button class="icon-btn" id="btn-leaderboard" title="ਰਿਕਾਰਡ ਤੇ ਬੈਜ">🏆 <span class="hide-xs">ਰਿਕਾਰਡ</span></button>
+      <button class="icon-btn square" id="btn-sound" title="ਆਵਾਜ਼ ਚਾਲੂ/ਬੰਦ" aria-label="ਆਵਾਜ਼"></button>
+      <button class="profile-btn" id="btn-profile" title="ਖਿਡਾਰੀ ਪ੍ਰੋਫਾਈਲ">
+        <span class="profile-avatar" id="header-avatar">🦁</span>
+        <span class="pname" id="header-name">ਮਹਿਮਾਨ</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== HUB VIEW ===== -->
+  <main id="view-hub">
+    <section class="hero">
+      <div>
+        <div class="free-badge">✅ 100% ਮੁਫ਼ਤ ਮਨੋਰੰਜਨ • ਕੋਈ ਅਸਲ ਪੈਸਾ ਜਾਂ ਡਿਪਾਜ਼ਿਟ ਨਹੀਂ</div>
+        <h1 id="hero-greeting">ਸਤ ਸ੍ਰੀ ਅਕਾਲ, ਮਹਿਮਾਨ!</h1>
+        <p>ਪੰਜਾਬੀ ਵਿਰਸੇ, ਬੁਝਾਰਤਾਂ, ਪਤੰਗਬਾਜ਼ੀ ਅਤੇ ਰਵਾਇਤੀ ਬੋਰਡ ਖੇਡ ਦਾ ਰੰਗਲਾ ਮੇਲਾ! ਆਪਣੇ ਦੋਸਤਾਂ ਨਾਲ ਲਿੰਕ ਸਾਂਝਾ ਕਰੋ ਤੇ ਸਿਰਫ਼ ਵਰਚੁਅਲ ਸਿੱਕੇ ਅਤੇ ਸਕੋਰ ਲਈ ਖੇਡੋ।</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="btn-random-game">🎲 ਰੈਂਡਮ ਗੇਮ ਖੇਡੋ</button>
+          <button class="btn btn-soft" id="btn-share-hero">🔗 ਲਿੰਕ ਸਾਂਝਾ ਕਰੋ</button>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-tile">
+          <div class="val" id="stat-plays">0</div>
+          <div class="lbl">ਖੇਡੀਆਂ ਖੇਡਾਂ</div>
+        </div>
+        <div class="stat-tile">
+          <div class="val" id="stat-total-score">0</div>
+          <div class="lbl">ਕੁੱਲ ਸਕੋਰ</div>
+        </div>
+        <div class="stat-tile">
+          <div class="val" id="stat-badges">0/8</div>
+          <div class="lbl">ਬੈਜ ਮਿਲੇ</div>
+        </div>
+        <div class="stat-tile">
+          <div class="val" id="stat-streak">0</div>
+          <div class="lbl">ਦਿਨਾਂ ਦੀ ਲੜੀ</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daily Free Virtual Gift -->
+    <div class="gift-banner" id="gift-banner">
+      <div>
+        <strong>🎁 ਰੋਜ਼ਾਨਾ ਮੁਫ਼ਤ ਮੇਲਾ ਤੋਹਫ਼ਾ</strong>
+        <span class="sub" id="gift-sub">ਹਰ ਰੋਜ਼ ਆਓ ਤੇ +50 ਮੁਫ਼ਤ ਵਰਚੁਅਲ ਸਿੱਕੇ (ਥੀਮ ਅਨਲੌਕ ਕਰਨ ਲਈ) ਪ੍ਰਾਪਤ ਕਰੋ!</span>
+      </div>
+      <button class="btn btn-accent btn-sm" id="btn-daily-gift">ਤੋਹਫ਼ਾ ਲਓ (+50 🪙)</button>
+    </div>
+
+    <div class="section-head">
+      <h2>🎪 5 ਵਿਲੱਖਣ ਪੰਜਾਬੀ ਮਿੰਨੀ-ਗੇਮਾਂ</h2>
+      <span style="font-size:0.84rem;color:var(--ink-muted);font-weight:700">ਕੋਈ ਵੀ ਗੇਮ ਚੁਣੋ ਤੇ ਤੁਰੰਤ ਖੇਡਣਾ ਸ਼ੁਰੂ ਕਰੋ</span>
+    </div>
+
+    <section class="games-grid" id="games-grid"></section>
+
+    <!-- Honest Safe Info Strip -->
+    <section class="info-strip">
+      <div class="info-box">
+        <div class="ico">🛡️</div>
+        <div>
+          <h4>ਪੂਰੀ ਤਰ੍ਹਾਂ ਸੁਰੱਖਿਅਤ ਤੇ ਮੁਫ਼ਤ</h4>
+          <p>ਇੱਥੇ ਕੋਈ QR ਭੁਗਤਾਨ, ਡਿਪਾਜ਼ਿਟ, ਸੱਟਾ ਜਾਂ ਵਿਦਡ੍ਰਾਲ ਨਹੀਂ ਹੈ। ਸਾਰੇ ਸਿੱਕੇ ਸਿਰਫ਼ ਖੇਡ ਦੇ ਮਜ਼ੇ ਤੇ ਥੀਮਾਂ ਲਈ ਹਨ।</p>
+        </div>
+      </div>
+      <div class="info-box">
+        <div class="ico">💾</div>
+        <div>
+          <h4>ਲੋਕਲ ਸੇਵ, ਕੋਈ ਖਾਤਾ ਨਹੀਂ</h4>
+          <p>ਤੁਹਾਡਾ ਨਾਮ, ਬੈਜ ਅਤੇ ਸਭ ਤੋਂ ਵਧੀਆ ਸਕੋਰ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਆਪਣੇ ਬ੍ਰਾਊਜ਼ਰ (localStorage) ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਰਹਿੰਦੇ ਹਨ।</p>
+        </div>
+      </div>
+      <div class="info-box">
+        <div class="ico">👨‍👩‍👧‍👦</div>
+        <div>
+          <h4>ਪਰਿਵਾਰ ਤੇ ਦੋਸਤਾਂ ਲਈ ਵਧੀਆ</h4>
+          <p>ਬੱਚਿਆਂ ਤੋਂ ਲੈ ਕੇ ਵੱਡਿਆਂ ਤੱਕ ਹਰ ਕੋਈ ਪੰਜਾਬੀ ਵਿਰਸੇ ਦੀਆਂ ਖੇਡਾਂ ਤੇ ਬੁਝਾਰਤਾਂ ਦਾ ਆਨੰਦ ਲੈ ਸਕਦਾ ਹੈ।</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== GAME 1: PUNJABI QUIZ ===== -->
+  <section class="game-view hidden" id="view-quiz">
+    <div class="game-header">
+      <div class="game-header-left">
+        <button class="btn btn-soft btn-sm" data-back>← ਵਾਪਸ</button>
+        <div>
+          <h2>🧠 ਪੰਜਾਬੀ ਦਿਮਾਗ਼ ਦੌੜ</h2>
+          <span class="g-sub">ਸਵਾਲ, ਵਿਰਸਾ ਅਤੇ ਰਵਾਇਤੀ ਬੁਝਾਰਤਾਂ</span>
+        </div>
+      </div>
+      <div class="hud-row" style="margin:0">
+        <span class="hud-chip" id="quiz-qnum">ਸਵਾਲ 1/8</span>
+        <span class="hud-chip hot" id="quiz-score">ਸਕੋਰ: 0</span>
+        <span class="hud-chip" id="quiz-combo">ਲੜੀ ×1</span>
+      </div>
+    </div>
+
+    <div id="quiz-setup">
+      <p style="text-align:center;color:var(--ink-body);font-weight:600;margin-top:4px">ਆਪਣੀ ਪਸੰਦੀਦਾ ਸ਼੍ਰੇਣੀ ਚੁਣੋ — ਹਰ ਰਾਊਂਡ ਵਿੱਚ 8 ਦਿਲਚਸਪ ਸਵਾਲ ਮਿਲਣਗੇ!</p>
+      <div class="seg-group" id="quiz-cat-select">
+        <button class="seg-btn active" data-cat="mix">🌈 ਸਭ ਰਲਵੇਂ (Mix)</button>
+        <button class="seg-btn" data-cat="heritage">🥁 ਵਿਰਸਾ ਤੇ ਸੱਭਿਆਚਾਰ</button>
+        <button class="seg-btn" data-cat="gk">🗺️ ਭੂਗੋਲ ਤੇ ਆਮ ਗਿਆਨ</button>
+        <button class="seg-btn" data-cat="riddle">🤔 ਪੰਜਾਬੀ ਬੁਝਾਰਤਾਂ</button>
+      </div>
+      <div style="text-align:center;margin-top:16px">
+        <button class="btn btn-primary" id="btn-quiz-start">▶️ ਕੁਇਜ਼ ਸ਼ੁਰੂ ਕਰੋ</button>
+      </div>
+    </div>
+
+    <div id="quiz-play" class="hidden">
+      <div class="quiz-progress"><div class="quiz-progress-fill" id="quiz-prog"></div></div>
+      <div class="quiz-timer-bar"><div class="quiz-timer-fill" id="quiz-timer-bar"></div></div>
+      <div class="quiz-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="quiz-cat-badge" id="quiz-cat-label">ਵਿਰਸਾ</span>
+          <span style="font-size:0.86rem;font-weight:800;color:var(--ink-muted)" id="quiz-timer-txt">⏱️ 15 ਸਕਿੰਟ</span>
+        </div>
+        <h3 class="quiz-q" id="quiz-q-text">...</h3>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-explain hidden" id="quiz-explain"></div>
+        <div style="text-align:center;margin-top:16px">
+          <button class="btn btn-primary hidden" id="btn-quiz-next">ਅਗਲਾ ਸਵਾਲ →</button>
+        </div>
+      </div>
+      <div class="quiz-lifelines">
+        <button class="btn btn-soft btn-sm" id="btn-ll-50">✂️ 50:50 ਲਾਈਫਲਾਈਨ</button>
+        <button class="btn btn-soft btn-sm" id="btn-ll-time">⏳ +10 ਸਕਿੰਟ</button>
+      </div>
+    </div>
+
+    <div id="quiz-result" class="hidden"></div>
+  </section>
+
+  <!-- ===== GAME 2: PHULKARI MEMORY ===== -->
+  <section class="game-view hidden" id="view-memory">
+    <div class="game-header">
+      <div class="game-header-left">
+        <button class="btn btn-soft btn-sm" data-back>← ਵਾਪਸ</button>
+        <div>
+          <h2>✨ ਫੁਲਕਾਰੀ ਜੋੜੀ</h2>
+          <span class="g-sub">ਪੰਜਾਬੀ ਸੱਭਿਆਚਾਰਕ ਚਿੰਨ੍ਹਾਂ ਵਾਲੀ ਯਾਦਦਾਸ਼ਤ ਖੇਡ</span>
+        </div>
+      </div>
+      <div class="hud-row" style="margin:0">
+        <span class="hud-chip" id="mem-moves">ਚਾਲਾਂ: 0</span>
+        <span class="hud-chip" id="mem-time">⏱️ 0s</span>
+        <span class="hud-chip hot" id="mem-pairs">ਜੋੜੇ: 0/6</span>
+      </div>
+    </div>
+
+    <div class="seg-group" id="mem-diff">
+      <button class="seg-btn active" data-pairs="6">ਆਸਾਨ (6 ਜੋੜੇ)</button>
+      <button class="seg-btn" data-pairs="8">ਦਰਮਿਆਨਾ (8 ਜੋੜੇ)</button>
+      <button class="seg-btn" data-pairs="12">ਔਖਾ (12 ਜੋੜੇ)</button>
+      <button class="btn btn-teal btn-sm" id="btn-mem-restart">🔄 ਨਵੀਂ ਗੇਮ</button>
+    </div>
+
+    <p id="mem-status" style="text-align:center;font-weight:700;color:var(--accent);min-height:22px;margin:0 0 12px;font-size:0.9rem"></p>
+    <div class="memory-grid cols-4" id="mem-grid"></div>
+    <div id="mem-result" class="hidden" style="margin-top:16px"></div>
+  </section>
+
+  <!-- ===== GAME 3: BASANT KITE CATCH ===== -->
+  <section class="game-view hidden" id="view-kite">
+    <div class="game-header">
+      <div class="game-header-left">
+        <button class="btn btn-soft btn-sm" data-back>← ਵਾਪਸ</button>
+        <div>
+          <h2>🪁 ਬਸੰਤ ਰਫ਼ਤਾਰ — ਪਤੰਗ ਫੜੋ</h2>
+          <span class="g-sub">ਤੇਜ਼ ਅੱਖਾਂ ਤੇ ਹੱਥਾਂ ਦਾ ਮਜ਼ੇਦਾਰ ਮੁਕਾਬਲਾ</span>
+        </div>
+      </div>
+      <div class="hud-row" style="margin:0">
+        <span class="hud-chip hot" id="kite-score">ਸਕੋਰ: 0</span>
+        <span class="hud-chip" id="kite-time">⏱️ 45s</span>
+        <span class="hud-chip danger" id="kite-lives">❤️❤️❤️</span>
+        <span class="hud-chip" id="kite-combo">×1</span>
+      </div>
+    </div>
+
+    <div class="kite-arena" id="kite-arena">
+      <!-- Layered SVG sky scenery -->
+      <svg class="kite-sky-bg" viewBox="0 0 900 410" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <!-- Sun glow -->
+        <circle cx="760" cy="84" r="56" fill="#FDE68A" opacity="0.45"/>
+        <circle cx="760" cy="84" r="34" fill="#FEF3C7" opacity="0.9"/>
+        <!-- Soft clouds -->
+        <g fill="#FFFFFF" opacity="0.7">
+          <ellipse cx="150" cy="95" rx="58" ry="20"/>
+          <ellipse cx="122" cy="86" rx="30" ry="18"/>
+          <ellipse cx="182" cy="88" rx="28" ry="16"/>
+          <ellipse cx="460" cy="68" rx="52" ry="17"/>
+          <ellipse cx="445" cy="58" rx="28" ry="14"/>
+          <ellipse cx="640" cy="145" rx="44" ry="14"/>
+        </g>
+        <!-- Bunting rope (ਝੰਡੀਆਂ) -->
+        <path d="M0 30 Q225 78 450 32 T900 30" stroke="#7C2D12" stroke-width="2" fill="none" opacity="0.45"/>
+        <g opacity="0.78">
+          <polygon points="48,40 68,43 56,64" fill="#C2185B"/>
+          <polygon points="108,50 128,53 116,74" fill="#F59E0B"/>
+          <polygon points="172,56 192,57 182,78" fill="#0F766E"/>
+          <polygon points="242,57 262,55 253,76" fill="#4338CA"/>
+          <polygon points="315,50 335,47 327,68" fill="#C2185B"/>
+          <polygon points="518,38 538,40 527,61" fill="#F59E0B"/>
+          <polygon points="586,44 606,45 595,66" fill="#0F766E"/>
+          <polygon points="656,46 676,45 666,66" fill="#C2185B"/>
+          <polygon points="730,42 750,39 742,60" fill="#4338CA"/>
+          <polygon points="810,36 830,33 822,54" fill="#F59E0B"/>
+        </g>
+        <!-- Distant rooftops (ਪੰਜਾਬੀ ਕੋਠੇ) -->
+        <path d="M0 410 L0 332 L72 332 L72 310 L158 310 L158 340 L215 340 L215 300 L292 300 L292 325 L370 325 L370 348 L445 348 L445 316 L540 316 L540 338 L610 338 L610 295 L698 295 L698 334 L772 334 L772 315 L850 315 L850 342 L900 342 L900 410 Z" fill="#C08457" opacity="0.48"/>
+        <path d="M0 410 L0 360 L110 360 L110 342 L205 342 L205 368 L315 368 L315 346 L420 346 L420 370 L565 370 L565 344 L675 344 L675 365 L805 365 L805 348 L900 348 L900 410 Z" fill="#8C532E" opacity="0.62"/>
+      </svg>
+
+      <div id="kite-layer" style="position:absolute;inset:0;z-index:5"></div>
+
+      <div class="kite-overlay" id="kite-overlay">
+        <div style="font-size:3rem">🪁</div>
+        <h3>ਬਸੰਤ ਪਤੰਗ ਫੜਨ ਲਈ ਤਿਆਰ?</h3>
+        <p>45 ਸਕਿੰਟਾਂ ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ ਪਤੰਗਾਂ ਅਤੇ ਸੁਨਹਿਰੀ ਮੋਰ ਪਤੰਗ ਫੜੋ! ਲਗਾਤਾਰ ਸਹੀ ਟੈਪ ਨਾਲ ਕੰਬੋ ਵਧਦਾ ਹੈ, ਪਰ <strong>ਤੂਫ਼ਾਨੀ ਬੱਦਲ ⚡</strong> ਤੋਂ ਬਚੋ!</p>
+        <button class="btn btn-primary" id="btn-kite-start">▶️ ਖੇਡ ਸ਼ੁਰੂ ਕਰੋ</button>
+      </div>
+    </div>
+
+    <div class="kite-legend">
+      <span>🪁 ਕੇਸਰੀ ਪਤੰਗ: +10</span>
+      <span>🦚 ਸੁਨਹਿਰੀ ਪਤੰਗ: +30</span>
+      <span>🏮 ਤਾਰਾ ਫਾਨੂਸ: +15 ਤੇ +2s</span>
+      <span>⚡ ਤੂਫ਼ਾਨੀ ਬੱਦਲ: ਬਚੋ (-1 ❤️)</span>
+    </div>
+    <div id="kite-result" class="hidden" style="margin-top:16px"></div>
+  </section>
+
+  <!-- ===== GAME 4: TRIKADI (TRADITIONAL 3-GOTI BOARD) ===== -->
+  <section class="game-view hidden" id="view-trikadi">
+    <div class="game-header">
+      <div class="game-header-left">
+        <button class="btn btn-soft btn-sm" data-back>← ਵਾਪਸ</button>
+        <div>
+          <h2>🎯 ਤਿਕੜੀ — ਤਿੰਨ ਗੋਟੀ</h2>
+          <span class="g-sub">ਪਿੰਡ ਦੇ ਵਿਹੜੇ ਦੀ ਰਵਾਇਤੀ ਦਿਮਾਗ਼ੀ ਖੇਡ</span>
+        </div>
+      </div>
+      <div class="seg-group" style="margin:0" id="tri-mode">
+        <button class="seg-btn active" data-mode="cpu-easy">CPU ਆਸਾਨ</button>
+        <button class="seg-btn" data-mode="cpu-med">CPU ਦਰਮਿਆਨਾ</button>
+        <button class="seg-btn" data-mode="cpu-hard">CPU ਮਾਹਰ</button>
+        <button class="seg-btn" data-mode="pvp">2 ਖਿਡਾਰੀ</button>
+      </div>
+    </div>
+
+    <div class="trikadi-layout">
+      <div class="trikadi-board-wrap">
+        <svg id="tri-svg" viewBox="0 0 320 320" role="img" aria-label="ਤਿਕੜੀ ਖੇਡ ਬੋਰਡ">
+          <!-- Wooden grain stripes -->
+          <rect x="0" y="0" width="320" height="320" rx="16" fill="#DEB078"/>
+          <path d="M0 60 Q160 72 320 58 M0 160 Q160 148 320 162 M0 260 Q160 274 320 256" stroke="#BA8548" stroke-width="2" fill="none" opacity="0.35"/>
+          <!-- Board lines -->
+          <g stroke="#5C3612" stroke-width="6" stroke-linecap="round">
+            <rect x="44" y="44" width="232" height="232" rx="8" fill="none"/>
+            <line x1="160" y1="44" x2="160" y2="276"/>
+            <line x1="44" y1="160" x2="276" y2="160"/>
+            <line x1="44" y1="44" x2="276" y2="276"/>
+            <line x1="276" y1="44" x2="44" y2="276"/>
+          </g>
+          <g id="tri-win-line"></g>
+          <g id="tri-nodes"></g>
+        </svg>
+      </div>
+
+      <div class="trikadi-panel">
+        <div class="trikadi-turn" id="tri-turn">
+          <span class="token-swatch p1"></span>
+          <span>ਤੁਹਾਡੀ ਵਾਰੀ: ਗੋਟੀ ਰੱਖੋ (1/3)</span>
+        </div>
+
+        <div class="score-pair">
+          <div><span id="tri-p1-lbl">ਤੁਸੀਂ (ਕੇਸਰੀ)</span><b id="tri-p1-score">0</b></div>
+          <div><span id="tri-p2-lbl">ਕੰਪਿਊਟਰ (ਰਾਣੀ)</span><b id="tri-p2-score">0</b></div>
+        </div>
+
+        <p id="tri-status" style="margin:0 0 12px;font-weight:700;font-size:0.9rem;color:var(--teal);min-height:22px">ਖਾਲੀ ਬਿੰਦੂ ਉੱਤੇ ਕਲਿੱਕ ਕਰਕੇ ਆਪਣੀ ਪਹਿਲੀ ਗੋਟੀ ਰੱਖੋ।</p>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm" id="btn-tri-reset">🔄 ਨਵਾਂ ਮੈਚ</button>
+        </div>
+
+        <h4 style="margin:16px 0 4px;color:var(--ink);font-size:0.94rem">📜 ਖੇਡ ਦੇ ਸੌਖੇ ਨਿਯਮ:</h4>
+        <ul class="trikadi-rules">
+          <li><strong>ਪੜਾਅ 1:</strong> ਵਾਰੀ-ਵਾਰੀ ਆਪਣੀਆਂ 3-3 ਗੋਟੀਆਂ ਖਾਲੀ ਬਿੰਦੂਆਂ ਉੱਤੇ ਰੱਖੋ।</li>
+          <li><strong>ਪੜਾਅ 2:</strong> ਸਾਰੀਆਂ 3 ਗੋਟੀਆਂ ਰੱਖਣ ਤੋਂ ਬਾਅਦ, ਆਪਣੀ ਗੋਟੀ ਨੂੰ ਚੁਣੋ ਤੇ ਨਾਲ ਲੱਗਦੇ ਖਾਲੀ ਬਿੰਦੂ ਵੱਲ <strong>ਖਿਸਕਾਓ</strong>।</li>
+          <li><strong>ਜਿੱਤ:</strong> ਸਿੱਧੀ ਲਾਈਨ (ਖੜ੍ਹਵੀਂ, ਲੇਟਵੀਂ ਜਾਂ ਤਿਰਛੀ) ਵਿੱਚ 3 ਗੋਟੀਆਂ ਲਿਆਉਣ ਵਾਲਾ ਜੇਤੂ!</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GAME 5: AKKHAR BUNAI (PUNJABI WORD SCRAMBLE) ===== -->
+  <section class="game-view hidden" id="view-word">
+    <div class="game-header">
+      <div class="game-header-left">
+        <button class="btn btn-soft btn-sm" data-back>← ਵਾਪਸ</button>
+        <div>
+          <h2>🧵 ਅੱਖਰ ਬੁਣਾਈ</h2>
+          <span class="g-sub">ਗੁਰਮੁਖੀ ਅੱਖਰ ਜੋੜ ਕੇ ਸਹੀ ਸ਼ਬਦ ਬਣਾਓ</span>
+        </div>
+      </div>
+      <div class="hud-row" style="margin:0">
+        <span class="hud-chip" id="word-level">ਪੱਧਰ: ਆਸਾਨ</span>
+        <span class="hud-chip hot" id="word-score">ਸਕੋਰ: 0</span>
+        <span class="hud-chip good" id="word-streak">ਲੜੀ: 0</span>
+      </div>
+    </div>
+
+    <div class="seg-group" id="word-diff">
+      <button class="seg-btn active" data-diff="easy">ਆਸਾਨ ਸ਼ਬਦ</button>
+      <button class="seg-btn" data-diff="hard">ਵੱਡੇ ਸ਼ਬਦ</button>
+      <button class="seg-btn" data-diff="all">ਸਭ ਰਲਵੇਂ</button>
+    </div>
+
+    <div class="word-box">
+      <div style="font-size:0.8rem;font-weight:800;color:var(--ink-muted);margin-bottom:6px">ਇਸ਼ਾਰਾ (Clue):</div>
+      <div class="word-clue" id="word-clue">...</div>
+
+      <div class="word-slots" id="word-slots"></div>
+      <div class="word-bank" id="word-bank"></div>
+
+      <p id="word-msg" style="min-height:24px;font-weight:800;margin:0 0 12px;font-size:0.95rem"></p>
+
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-soft btn-sm" id="btn-word-clear">🧹 ਸਾਫ਼ ਕਰੋ</button>
+        <button class="btn btn-soft btn-sm" id="btn-word-shuffle">🔀 ਅੱਖਰ ਰਲਾਓ</button>
+        <button class="btn btn-soft btn-sm" id="btn-word-hint">💡 1 ਅੱਖਰ ਦਿਖਾਓ</button>
+        <button class="btn btn-teal btn-sm" id="btn-word-skip">⏭️ ਅਗਲਾ ਸ਼ਬਦ</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="app-footer">
+    <strong>ਖੇਡ ਮੇਲਾ (ਮੁਫ਼ਤ ਪੰਜਾਬੀ ਮਨੋਰੰਜਨ ਪ੍ਰੋਜੈਕਟ)</strong><br>
+    ਇਸ ਗੇਮ ਹੱਬ ਵਿੱਚ ਕੋਈ ਅਸਲ ਪੈਸਾ, QR ਡਿਪਾਜ਼ਿਟ, ਸੱਟਾ ਜਾਂ ਵਿਦਡ੍ਰਾਲ ਸਿਸਟਮ ਨਹੀਂ ਹੈ। ਸਾਰੇ ਸਕੋਰ, ਬੈਜ ਅਤੇ ਸਿੱਕੇ ਸਿਰਫ਼ ਮਨੋਰੰਜਨ ਲਈ ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸੇਵ ਹੁੰਦੇ ਹਨ।
+    <div class="footer-links">
+      <button id="foot-share">ਲਿੰਕ ਸਾਂਝਾ ਕਰਨ ਬਾਰੇ</button>
+      <button id="foot-about">ਗੇਮ ਬਾਰੇ ਤੇ ਪਾਰਦਰਸ਼ਤਾ</button>
+      <button id="foot-reset">ਸਾਰਾ ਡਾਟਾ ਰੀਸੈਟ</button>
+    </div>
+  </footer>
+</div>
+
+<!-- ===== MODALS ===== -->
+<div class="modal-backdrop hidden" id="modal-backdrop">
+  <div class="modal" id="modal-box" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3 id="modal-title">ਸਿਰਲੇਖ</h3>
+      <button class="icon-btn square" id="modal-close" aria-label="ਬੰਦ ਕਰੋ">✕</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================
+     1. STORAGE & PLAYER STATE
+  ========================================================= */
+  const STORAGE_KEY = 'khed_mela_state_v1';
+  const AVATARS = ['🦁', '🦚', '🪁', '🥁', '⭐', '🌻'];
+  const THEMES = [
+    { id: 'basant', name: 'ਸਰ੍ਹੋਂ ਬਸੰਤ', desc: 'ਨਿੱਘਾ ਕਰੀਮ, ਗੇਂਦਾ ਤੇ ਮੋਰ ਪੰਖੀ ਰੰਗ', cost: 0, colors: ['#FFF7EB', '#D97706', '#C2185B', '#0F766E'] },
+    { id: 'phulkari', name: 'ਰਾਣੀ ਫੁਲਕਾਰੀ', desc: 'ਰੰਗੀਨ ਫੁਲਕਾਰੀ ਗੁਲਾਬੀ ਤੇ ਸੁਨਹਿਰੀ ਅੰਦਾਜ਼', cost: 150, colors: ['#FFF1F5', '#C2185B', '#D97706', '#0F766E'] },
+    { id: 'raat', name: 'ਰਾਤ ਦਾ ਮੇਲਾ', desc: 'ਚਾਨਣ ਫਾਨੂਸ ਤੇ ਗੂੜ੍ਹਾ ਸ਼ਾਮੀ ਅੰਦਾਜ਼', cost: 250, colors: ['#17142D', '#F59E0B', '#F43F5E', '#2DD4BF'] }
+  ];
+
+  const BADGES = [
+    { id: 'first_play', icon: '🎪', name: 'ਪਹਿਲਾ ਕਦਮ', desc: 'ਪਹਿਲੀ ਵਾਰ ਕੋਈ ਗੇਮ ਖੇਡੋ' },
+    { id: 'quiz_king', icon: '🧠', name: 'ਦਿਮਾਗ਼ ਦੇ ਬਾਦਸ਼ਾਹ', desc: 'ਕੁਇਜ਼ ਵਿੱਚ 7+ ਸਹੀ ਜਵਾਬ' },
+    { id: 'mem_artist', icon: '✨', name: 'ਫੁਲਕਾਰੀ ਕਾਰੀਗਰ', desc: '8 ਜਾਂ 12 ਜੋੜਿਆਂ ਦੀ ਗੇਮ ਜਿੱਤੋ' },
+    { id: 'kite_hawk', icon: '🪁', name: 'ਬਸੰਤ ਬਾਜ਼', desc: 'ਪਤੰਗ ਗੇਮ ਵਿੱਚ 150+ ਸਕੋਰ' },
+    { id: 'tri_master', icon: '🎯', name: 'ਤਿਕੜੀ ਉਸਤਾਦ', desc: 'ਦਰਮਿਆਨੇ ਜਾਂ ਮਾਹਰ CPU ਨੂੰ ਹਰਾਓ' },
+    { id: 'word_sage', icon: '🧵', name: 'ਸ਼ਬਦ ਸਿਆਣਾ', desc: 'ਲਗਾਤਾਰ 5 ਸ਼ਬਦ ਸਹੀ ਜੋੜੋ' },
+    { id: 'all_rounder', icon: '🌈', name: 'ਮੇਲਾ ਆਲ-ਰਾਊਂਡਰ', desc: 'ਸਾਰੀਆਂ 5 ਗੇਮਾਂ ਖੇਡੋ' },
+    { id: 'coin_collector', icon: '🪙', name: 'ਸਿੱਕਿਆਂ ਦੇ ਸ਼ੌਕੀਨ', desc: '300+ ਵਰਚੁਅਲ ਸਿੱਕੇ ਕਮਾਓ' }
+  ];
+
+  const defaultState = () => ({
+    name: 'ਮਹਿਮਾਨ',
+    avatar: '🦁',
+    coins: 100,
+    totalCoinsEarned: 100,
+    plays: 0,
+    totalScore: 0,
+    gamesTried: [],
+    best: { quiz: 0, memory: 0, kite: 0, trikadi: 0, word: 0 },
+    triWins: 0,
+    wordBestStreak: 0,
+    badges: [],
+    themesUnlocked: ['basant'],
+    theme: 'basant',
+    sound: true,
+    lastGiftDate: '',
+    streak: 0,
+    lastPlayDate: ''
+  });
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      const parsed = JSON.parse(raw);
+      return {
+        ...defaultState(),
+        ...parsed,
+        best: { ...defaultState().best, ...(parsed.best || {}) },
+        gamesTried: Array.isArray(parsed.gamesTried) ? parsed.gamesTried : [],
+        badges: Array.isArray(parsed.badges) ? parsed.badges : [],
+        themesUnlocked: Array.isArray(parsed.themesUnlocked) ? Array.from(new Set(['basant', ...parsed.themesUnlocked])) : ['basant']
+      };
+    } catch {
+      return defaultState();
+    }
+  }
+
+  let state = loadState();
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+  }
+  function escHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function todayStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function yesterdayStr() {
+    const d = new Date();
+    d.setDate(d.getDate() - 1);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  /* =========================================================
+     2. WEB AUDIO SYNTH (Offline friendly!)
+  ========================================================= */
+  let audioCtx = null;
+  function getCtx() {
+    if (!state.sound) return null;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    } catch { return null; }
+  }
+  function tone(freq, dur = 0.09, type = 'triangle', vol = 0.13, delay = 0) {
+    const ctx = getCtx();
+    if (!ctx) return;
+    const t = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t);
+    gain.gain.setValueAtTime(0.001, t);
+    gain.gain.linearRampToValueAtTime(vol, t + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(t); osc.stop(t + dur + 0.02);
+  }
+  const sfx = {
+    tap: () => tone(520, 0.055, 'sine', 0.09),
+    good: () => { tone(523, 0.09, 'triangle', 0.14, 0); tone(659, 0.09, 'triangle', 0.14, 0.07); tone(784, 0.14, 'triangle', 0.14, 0.14); },
+    bad: () => { tone(240, 0.14, 'sawtooth', 0.09, 0); tone(185, 0.18, 'sawtooth', 0.09, 0.1); },
+    pop: () => { tone(680, 0.06, 'sine', 0.13); tone(920, 0.06, 'sine', 0.1, 0.03); },
+    gold: () => { tone(784, 0.08, 'triangle', 0.14, 0); tone(1046, 0.09, 'triangle', 0.14, 0.06); tone(1318, 0.16, 'triangle', 0.13, 0.12); },
+    win: () => {
+      [523, 659, 784, 1046].forEach((n, i) => tone(n, 0.16, 'triangle', 0.14, i * 0.09));
+    }
+  };
+
+  /* =========================================================
+     3. CONFETTI & TOAST
+  ========================================================= */
+  const confCanvas = document.getElementById('confetti-canvas');
+  const confCtx = confCanvas.getContext('2d');
+  let confettiPieces = [];
+  let confRaf = null;
+
+  function resizeConf() {
+    confCanvas.width = window.innerWidth;
+    confCanvas.height = window.innerHeight;
+  }
+  resizeConf();
+  window.addEventListener('resize', resizeConf);
+
+  function launchConfetti(count = 75) {
+    const colors = ['#F59E0B', '#C2185B', '#0F766E', '#4338CA', '#FDE047', '#FB7185'];
+    for (let i = 0; i < count; i++) {
+      confettiPieces.push({
+        x: Math.random() * confCanvas.width,
+        y: -15 - Math.random() * 140,
+        vx: (Math.random() - 0.5) * 4.5,
+        vy: 2.8 + Math.random() * 3.8,
+        size: 6 + Math.random() * 7,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.22,
+        color: colors[i % colors.length],
+        life: 110 + Math.random() * 55
+      });
+    }
+    if (!confRaf) stepConfetti();
+  }
+  function stepConfetti() {
+    confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+    confettiPieces = confettiPieces.filter(p => p.life > 0 && p.y < confCanvas.height + 30);
+    confettiPieces.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.rot += p.vrot; p.life -= 1;
+      confCtx.save();
+      confCtx.translate(p.x, p.y);
+      confCtx.rotate(p.rot);
+      confCtx.fillStyle = p.color;
+      confCtx.globalAlpha = Math.min(1, p.life / 30);
+      confCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+      confCtx.restore();
+    });
+    if (confettiPieces.length > 0) confRaf = requestAnimationFrame(stepConfetti);
+    else { confRaf = null; confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height); }
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  /* =========================================================
+     4. PROGRESS, BADGES & REWARDS
+  ========================================================= */
+  function awardCoins(amount) {
+    state.coins += amount;
+    state.totalCoinsEarned += amount;
+    if (state.totalCoinsEarned >= 300) unlockBadge('coin_collector');
+    saveState();
+    renderHeader();
+  }
+
+  function unlockBadge(id) {
+    if (state.badges.includes(id)) return;
+    state.badges.push(id);
+    const b = BADGES.find(x => x.id === id);
+    if (b) showToast(`🏅 ਨਵਾਂ ਬੈਜ ਮਿਲਿਆ: ${b.icon} ${b.name}!`);
+    saveState();
+    renderHeader();
+  }
+
+  function recordGamePlay(gameId, score, rewardCoins) {
+    state.plays += 1;
+    state.totalScore += Math.max(0, score);
+    if (!state.gamesTried.includes(gameId)) state.gamesTried.push(gameId);
+    if (score > (state.best[gameId] || 0)) state.best[gameId] = score;
+
+    const today = todayStr();
+    if (state.lastPlayDate !== today) {
+      state.streak = state.lastPlayDate === yesterdayStr() ? state.streak + 1 : 1;
+      state.lastPlayDate = today;
+    }
+
+    unlockBadge('first_play');
+    if (state.gamesTried.length >= 5) unlockBadge('all_rounder');
+    if (rewardCoins > 0) awardCoins(rewardCoins);
+    saveState();
+    renderHeader();
+    renderGameCards();
+  }
+
+  /* =========================================================
+     5. CUSTOM SVG EMBLAMS (12 Punjabi Cultural Icons)
+  ========================================================= */
+  const ICONS = {
+    patang: {
+      label: 'ਪਤੰਗ',
+      svg: `<svg viewBox="0 0 64 64"><path d="M32 6 L54 28 L32 48 L10 28 Z" fill="#F59E0B" stroke="#92400E" stroke-width="3"/><path d="M32 6 L32 48 M10 28 L54 28" stroke="#C2185B" stroke-width="2.5"/><path d="M32 48 L22 59 L42 59 Z" fill="#0F766E"/><circle cx="32" cy="28" r="5" fill="#FFF"/></svg>`
+    },
+    dhol: {
+      label: 'ਢੋਲ',
+      svg: `<svg viewBox="0 0 64 64"><ellipse cx="32" cy="32" rx="22" ry="15" fill="#B45309" stroke="#78350F" stroke-width="3"/><ellipse cx="14" cy="32" rx="6" ry="14" fill="#FEF3C7" stroke="#78350F" stroke-width="2.5"/><ellipse cx="50" cy="32" rx="6" ry="14" fill="#FEF3C7" stroke="#78350F" stroke-width="2.5"/><path d="M18 20 L26 44 L34 18 L42 44 L46 21" stroke="#FFFBEB" stroke-width="2.3" fill="none"/><line x1="20" y1="8" x2="32" y2="20" stroke="#78350F" stroke-width="3" stroke-linecap="round"/><line x1="44" y1="8" x2="32" y2="20" stroke="#78350F" stroke-width="3" stroke-linecap="round"/></svg>`
+    },
+    phulkari: {
+      label: 'ਫੁਲਕਾਰੀ',
+      svg: `<svg viewBox="0 0 64 64"><rect x="14" y="14" width="36" height="36" fill="#C2185B" stroke="#8E0E42" stroke-width="2.5" transform="rotate(45 32 32)"/><rect x="20" y="20" width="24" height="24" fill="#F59E0B" transform="rotate(45 32 32)"/><circle cx="32" cy="32" r="9" fill="#0F766E"/><circle cx="32" cy="32" r="4" fill="#FEF08A"/></svg>`
+    },
+    matka: {
+      label: 'ਮਟਕਾ',
+      svg: `<svg viewBox="0 0 64 64"><ellipse cx="32" cy="38" rx="20" ry="19" fill="#C2410C" stroke="#7C2D12" stroke-width="3"/><rect x="22" y="13" width="20" height="8" rx="4" fill="#EA580C" stroke="#7C2D12" stroke-width="2.5"/><ellipse cx="32" cy="13" rx="11" ry="3.5" fill="#7C2D12"/><path d="M16 36 Q24 44 32 36 T48 36" stroke="#FEF08A" stroke-width="2.5" fill="none"/><circle cx="24" cy="46" r="2.2" fill="#FEF08A"/><circle cx="32" cy="49" r="2.2" fill="#FEF08A"/><circle cx="40" cy="46" r="2.2" fill="#FEF08A"/></svg>`
+    },
+    diya: {
+      label: 'ਦੀਵਾ',
+      svg: `<svg viewBox="0 0 64 64"><path d="M32 10 C42 22 41 32 32 33 C23 32 22 22 32 10 Z" fill="#F59E0B" stroke="#B45309" stroke-width="2"/><path d="M32 17 C37 24 36 29 32 30 C28 29 27 24 32 17 Z" fill="#FEF08A"/><path d="M10 34 Q32 43 54 34 Q48 54 32 54 Q16 54 10 34 Z" fill="#B45309" stroke="#78350F" stroke-width="3"/><path d="M16 41 Q32 47 48 41" stroke="#FDE68A" stroke-width="2.2" fill="none"/></svg>`
+    },
+    flower: {
+      label: 'ਸਰ੍ਹੋਂ ਫੁੱਲ',
+      svg: `<svg viewBox="0 0 64 64"><g fill="#FACC15" stroke="#CA8A04" stroke-width="2"><circle cx="32" cy="18" r="10"/><circle cx="32" cy="46" r="10"/><circle cx="18" cy="32" r="10"/><circle cx="46" cy="32" r="10"/></g><circle cx="32" cy="32" r="9" fill="#B45309" stroke="#FEF08A" stroke-width="2.5"/></svg>`
+    },
+    mor: {
+      label: 'ਮੋਰ ਪੰਖ',
+      svg: `<svg viewBox="0 0 64 64"><ellipse cx="32" cy="30" rx="18" ry="23" fill="#10B981" stroke="#065F46" stroke-width="2.5"/><ellipse cx="32" cy="30" rx="12" ry="15" fill="#F59E0B"/><ellipse cx="32" cy="32" rx="7" ry="9" fill="#1D4ED8"/><circle cx="32" cy="33" r="3.5" fill="#0F172A"/><line x1="32" y1="53" x2="32" y2="61" stroke="#78350F" stroke-width="3" stroke-linecap="round"/></svg>`
+    },
+    tumbi: {
+      label: 'ਤੂੰਬੀ',
+      svg: `<svg viewBox="0 0 64 64"><line x1="20" y1="44" x2="50" y2="10" stroke="#78350F" stroke-width="6" stroke-linecap="round"/><line x1="18" y1="44" x2="48" y2="10" stroke="#FEF08A" stroke-width="1.5"/><circle cx="20" cy="44" r="14" fill="#D97706" stroke="#78350F" stroke-width="3"/><circle cx="20" cy="44" r="4" fill="#451A03"/><circle cx="51" cy="11" r="3.5" fill="#C2185B"/></svg>`
+    },
+    sun: {
+      label: 'ਸੂਰਜ',
+      svg: `<svg viewBox="0 0 64 64"><g stroke="#D97706" stroke-width="3.5" stroke-linecap="round"><line x1="32" y1="5" x2="32" y2="13"/><line x1="32" y1="51" x2="32" y2="59"/><line x1="5" y1="32" x2="13" y2="32"/><line x1="51" y1="32" x2="59" y2="32"/><line x1="13" y1="13" x2="19" y2="19"/><line x1="45" y1="45" x2="51" y2="51"/><line x1="51" y1="13" x2="45" y2="19"/><line x1="19" y1="45" x2="13" y2="51"/></g><circle cx="32" cy="32" r="15" fill="#FACC15" stroke="#B45309" stroke-width="3"/></svg>`
+    },
+    bangle: {
+      label: 'ਕੰਗਣ',
+      svg: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="21" fill="none" stroke="#C2185B" stroke-width="9"/><circle cx="32" cy="32" r="21" fill="none" stroke="#FDE047" stroke-width="2.5" stroke-dasharray="3 7"/><circle cx="32" cy="11" r="3.5" fill="#FFFFFF" stroke="#8E0E42" stroke-width="1.5"/><circle cx="53" cy="32" r="3.5" fill="#FFFFFF" stroke="#8E0E42" stroke-width="1.5"/><circle cx="32" cy="53" r="3.5" fill="#FFFFFF" stroke="#8E0E42" stroke-width="1.5"/><circle cx="11" cy="32" r="3.5" fill="#FFFFFF" stroke="#8E0E42" stroke-width="1.5"/></svg>`
+    },
+    star: {
+      label: 'ਤਾਰਾ',
+      svg: `<svg viewBox="0 0 64 64"><polygon points="32,6 39,24 58,25 43,37 48,56 32,45 16,56 21,37 6,25 25,24" fill="#F59E0B" stroke="#92400E" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="32" r="5" fill="#FEF08A"/></svg>`
+    },
+    charkha: {
+      label: 'ਚਰਖਾ',
+      svg: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="#92400E" stroke-width="5"/><g stroke="#B45309" stroke-width="3"><line x1="32" y1="10" x2="32" y2="54"/><line x1="10" y1="32" x2="54" y2="32"/><line x1="16" y1="16" x2="48" y2="48"/><line x1="48" y1="16" x2="16" y2="48"/></g><circle cx="32" cy="32" r="6" fill="#F59E0B" stroke="#78350F" stroke-width="2.5"/></svg>`
+    }
+  };
+
+  /* =========================================================
+     6. HUB CARDS & NAVIGATION
+  ========================================================= */
+  const GAMES_META = [
+    {
+      id: 'quiz',
+      tag: 'ਵਿਰਸਾ • ਆਮ ਗਿਆਨ • ਬੁਝਾਰਤਾਂ',
+      title: 'ਪੰਜਾਬੀ ਦਿਮਾਗ਼ ਦੌੜ',
+      desc: '24 ਦਿਲਚਸਪ ਸਵਾਲਾਂ ਤੇ ਰਵਾਇਤੀ ਬੁਝਾਰਤਾਂ ਦੇ ਤੇਜ਼ ਜਵਾਬ ਦਿਓ। 50:50 ਲਾਈਫਲਾਈਨ ਤੇ ਲੜੀ ਬੋਨਸ ਨਾਲ ਰਿਕਾਰਡ ਤੋੜੋ!',
+      accent: '#4338CA',
+      tint: 'var(--indigo-soft)',
+      icon: `<svg viewBox="0 0 64 64"><rect x="10" y="10" width="44" height="44" rx="14" fill="#4338CA"/><path d="M24 25 C24 19 40 19 40 27 C40 32 32 32 32 38" stroke="#FEF08A" stroke-width="4.5" stroke-linecap="round" fill="none"/><circle cx="32" cy="46" r="3" fill="#FEF08A"/></svg>`,
+      bestFmt: v => `${v} ਅੰਕ`
+    },
+    {
+      id: 'memory',
+      tag: 'ਯਾਦਦਾਸ਼ਤ • ਫੁਲਕਾਰੀ ਚਿੰਨ੍ਹ',
+      title: 'ਫੁਲਕਾਰੀ ਜੋੜੀ',
+      desc: 'ਢੋਲ, ਪਤੰਗ, ਮਟਕਾ, ਦੀਵਾ ਤੇ ਮੋਰ ਪੰਖ ਦੇ ਖੂਬਸੂਰਤ ਜੋੜੇ ਲੱਭੋ! 3 ਔਖਾਈ ਪੱਧਰਾਂ ਨਾਲ ਦਿਮਾਗ਼ ਨੂੰ ਤੇਜ਼ ਬਣਾਓ।',
+      accent: '#C2185B',
+      tint: 'var(--accent-soft)',
+      icon: ICONS.phulkari.svg,
+      bestFmt: v => `${v} ਅੰਕ`
+    },
+    {
+      id: 'kite',
+      tag: 'ਰਫ਼ਤਾਰ • ਬਸੰਤ ਮੇਲਾ',
+      title: 'ਬਸੰਤ ਰਫ਼ਤਾਰ',
+      desc: '45 ਸਕਿੰਟਾਂ ਵਿੱਚ ਉੱਡਦੀਆਂ ਕੇਸਰੀ ਤੇ ਸੁਨਹਿਰੀ ਮੋਰ ਪਤੰਗਾਂ ਫੜੋ, ਤਾਰਾ ਫਾਨੂਸ ਨਾਲ ਵਾਧੂ ਸਮਾਂ ਲਓ ਤੇ ਬੱਦਲਾਂ ਤੋਂ ਬਚੋ!',
+      accent: '#D97706',
+      tint: 'var(--primary-soft)',
+      icon: ICONS.patang.svg,
+      bestFmt: v => `${v} ਅੰਕ`
+    },
+    {
+      id: 'trikadi',
+      tag: 'ਰਵਾਇਤੀ ਬੋਰਡ • 1 ਜਾਂ 2 ਖਿਡਾਰੀ',
+      title: 'ਤਿਕੜੀ (ਤਿੰਨ ਗੋਟੀ)',
+      desc: 'ਪਿੰਡ ਦੇ ਵਿਹੜੇ ਦੀ ਮਸ਼ਹੂਰ ਲੱਕੜ ਵਾਲੀ ਬੋਰਡ ਖੇਡ! ਕੰਪਿਊਟਰ (3 ਪੱਧਰ) ਜਾਂ ਦੋਸਤ ਨਾਲ ਸਿੱਧੀ ਲਾਈਨ ਦੀ ਬਾਜ਼ੀ ਲਾਓ।',
+      accent: '#0F766E',
+      tint: 'var(--teal-soft)',
+      icon: `<svg viewBox="0 0 64 64"><rect x="10" y="10" width="44" height="44" rx="8" fill="#DEB078" stroke="#78350F" stroke-width="3"/><path d="M16 16 L48 48 M48 16 L16 48 M32 10 L32 54 M10 32 L54 32" stroke="#5C3612" stroke-width="2.5"/><circle cx="16" cy="16" r="6" fill="#F59E0B" stroke="#78350F" stroke-width="2"/><circle cx="32" cy="32" r="6" fill="#C2185B" stroke="#6B0731" stroke-width="2"/><circle cx="48" cy="48" r="6" fill="#F59E0B" stroke="#78350F" stroke-width="2"/></svg>`,
+      bestFmt: v => `${v} ਜਿੱਤਾਂ`
+    },
+    {
+      id: 'word',
+      tag: 'ਗੁਰਮੁਖੀ ਸ਼ਬਦ • ਪਹੇਲੀ',
+      title: 'ਅੱਖਰ ਬੁਣਾਈ',
+      desc: 'ਖਿੱਲਰੇ ਹੋਏ ਗੁਰਮੁਖੀ ਅੱਖਰਾਂ ਨੂੰ ਸਹੀ ਤਰਤੀਬ ਵਿੱਚ ਜੋੜ ਕੇ ਪੰਜਾਬੀ ਸ਼ਬਦ ਬਣਾਓ! 20 ਚੁਣੇ ਹੋਏ ਸ਼ਬਦ ਤੇ ਇਸ਼ਾਰੇ।',
+      accent: '#B45309',
+      tint: 'var(--primary-soft)',
+      icon: `<svg viewBox="0 0 64 64"><rect x="6" y="14" width="24" height="30" rx="7" fill="#FBBF24" stroke="#92400E" stroke-width="2.5"/><rect x="34" y="20" width="24" height="30" rx="7" fill="#14B8A6" stroke="#115E59" stroke-width="2.5"/><text x="18" y="36" text-anchor="middle" font-size="18" font-weight="800" fill="#451A03">ਪ</text><text x="46" y="42" text-anchor="middle" font-size="18" font-weight="800" fill="#FFFFFF">ਜਾ</text></svg>`,
+      bestFmt: v => `${v} ਅੰਕ`
+    }
+  ];
+
+  function renderGameCards() {
+    const grid = document.getElementById('games-grid');
+    grid.innerHTML = GAMES_META.map(g => `
+      <article class="game-card" style="--card-accent:${g.accent};--card-tint:${g.tint}">
+        <div class="game-card-top">
+          <div class="game-icon">${g.icon}</div>
+          <div>
+            <span class="game-tag">${g.tag}</span>
+            <h3>${g.title}</h3>
+          </div>
+        </div>
+        <p>${g.desc}</p>
+        <div class="game-card-foot">
+          <span class="game-best">ਰਿਕਾਰਡ: <b>${g.bestFmt(state.best[g.id] || 0)}</b></span>
+          <button class="btn btn-primary btn-sm" data-open="${g.id}">ਖੇਡੋ →</button>
+        </div>
+      </article>
+    `).join('');
+
+    grid.querySelectorAll('[data-open]').forEach(btn => {
+      btn.addEventListener('click', () => { sfx.tap(); openView(btn.dataset.open); });
+    });
+  }
+
+  function applyTheme() {
+    if (state.theme === 'basant') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', state.theme);
+  }
+
+  function renderHeader() {
+    applyTheme();
+    document.getElementById('coin-count').textContent = state.coins;
+    document.getElementById('header-name').textContent = state.name;
+    document.getElementById('header-avatar').textContent = state.avatar;
+    document.getElementById('hero-greeting').textContent = `ਸਤ ਸ੍ਰੀ ਅਕਾਲ, ${state.name}!`;
+    document.getElementById('stat-plays').textContent = state.plays;
+    document.getElementById('stat-total-score').textContent = state.totalScore;
+    document.getElementById('stat-badges').textContent = `${state.badges.length}/${BADGES.length}`;
+    document.getElementById('stat-streak').textContent = state.streak;
+    document.getElementById('btn-sound').innerHTML = state.sound
+      ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" opacity="0.2"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`
+      : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" opacity="0.15"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
+
+    const claimed = state.lastGiftDate === todayStr();
+    const gBtn = document.getElementById('btn-daily-gift');
+    const gSub = document.getElementById('gift-sub');
+    if (claimed) {
+      gBtn.disabled = true;
+      gBtn.textContent = '✅ ਅੱਜ ਦਾ ਤੋਹਫ਼ਾ ਮਿਲ ਗਿਆ';
+      gSub.textContent = 'ਬਹੁਤ ਵਧੀਆ! ਕੱਲ੍ਹ ਫੇਰ ਆ ਕੇ +50 ਮੁਫ਼ਤ ਵਰਚੁਅਲ ਸਿੱਕੇ ਪ੍ਰਾਪਤ ਕਰੋ।';
+    } else {
+      gBtn.disabled = false;
+      gBtn.textContent = 'ਤੋਹਫ਼ਾ ਲਓ (+50 🪙)';
+      gSub.textContent = 'ਹਰ ਰੋਜ਼ ਆਓ ਤੇ +50 ਮੁਫ਼ਤ ਵਰਚੁਅਲ ਸਿੱਕੇ (ਥੀਮ ਅਨਲੌਕ ਕਰਨ ਲਈ) ਪ੍ਰਾਪਤ ਕਰੋ!';
+    }
+  }
+
+  let currentView = 'hub';
+  function openView(name) {
+    if (currentView === 'kite' && name !== 'kite') stopKiteGame();
+    if (currentView === 'quiz' && name !== 'quiz') clearInterval(quizTimer);
+    if (currentView === 'memory' && name !== 'memory') { clearInterval(memTimer); clearTimeout(memPeekTimer); }
+    if (currentView === 'trikadi' && name !== 'trikadi') { clearTimeout(triCpuTimer); triCpuPending = false; }
+    if (currentView === 'word' && name !== 'word') clearTimeout(wordNextTimer);
+    currentView = name;
+
+    ['hub', 'quiz', 'memory', 'kite', 'trikadi', 'word'].forEach(v => {
+      document.getElementById(`view-${v}`).classList.toggle('hidden', v !== name);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (name === 'memory' && !memInitialized) initMemory();
+    if (name === 'trikadi' && !triInitialized) initTrikadi();
+    if (name === 'word' && !wordInitialized) initWordGame();
+    if (name === 'quiz') showQuizSetup();
+  }
+
+  document.getElementById('btn-home').addEventListener('click', () => { sfx.tap(); openView('hub'); });
+  document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => { sfx.tap(); openView('hub'); }));
+  document.getElementById('btn-random-game').addEventListener('click', () => {
+    sfx.tap();
+    const pick = GAMES_META[Math.floor(Math.random() * GAMES_META.length)].id;
+    openView(pick);
+  });
+  document.getElementById('btn-sound').addEventListener('click', () => {
+    state.sound = !state.sound;
+    saveState();
+    renderHeader();
+    if (state.sound) sfx.pop();
+    showToast(state.sound ? '🔊 ਆਵਾਜ਼ ਚਾਲੂ' : '🔇 ਆਵਾਜ਼ ਬੰਦ');
+  });
+  document.getElementById('btn-daily-gift').addEventListener('click', () => {
+    if (state.lastGiftDate === todayStr()) return;
+    state.lastGiftDate = todayStr();
+    awardCoins(50);
+    sfx.win();
+    launchConfetti(45);
+    showToast('🎁 +50 ਮੁਫ਼ਤ ਵਰਚੁਅਲ ਸਿੱਕੇ ਮਿਲ ਗਏ!');
+  });
+
+  /* =========================================================
+     7. GAME 1: PUNJABI QUIZ (24 Verified Questions)
+  ========================================================= */
+  const QUIZ_BANK = [
+    // Heritage (8)
+    { cat: 'heritage', catLbl: 'ਵਿਰਸਾ ਤੇ ਸੱਭਿਆਚਾਰ', q: '‘ਪੰਜਾਬ’ ਸ਼ਬਦ ਦਾ ਅਸਲੀ ਅਰਥ ਕੀ ਹੈ?', opts: ['ਪੰਜ ਦਰਿਆਵਾਂ ਦੀ ਧਰਤੀ', 'ਪੰਜ ਪਹਾੜਾਂ ਦੀ ਧਰਤੀ', 'ਸੁਨਹਿਰੀ ਰੇਤ', 'ਹਰਾ ਮੈਦਾਨ'], ans: 0, exp: 'ਫ਼ਾਰਸੀ ਵਿੱਚ ‘ਪੰਜ’ (5) ਅਤੇ ‘ਆਬ’ (ਪਾਣੀ/ਦਰਿਆ) ਤੋਂ ‘ਪੰਜਾਬ’ ਬਣਿਆ ਹੈ।' },
+    { cat: 'heritage', catLbl: 'ਵਿਰਸਾ ਤੇ ਸੱਭਿਆਚਾਰ', q: 'ਪੰਜਾਬੀ ਔਰਤਾਂ ਦਾ ਸਭ ਤੋਂ ਪ੍ਰਸਿੱਧ ਲੋਕ-ਨਾਚ ਕਿਹੜਾ ਹੈ?', opts: ['ਕੱਥਕ', 'ਗਿੱਧਾ', 'ਗਰਬਾ', 'ਭਰਤਨਾਟਿਅਮ'], ans: 1, exp: 'ਗਿੱਧਾ ਤਾੜੀਆਂ ਅਤੇ ਬੋਲੀਆਂ ਨਾਲ ਪਾਇਆ ਜਾਣ ਵਾਲਾ ਪੰਜਾਬ ਦਾ ਮਸ਼ਹੂਰ ਲੋਕ-ਨਾਚ ਹੈ।' },
+    { cat: 'heritage', catLbl: 'ਵਿਰਸਾ ਤੇ ਸੱਭਿਆਚਾਰ', q: 'ਅਪ੍ਰੈਲ ਮਹੀਨੇ ਵਾਢੀ ਵੇਲੇ ਮਨਾਇਆ ਜਾਣ ਵਾਲਾ ਪੰਜਾਬ ਦਾ ਮੁੱਖ ਤਿਉਹਾਰ ਕਿਹੜਾ ਹੈ?', opts: ['ਦੀਵਾਲੀ', 'ਲੋਹੜੀ', 'ਵਿਸਾਖੀ', 'ਹੋਲੀ'], ans: 2, exp: 'ਵਿਸਾਖੀ ਕਣਕ ਦੀ ਵਾਢੀ ਦੀ ਖ਼ੁਸ਼ੀ ਅਤੇ ਇਤਿਹਾਸਕ ਮਹੱਤਤਾ ਵਾਲਾ ਵੱਡਾ ਤਿਉਹਾਰ ਹੈ।' },
+    { cat: 'heritage', catLbl: 'ਵਿਰਸਾ ਤੇ ਸੱਭਿਆਚਾਰ', q: 'ਪੰਜਾਬ ਦੀ ਰਵਾਇਤੀ ਰੰਗੀਨ ਕਢਾਈ ਕਲਾ ਨੂੰ ਕੀ ਕਹਿੰਦੇ ਹਨ?', opts: ['ਮਧੂਬਨੀ', 'ਫੁਲਕਾਰੀ', 'ਚਿਕਨਕਾਰੀ', 'ਬਾਂਧਨੀ'], ans: 1, exp: 'ਫੁਲਕਾਰੀ ਦਾ ਮਤਲਬ ਹੈ “ਫੁੱਲਾਂ ਦੀ ਕਾਰੀਗਰੀ”, ਜੋ ਪੰਜਾਬ ਦੀ ਸ਼ਾਨਦਾਰ ਕਢਾਈ ਕਲਾ ਹੈ।' },
+    { cat: 'heritage', catLbl: 'ਵਿਰਸਾ ਤੇ ਸੱਭਿਆਚਾਰ', q: 'ਭਾਰਤੀ ਪੰਜਾਬ ਵਿੱਚ ਪੰਜਾਬੀ ਭਾਸ਼ਾ ਕਿਸ ਲਿਪੀ ਵਿੱਚ ਲਿਖੀ ਜਾਂਦੀ ਹੈ?', opts: ['ਦੇਵਨਾਗਰੀ', 'ਸ਼ਾਰਦਾ', 'ਗੁਰਮੁਖੀ', 'ਰੋਮਨ'], ans: 2, exp: 'ਗੁਰਮੁਖੀ ਲਿਪੀ ਪੰਜਾਬੀ ਭਾਸ਼ਾ ਲਿਖਣ ਲਈ ਵਰਤੀ ਜਾਂਦੀ ਹੈ।' },
+    { cat: 'heritage', catLbl: 'ਵਿਰਸਾ ਤੇ ਸੱਭਿਆਚਾਰ', q: 'ਇੱਕ ਤਾਰ ਵਾਲਾ ਮਸ਼ਹੂਰ ਪੰਜਾਬੀ ਲੋਕ ਸਾਜ਼ ਕਿਹੜਾ ਹੈ?', opts: ['ਸਿਤਾਰ', 'ਤੂੰਬੀ', 'ਬੰਸਰੀ', 'ਤਬਲਾ'], ans: 1, exp: 'ਤੂੰਬੀ ਇੱਕ ਤਾਰ ਵਾਲਾ ਰਵਾਇਤੀ ਲੋਕ ਸਾਜ਼ ਹੈ, ਜਿਸਦੀ ਧੁਨ ਬਹੁਤ ਜੋਸ਼ੀਲੀ ਹੁੰਦੀ ਹੈ।' },
+    { cat: 'heritage', catLbl: 'ਵਿਰਸਾ ਤੇ ਸੱਭਿਆਚਾਰ', q: 'ਸਰਦੀਆਂ ਵਿੱਚ ਮੱਕੀ ਦੀ ਰੋਟੀ ਨਾਲ ਕਿਹੜਾ ਰਵਾਇਤੀ ਖਾਣਾ ਸਭ ਤੋਂ ਵੱਧ ਮਸ਼ਹੂਰ ਹੈ?', opts: ['ਰਾਜਮਾ ਚਾਵਲ', 'ਸਰ੍ਹੋਂ ਦਾ ਸਾਗ', 'ਡੋਸਾ', 'ਢੋਕਲਾ'], ans: 1, exp: 'ਸਰ੍ਹੋਂ ਦਾ ਸਾਗ, ਮੱਕੀ ਦੀ ਰੋਟੀ ਅਤੇ ਉੱਪਰ ਮੱਖਣ ਪੰਜਾਬ ਦੀ ਖ਼ਾਸ ਪਹਿਚਾਣ ਹੈ!' },
+    { cat: 'heritage', catLbl: 'ਵਿਰਸਾ ਤੇ ਸੱਭਿਆਚਾਰ', q: 'ਦਹੀਂ ਤੋਂ ਬਣਨ ਵਾਲਾ ਪੰਜਾਬ ਦਾ ਮਸ਼ਹੂਰ ਠੰਢਾ ਪੀਣ ਵਾਲਾ ਪਦਾਰਥ ਕਿਹੜਾ ਹੈ?', opts: ['ਲੱਸੀ', 'ਕਾਹਵਾ', 'ਜਲਜੀਰਾ', 'ਨਿੰਬੂ ਪਾਣੀ'], ans: 0, exp: 'ਮਿੱਠੀ ਜਾਂ ਨਮਕੀਨ ਲੱਸੀ ਪੰਜਾਬ ਦੀ ਮਹਿਮਾਨ-ਨਿਵਾਜ਼ੀ ਦਾ ਅਨਿੱਖੜਵਾਂ ਹਿੱਸਾ ਹੈ।' },
+    // GK & Geography (8)
+    { cat: 'gk', catLbl: 'ਭੂਗੋਲ ਤੇ ਆਮ ਗਿਆਨ', q: 'ਪੰਜਾਬ ਦੀ ਰਾਜਧਾਨੀ ਕਿਹੜਾ ਸ਼ਹਿਰ ਹੈ?', opts: ['ਅੰਮ੍ਰਿਤਸਰ', 'ਲੁਧਿਆਣਾ', 'ਚੰਡੀਗੜ੍ਹ', 'ਜਲੰਧਰ'], ans: 2, exp: 'ਚੰਡੀਗੜ੍ਹ ਪੰਜਾਬ ਅਤੇ ਹਰਿਆਣਾ ਦੀ ਸਾਂਝੀ ਰਾਜਧਾਨੀ ਹੈ।' },
+    { cat: 'gk', catLbl: 'ਭੂਗੋਲ ਤੇ ਆਮ ਗਿਆਨ', q: 'ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ (ਸੁਨਹਿਰੀ ਮੰਦਰ) ਕਿਸ ਸ਼ਹਿਰ ਵਿੱਚ ਸਥਿਤ ਹੈ?', opts: ['ਪਟਿਆਲਾ', 'ਅੰਮ੍ਰਿਤਸਰ', 'ਬਠਿੰਡਾ', 'ਫਿਰੋਜ਼ਪੁਰ'], ans: 1, exp: 'ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ ਅੰਮ੍ਰਿਤਸਰ ਸ਼ਹਿਰ ਵਿੱਚ ਸਥਿਤ ਹੈ।' },
+    { cat: 'gk', catLbl: 'ਭੂਗੋਲ ਤੇ ਆਮ ਗਿਆਨ', q: 'ਖੇਡਾਂ ਦਾ ਸਮਾਨ ਬਣਾਉਣ ਲਈ ਪੰਜਾਬ ਦਾ ਕਿਹੜਾ ਸ਼ਹਿਰ ਦੁਨੀਆ ਭਰ ਵਿੱਚ ਮਸ਼ਹੂਰ ਹੈ?', opts: ['ਜਲੰਧਰ', 'ਮੋਗਾ', 'ਬਰਨਾਲਾ', 'ਰੋਪੜ'], ans: 0, exp: 'ਜਲੰਧਰ ਨੂੰ ਭਾਰਤ ਦਾ ਸਪੋਰਟਸ ਗੁੱਡਜ਼ ਹੱਬ ਮੰਨਿਆ ਜਾਂਦਾ ਹੈ।' },
+    { cat: 'gk', catLbl: 'ਭੂਗੋਲ ਤੇ ਆਮ ਗਿਆਨ', q: 'ਕੱਪੜਾ ਤੇ ਹੌਜ਼ਰੀ ਉਦਯੋਗ ਲਈ ਕਿਹੜਾ ਸ਼ਹਿਰ ਸਭ ਤੋਂ ਵੱਧ ਜਾਣਿਆ ਜਾਂਦਾ ਹੈ?', opts: ['ਗੁਰਦਾਸਪੁਰ', 'ਹੁਸ਼ਿਆਰਪੁਰ', 'ਲੁਧਿਆਣਾ', 'ਮਾਨਸਾ'], ans: 2, exp: 'ਲੁਧਿਆਣਾ ਪੰਜਾਬ ਦਾ ਸਭ ਤੋਂ ਵੱਡਾ ਉਦਯੋਗਿਕ ਸ਼ਹਿਰ ਹੈ।' },
+    { cat: 'gk', catLbl: 'ਭੂਗੋਲ ਤੇ ਆਮ ਗਿਆਨ', q: 'ਭਾਰਤੀ ਪੰਜਾਬ ਦੇ ਤਿੰਨ ਪ੍ਰਮੁੱਖ ਖੇਤਰ ਕਿਹੜੇ ਹਨ?', opts: ['ਮਾਝਾ, ਮਾਲਵਾ ਤੇ ਦੋਆਬਾ', 'ਪਹਾੜ, ਮੈਦਾਨ ਤੇ ਰੇਤ', 'ਮੇਵਾੜ, ਮਾਰਵਾੜ ਤੇ ਮਾਲਵਾ', 'ਕੋਕਣ, ਦੇਸ਼ ਤੇ ਵਿਦਰਭ'], ans: 0, exp: 'ਦਰਿਆਵਾਂ ਦੇ ਆਧਾਰ ਉੱਤੇ ਪੰਜਾਬ ਮਾਝਾ, ਮਾਲਵਾ ਅਤੇ ਦੋਆਬਾ ਵਿੱਚ ਵੰਡਿਆ ਗਿਆ ਹੈ।' },
+    { cat: 'gk', catLbl: 'ਭੂਗੋਲ ਤੇ ਆਮ ਗਿਆਨ', q: 'ਮਾਝਾ ਅਤੇ ਦੋਆਬਾ ਖੇਤਰਾਂ ਨੂੰ ਕਿਹੜਾ ਦਰਿਆ ਵੱਖ ਕਰਦਾ ਹੈ?', opts: ['ਯਮੁਨਾ', 'ਬਿਆਸ', 'ਗੋਦਾਵਰੀ', 'ਘੱਗਰ'], ans: 1, exp: 'ਬਿਆਸ ਦਰਿਆ ਮਾਝਾ ਅਤੇ ਦੋਆਬਾ ਦੇ ਵਿਚਕਾਰ ਵਹਿੰਦਾ ਹੈ।' },
+    { cat: 'gk', catLbl: 'ਭੂਗੋਲ ਤੇ ਆਮ ਗਿਆਨ', q: 'ਕਿਲ੍ਹਾ ਰਾਏਪੁਰ ਦੀਆਂ ਮਸ਼ਹੂਰ ਖੇਡਾਂ ਨੂੰ ਕਿਸ ਨਾਮ ਨਾਲ ਜਾਣਿਆ ਜਾਂਦਾ ਹੈ?', opts: ['ਪੇਂਡੂ ਓਲੰਪਿਕ', 'ਸਰਦ ਖੇਡਾਂ', 'ਰੇਗਿਸਤਾਨ ਮੇਲਾ', 'ਸਮੁੰਦਰੀ ਖੇਡਾਂ'], ans: 0, exp: 'ਲੁਧਿਆਣਾ ਨੇੜੇ ਕਿਲ੍ਹਾ ਰਾਏਪੁਰ ਦੀਆਂ ਖੇਡਾਂ ਨੂੰ ‘ਪੇਂਡੂ ਓਲੰਪਿਕ’ ਕਿਹਾ ਜਾਂਦਾ ਹੈ।' },
+    { cat: 'gk', catLbl: 'ਭੂਗੋਲ ਤੇ ਆਮ ਗਿਆਨ', q: 'ਪ੍ਰਸਿੱਧ ‘ਰੌਕ ਗਾਰਡਨ’ ਕਿਸ ਸ਼ਹਿਰ ਵਿੱਚ ਸਥਿਤ ਹੈ?', opts: ['ਮੋਹਾਲੀ', 'ਚੰਡੀਗੜ੍ਹ', 'ਪਟਿਆਲਾ', 'ਜਲੰਧਰ'], ans: 1, exp: 'ਚੰਡੀਗੜ੍ਹ ਦਾ ਰੌਕ ਗਾਰਡਨ ਨੇਕ ਚੰਦ ਜੀ ਵੱਲੋਂ ਦੁਬਾਰਾ ਵਰਤੋਂਯੋਗ ਸਮਾਨ ਨਾਲ ਬਣਾਇਆ ਗਿਆ ਹੈ।' },
+    // Riddles / Bujhartan (8)
+    { cat: 'riddle', catLbl: 'ਪੰਜਾਬੀ ਬੁਝਾਰਤ', q: 'ਬੁਝਾਰਤ: “ਹਰੀ ਸੀ, ਮਨ ਭਰੀ ਸੀ, ਲੱਖ ਮੋਤੀ ਜੜੀ ਸੀ, ਰਾਜਾ ਜੀ ਦੇ ਬਾਗ਼ ਵਿੱਚ ਦੁਸ਼ਾਲਾ ਓੜ੍ਹੇ ਖੜੀ ਸੀ।”', opts: ['ਗੰਨਾ', 'ਛੱਲੀ', 'ਅੰਬ', 'ਮੂਲੀ'], ans: 1, exp: 'ਛੱਲੀ ਉੱਤੇ ਹਰੇ ਪੱਤਿਆਂ ਦਾ ਦੁਸ਼ਾਲਾ ਹੁੰਦਾ ਹੈ ਤੇ ਅੰਦਰ ਮੋਤੀਆਂ ਵਰਗੇ ਦਾਣੇ!' },
+    { cat: 'riddle', catLbl: 'ਪੰਜਾਬੀ ਬੁਝਾਰਤ', q: 'ਬੁਝਾਰਤ: “ਇੱਕ ਡੱਬੇ ਵਿੱਚ ਬੱਤੀ ਦਾਣੇ, ਚਿੱਟੇ-ਚਿੱਟੇ ਸਾਰੇ ਸਿਆਣੇ।”', opts: ['ਬਦਾਮ', 'ਦੰਦ', 'ਮੋਤੀ', 'ਚਾਵਲ'], ans: 1, exp: 'ਮਨੁੱਖ ਦੇ ਮੂੰਹ ਵਿੱਚ ਆਮ ਤੌਰ ਉੱਤੇ 32 ਦੰਦ ਹੁੰਦੇ ਹਨ!' },
+    { cat: 'riddle', catLbl: 'ਪੰਜਾਬੀ ਬੁਝਾਰਤ', q: 'ਬੁਝਾਰਤ: “ਬਾਹਰੋਂ ਹਰਾ, ਅੰਦਰੋਂ ਲਾਲ, ਵਿੱਚ ਕਾਲੇ ਮੋਤੀ, ਦੱਸੋ ਮੇਰਾ ਨਾਮ?”', opts: ['ਸੇਬ', 'ਤਰਬੂਜ਼', 'ਅਨਾਰ', 'ਅਮਰੂਦ'], ans: 1, exp: 'ਤਰਬੂਜ਼ ਬਾਹਰੋਂ ਹਰਾ, ਅੰਦਰੋਂ ਲਾਲ ਅਤੇ ਕਾਲੇ ਬੀਜਾਂ ਵਾਲਾ ਹੁੰਦਾ ਹੈ!' },
+    { cat: 'riddle', catLbl: 'ਪੰਜਾਬੀ ਬੁਝਾਰਤ', q: 'ਬੁਝਾਰਤ: “ਦੰਦ ਤਾਂ ਹਨ ਪਰ ਖਾਂਦੀ ਨਹੀਂ, ਵਾਲਾਂ ਦਾ ਸਦਾ ਸ਼ਿੰਗਾਰ ਕਰੇ।”', opts: ['ਕੈਂਚੀ', 'ਕੰਘੀ', 'ਚੂੜੀ', 'ਟੋਪੀ'], ans: 1, exp: 'ਕੰਘੀ ਦੇ ਦੰਦੇ ਹੁੰਦੇ ਹਨ ਤੇ ਇਹ ਵਾਲ ਵਾਹੁਣ ਲਈ ਵਰਤੀ ਜਾਂਦੀ ਹੈ।' },
+    { cat: 'riddle', catLbl: 'ਪੰਜਾਬੀ ਬੁਝਾਰਤ', q: 'ਬੁਝਾਰਤ: “ਜਿੰਨਾ ਵੱਢੋ ਓਨਾ ਵਧੇ, ਦੱਸੋ ਭਲਾ ਇਹ ਕੀ ਚੀਜ਼?”', opts: ['ਰੁੱਖ', 'ਖੱਡਾ', 'ਰੱਸਾ', 'ਪੱਥਰ'], ans: 1, exp: 'ਖੱਡੇ ਨੂੰ ਜਿੰਨਾ ਪੁੱਟੀਏ ਜਾਂ ਵੱਢੀਏ, ਉਹ ਓਨਾ ਹੀ ਵੱਡਾ ਹੁੰਦਾ ਜਾਂਦਾ ਹੈ!' },
+    { cat: 'riddle', catLbl: 'ਪੰਜਾਬੀ ਬੁਝਾਰਤ', q: 'ਬੁਝਾਰਤ: “ਬਿਨਾਂ ਪੈਰਾਂ ਦੇ ਤੁਰਦੀ ਜਾਵੇ, ਬਿਨਾਂ ਮੂੰਹ ਦੇ ਖ਼ਬਰ ਸੁਣਾਵੇ।”', opts: ['ਚਿੱਠੀ', 'ਘੜੀ', 'ਮੇਜ਼', 'ਕੁਰਸੀ'], ans: 0, exp: 'ਚਿੱਠੀ ਪੈਰਾਂ ਤੋਂ ਬਿਨਾਂ ਦੂਰ-ਦੁਰਾਡੇ ਪਹੁੰਚ ਕੇ ਖ਼ਬਰ ਸੁਣਾਉਂਦੀ ਹੈ।' },
+    { cat: 'riddle', catLbl: 'ਪੰਜਾਬੀ ਬੁਝਾਰਤ', q: 'ਬੁਝਾਰਤ: “ਰਾਤ ਨੂੰ ਆਵੇ, ਸਵੇਰੇ ਜਾਵੇ, ਚਾਂਦੀ ਵਰਗੀ ਰੋਸ਼ਨੀ ਪਾਵੇ।”', opts: ['ਸੂਰਜ', 'ਚੰਨ', 'ਬੱਦਲ', 'ਹਵਾ'], ans: 1, exp: 'ਚੰਨ ਰਾਤ ਨੂੰ ਚਮਕਦਾ ਹੈ ਅਤੇ ਚਿੱਟੀ-ਚਾਂਦੀ ਵਰਗੀ ਚਾਨਣੀ ਫੈਲਾਉਂਦਾ ਹੈ।' },
+    { cat: 'riddle', catLbl: 'ਪੰਜਾਬੀ ਬੁਝਾਰਤ', q: 'ਬੁਝਾਰਤ: “ਇੱਕ ਅੱਖ ਵਾਲੀ ਚਮਕੀਲੀ, ਕੱਪੜਿਆਂ ਦੇ ਪਿੱਛੇ-ਪਿੱਛੇ ਤੁਰੀ।”', opts: ['ਸੂਈ', 'ਤਸਵੀਰ', 'ਚਾਬੀ', 'ਚਮਚਾ'], ans: 0, exp: 'ਸੂਈ ਵਿੱਚ ਧਾਗਾ ਪਾਉਣ ਲਈ ਇੱਕ ਛੋਟੀ ਅੱਖ (ਨੱਕਾ) ਹੁੰਦੀ ਹੈ ਤੇ ਇਹ ਕੱਪੜੇ ਸੀਉਂਦੀ ਹੈ।' }
+  ];
+
+  let quizCat = 'mix';
+  let quizQs = [];
+  let quizIdx = 0;
+  let quizScore = 0;
+  let quizCorrect = 0;
+  let quizCombo = 0;
+  let quizTimeLeft = 15;
+  let quizTimer = null;
+  let quizAnswered = false;
+  let ll50Used = false;
+  let llTimeUsed = false;
+
+  document.querySelectorAll('#quiz-cat-select .seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      sfx.tap();
+      document.querySelectorAll('#quiz-cat-select .seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      quizCat = btn.dataset.cat;
+    });
+  });
+
+  function showQuizSetup() {
+    clearInterval(quizTimer);
+    document.getElementById('quiz-setup').classList.remove('hidden');
+    document.getElementById('quiz-play').classList.add('hidden');
+    document.getElementById('quiz-result').classList.add('hidden');
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function startQuiz() {
+    sfx.tap();
+    const pool = quizCat === 'mix' ? QUIZ_BANK : QUIZ_BANK.filter(q => q.cat === quizCat);
+    quizQs = shuffle(pool).slice(0, 8);
+    quizIdx = 0; quizScore = 0; quizCorrect = 0; quizCombo = 0;
+    ll50Used = false; llTimeUsed = false;
+    document.getElementById('btn-ll-50').disabled = false;
+    document.getElementById('btn-ll-time').disabled = false;
+    document.getElementById('quiz-setup').classList.add('hidden');
+    document.getElementById('quiz-result').classList.add('hidden');
+    document.getElementById('quiz-play').classList.remove('hidden');
+    renderQuizQ();
+  }
+
+  function renderQuizQ() {
+    clearInterval(quizTimer);
+    quizAnswered = false;
+    const item = quizQs[quizIdx];
+    document.getElementById('quiz-qnum').textContent = `ਸਵਾਲ ${quizIdx + 1}/${quizQs.length}`;
+    document.getElementById('quiz-score').textContent = `ਸਕੋਰ: ${quizScore}`;
+    document.getElementById('quiz-combo').textContent = `ਲੜੀ ×${Math.min(3, Math.max(1, quizCombo + 1))}`;
+    document.getElementById('quiz-prog').style.width = `${(quizIdx / quizQs.length) * 100}%`;
+    document.getElementById('quiz-cat-label').textContent = item.catLbl;
+    document.getElementById('quiz-q-text').textContent = item.q;
+    document.getElementById('quiz-explain').classList.add('hidden');
+    document.getElementById('btn-quiz-next').classList.add('hidden');
+
+    const labels = ['ੳ', 'ਅ', 'ੲ', 'ਸ'];
+    const optWrap = document.getElementById('quiz-options');
+    optWrap.innerHTML = item.opts.map((opt, i) => `
+      <button class="quiz-opt" data-idx="${i}">
+        <span class="letter">${labels[i]}</span>
+        <span>${opt}</span>
+      </button>
+    `).join('');
+    optWrap.querySelectorAll('.quiz-opt').forEach(b => {
+      b.addEventListener('click', () => handleQuizAns(Number(b.dataset.idx)));
+    });
+
+    quizTimeLeft = 15;
+    updateQuizTimerUI();
+    quizTimer = setInterval(() => {
+      quizTimeLeft -= 0.25;
+      if (quizTimeLeft <= 0) {
+        quizTimeLeft = 0;
+        updateQuizTimerUI();
+        clearInterval(quizTimer);
+        handleQuizAns(-1);
+      } else {
+        updateQuizTimerUI();
+      }
+    }, 250);
+  }
+
+  function updateQuizTimerUI() {
+    const pct = Math.min(100, (quizTimeLeft / 15) * 100);
+    const bar = document.getElementById('quiz-timer-bar');
+    bar.style.width = `${pct}%`;
+    bar.classList.toggle('warn', quizTimeLeft <= 8 && quizTimeLeft > 4);
+    bar.classList.toggle('urgent', quizTimeLeft <= 4);
+    document.getElementById('quiz-timer-txt').textContent = `⏱️ ${Math.ceil(quizTimeLeft)} ਸਕਿੰਟ`;
+  }
+
+  function handleQuizAns(choice) {
+    if (quizAnswered) return;
+    quizAnswered = true;
+    clearInterval(quizTimer);
+    const item = quizQs[quizIdx];
+    const buttons = document.querySelectorAll('#quiz-options .quiz-opt');
+    buttons.forEach(b => b.disabled = true);
+
+    if (choice === item.ans) {
+      quizCorrect += 1;
+      quizCombo += 1;
+      const mult = Math.min(3, quizCombo);
+      const pts = (10 + Math.ceil(quizTimeLeft)) * mult;
+      quizScore += pts;
+      buttons[choice].classList.add('correct');
+      sfx.good();
+      showToast(`✅ ਸ਼ਾਬਾਸ਼! +${pts} ਅੰਕ`);
+    } else {
+      quizCombo = 0;
+      if (choice >= 0) buttons[choice].classList.add('wrong');
+      buttons[item.ans].classList.add('correct');
+      sfx.bad();
+    }
+
+    document.getElementById('quiz-score').textContent = `ਸਕੋਰ: ${quizScore}`;
+    document.getElementById('quiz-combo').textContent = `ਲੜੀ ×${Math.min(3, Math.max(1, quizCombo))}`;
+    const exp = document.getElementById('quiz-explain');
+    exp.innerHTML = `${choice === -1 ? '<strong>ਸਮਾਂ ਸਮਾਪਤ!</strong> ' : ''}💡 ${item.exp}`;
+    exp.classList.remove('hidden');
+
+    const nextBtn = document.getElementById('btn-quiz-next');
+    nextBtn.textContent = quizIdx === quizQs.length - 1 ? '🏁 ਨਤੀਜਾ ਵੇਖੋ' : 'ਅਗਲਾ ਸਵਾਲ →';
+    nextBtn.classList.remove('hidden');
+  }
+
+  document.getElementById('btn-quiz-start').addEventListener('click', startQuiz);
+  document.getElementById('btn-quiz-next').addEventListener('click', () => {
+    sfx.tap();
+    quizIdx += 1;
+    if (quizIdx >= quizQs.length) finishQuiz();
+    else renderQuizQ();
+  });
+  document.getElementById('btn-ll-50').addEventListener('click', () => {
+    if (ll50Used || quizAnswered) return;
+    ll50Used = true;
+    document.getElementById('btn-ll-50').disabled = true;
+    sfx.pop();
+    const ans = quizQs[quizIdx].ans;
+    const wrongs = shuffle([0, 1, 2, 3].filter(i => i !== ans)).slice(0, 2);
+    const btns = document.querySelectorAll('#quiz-options .quiz-opt');
+    wrongs.forEach(i => btns[i].classList.add('eliminated'));
+    showToast('✂️ 2 ਗ਼ਲਤ ਜਵਾਬ ਹਟਾ ਦਿੱਤੇ ਗਏ!');
+  });
+  document.getElementById('btn-ll-time').addEventListener('click', () => {
+    if (llTimeUsed || quizAnswered) return;
+    llTimeUsed = true;
+    document.getElementById('btn-ll-time').disabled = true;
+    sfx.pop();
+    quizTimeLeft = Math.min(25, quizTimeLeft + 10);
+    updateQuizTimerUI();
+    showToast('⏳ +10 ਸਕਿੰਟ ਵਾਧੂ ਮਿਲੇ!');
+  });
+
+  function finishQuiz() {
+    document.getElementById('quiz-prog').style.width = '100%';
+    document.getElementById('quiz-play').classList.add('hidden');
+    const coins = 15 + quizCorrect * 6;
+    if (quizCorrect >= 7) unlockBadge('quiz_king');
+    recordGamePlay('quiz', quizScore, coins);
+    if (quizCorrect >= 5) { sfx.win(); launchConfetti(60); }
+
+    const res = document.getElementById('quiz-result');
+    res.classList.remove('hidden');
+    res.innerHTML = `
+      <div class="result-box">
+        <div class="trophy">${quizCorrect >= 7 ? '🏆' : quizCorrect >= 4 ? '🎉' : '👏'}</div>
+        <h3>${quizCorrect >= 7 ? 'ਕਮਾਲ ਕਰ ਦਿੱਤਾ!' : quizCorrect >= 4 ? 'ਬਹੁਤ ਵਧੀਆ ਖੇਡੇ!' : 'ਵਧੀਆ ਕੋਸ਼ਿਸ਼!'}</h3>
+        <div class="big-score">${quizScore} ਅੰਕ</div>
+        <p style="margin:0;color:var(--ink-muted)">ਤੁਸੀਂ <b>${quizQs.length} ਵਿੱਚੋਂ ${quizCorrect}</b> ਸਵਾਲਾਂ ਦੇ ਸਹੀ ਜਵਾਬ ਦਿੱਤੇ।</p>
+        <div class="reward-pill">+${coins} ਮੁਫ਼ਤ ਵਰਚੁਅਲ ਸਿੱਕੇ 🪙</div>
+        <div class="result-actions">
+          <button class="btn btn-primary" id="q-retry">🔄 ਫੇਰ ਖੇਡੋ</button>
+          <button class="btn btn-soft" id="q-cats">ਸ਼੍ਰੇਣੀ ਬਦਲੋ</button>
+        </div>
+      </div>
+    `;
+    document.getElementById('q-retry').addEventListener('click', startQuiz);
+    document.getElementById('q-cats').addEventListener('click', showQuizSetup);
+  }
+
+  /* =========================================================
+     8. GAME 2: PHULKARI MEMORY MATCH
+  ========================================================= */
+  let memInitialized = false;
+  let memPairsTarget = 6;
+  let memFirst = null;
+  let memSecond = null;
+  let memLock = false;
+  let memMoves = 0;
+  let memMatched = 0;
+  let memCombo = 0;
+  let memSeconds = 0;
+  let memTimer = null;
+  let memPeekTimer = null;
+
+  document.querySelectorAll('#mem-diff .seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      sfx.tap();
+      document.querySelectorAll('#mem-diff .seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      memPairsTarget = Number(btn.dataset.pairs);
+      initMemory();
+    });
+  });
+  document.getElementById('btn-mem-restart').addEventListener('click', () => { sfx.tap(); initMemory(); });
+
+  function initMemory() {
+    memInitialized = true;
+    clearInterval(memTimer);
+    clearTimeout(memPeekTimer);
+    memFirst = null; memSecond = null; memLock = true;
+    memMoves = 0; memMatched = 0; memCombo = 0; memSeconds = 0;
+    document.getElementById('mem-result').classList.add('hidden');
+    document.getElementById('mem-moves').textContent = 'ਚਾਲਾਂ: 0';
+    document.getElementById('mem-time').textContent = '⏱️ 0s';
+    document.getElementById('mem-pairs').textContent = `ਜੋੜੇ: 0/${memPairsTarget}`;
+    document.getElementById('mem-status').textContent = '👀 2 ਸਕਿੰਟ ਦੀ ਝਲਕ — ਚਿੰਨ੍ਹ ਯਾਦ ਰੱਖੋ!';
+
+    const keys = shuffle(Object.keys(ICONS)).slice(0, memPairsTarget);
+    const deck = shuffle([...keys, ...keys]);
+    const grid = document.getElementById('mem-grid');
+    grid.className = `memory-grid ${memPairsTarget === 12 ? 'cols-6' : 'cols-4'}`;
+    grid.innerHTML = deck.map((key, idx) => `
+      <button class="mem-card flipped" data-key="${key}" data-idx="${idx}" aria-label="ਕਾਰਡ">
+        <div class="mem-inner">
+          <div class="mem-face mem-back">
+            <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+              <path d="M18 4 L32 18 L18 32 L4 18 Z" stroke="#FDE68A" stroke-width="2.5" fill="rgba(255,255,255,0.14)"/>
+              <circle cx="18" cy="18" r="4" fill="#FDE68A"/>
+            </svg>
+          </div>
+          <div class="mem-face mem-front">
+            ${ICONS[key].svg}
+            <span class="mem-lbl">${ICONS[key].label}</span>
+          </div>
+        </div>
+      </button>
+    `).join('');
+
+    const cards = grid.querySelectorAll('.mem-card');
+    cards.forEach(c => c.addEventListener('click', () => flipMemCard(c)));
+
+    memPeekTimer = setTimeout(() => {
+      if (currentView !== 'memory') return;
+      cards.forEach(c => c.classList.remove('flipped'));
+      memLock = false;
+      document.getElementById('mem-status').textContent = 'ਇੱਕੋ ਜਿਹੇ ਪੰਜਾਬੀ ਚਿੰਨ੍ਹਾਂ ਦੇ ਜੋੜੇ ਲੱਭੋ!';
+      memTimer = setInterval(() => {
+        memSeconds += 1;
+        document.getElementById('mem-time').textContent = `⏱️ ${memSeconds}s`;
+      }, 1000);
+    }, 1900);
+  }
+
+  function flipMemCard(card) {
+    if (memLock || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+    sfx.tap();
+    card.classList.add('flipped');
+    if (!memFirst) { memFirst = card; return; }
+    memSecond = card;
+    memMoves += 1;
+    document.getElementById('mem-moves').textContent = `ਚਾਲਾਂ: ${memMoves}`;
+    memLock = true;
+
+    if (memFirst.dataset.key === memSecond.dataset.key) {
+      memMatched += 1;
+      memCombo += 1;
+      memFirst.classList.add('matched');
+      memSecond.classList.add('matched');
+      sfx.good();
+      document.getElementById('mem-pairs').textContent = `ਜੋੜੇ: ${memMatched}/${memPairsTarget}`;
+      document.getElementById('mem-status').textContent = memCombo > 1 ? `🔥 ਲਗਾਤਾਰ ${memCombo} ਜੋੜੇ!` : '✅ ਵਾਹ! ਜੋੜੀ ਮਿਲ ਗਈ!';
+      memFirst = null; memSecond = null; memLock = false;
+
+      if (memMatched === memPairsTarget) {
+        clearInterval(memTimer);
+        finishMemory();
+      }
+    } else {
+      memCombo = 0;
+      document.getElementById('mem-status').textContent = 'ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ...';
+      setTimeout(() => {
+        if (memFirst) memFirst.classList.remove('flipped');
+        if (memSecond) memSecond.classList.remove('flipped');
+        memFirst = null; memSecond = null; memLock = false;
+      }, 650);
+    }
+  }
+
+  function finishMemory() {
+    const base = memPairsTarget * 35;
+    const score = Math.max(40, base - memMoves * 4 - memSeconds + memPairsTarget * 10);
+    const coins = 20 + memPairsTarget * 3;
+    const stars = memMoves <= memPairsTarget * 1.55 ? '⭐⭐⭐' : memMoves <= memPairsTarget * 2.15 ? '⭐⭐' : '⭐';
+    if (memPairsTarget >= 8) unlockBadge('mem_artist');
+    recordGamePlay('memory', score, coins);
+    sfx.win();
+    launchConfetti(65);
+    document.getElementById('mem-status').textContent = '🎉 ਸ਼ਾਬਾਸ਼! ਸਾਰੇ ਜੋੜੇ ਮਿਲ ਗਏ!';
+    const res = document.getElementById('mem-result');
+    res.classList.remove('hidden');
+    res.innerHTML = `
+      <div class="result-box">
+        <div class="trophy">${stars}</div>
+        <h3>ਫੁਲਕਾਰੀ ਪੂਰੀ ਹੋਈ!</h3>
+        <div class="big-score">${score} ਅੰਕ</div>
+        <p style="margin:0;color:var(--ink-muted)">ਚਾਲਾਂ: <b>${memMoves}</b> • ਸਮਾਂ: <b>${memSeconds} ਸਕਿੰਟ</b></p>
+        <div class="reward-pill">+${coins} ਮੁਫ਼ਤ ਵਰਚੁਅਲ ਸਿੱਕੇ 🪙</div>
+        <div class="result-actions">
+          <button class="btn btn-primary" id="m-again">🔄 ਦੁਬਾਰਾ ਖੇਡੋ</button>
+        </div>
+      </div>
+    `;
+    document.getElementById('m-again').addEventListener('click', initMemory);
+  }
+
+  /* =========================================================
+     9. GAME 3: BASANT KITE CATCH (Interactive Reaction Arena)
+  ========================================================= */
+  let kiteRunning = false;
+  let kiteScore = 0;
+  let kiteTime = 45;
+  let kiteLives = 3;
+  let kiteCombo = 0;
+  let kiteClockTimer = null;
+  let kiteSpawnTimer = null;
+  let kiteEntities = [];
+  let kiteRaf = null;
+  let kiteLastTs = 0;
+
+  const KITE_SVGS = {
+    saffron: `<svg viewBox="0 0 64 78"><path d="M32 4 L56 28 L32 52 L8 28 Z" fill="#F59E0B" stroke="#7C2D12" stroke-width="3"/><path d="M32 4 L32 52 M8 28 L56 28" stroke="#C2185B" stroke-width="2.5"/><path d="M32 52 L22 65 L42 65 Z" fill="#C2185B"/><path d="M32 65 Q26 72 34 76" stroke="#7C2D12" stroke-width="2" fill="none"/></svg>`,
+    gold: `<svg viewBox="0 0 64 78"><path d="M32 4 L58 28 L32 52 L6 28 Z" fill="#FDE047" stroke="#A16207" stroke-width="3"/><path d="M32 4 L32 52 M6 28 L58 28" stroke="#0F766E" stroke-width="2.5"/><circle cx="32" cy="28" r="9" fill="#0F766E"/><circle cx="32" cy="28" r="4.5" fill="#FFF"/><path d="M32 52 L20 66 L44 66 Z" fill="#14B8A6"/></svg>`,
+    lantern: `<svg viewBox="0 0 64 76"><rect x="24" y="6" width="16" height="6" rx="2" fill="#92400E"/><ellipse cx="32" cy="36" rx="19" ry="24" fill="#E91E63" stroke="#880E4F" stroke-width="3"/><ellipse cx="32" cy="36" rx="9" ry="23" fill="#FBBF24" opacity="0.72"/><polygon points="32,25 35,33 43,33 36,38 39,46 32,41 25,46 28,38 21,33 29,33" fill="#FFFFFF"/><line x1="32" y1="60" x2="32" y2="73" stroke="#FDE047" stroke-width="3"/></svg>`,
+    storm: `<svg viewBox="0 0 72 64"><path d="M18 42 H54 A12 12 0 0 0 54 18 A16 16 0 0 0 24 14 A14 14 0 0 0 18 42 Z" fill="#334155" stroke="#0F172A" stroke-width="3"/><polygon points="37,26 27,44 35,44 31,58 46,38 37,38" fill="#FACC15" stroke="#92400E" stroke-width="1.5"/></svg>`
+  };
+
+  document.getElementById('btn-kite-start').addEventListener('click', startKiteGame);
+
+  function startKiteGame() {
+    sfx.tap();
+    stopKiteGame();
+    kiteRunning = true;
+    kiteScore = 0; kiteTime = 45; kiteLives = 3; kiteCombo = 0;
+    kiteEntities = [];
+    document.getElementById('kite-layer').innerHTML = '';
+    document.getElementById('kite-overlay').classList.add('hidden');
+    document.getElementById('kite-result').classList.add('hidden');
+    updateKiteHud();
+
+    kiteClockTimer = setInterval(() => {
+      if (!kiteRunning) return;
+      kiteTime -= 1;
+      updateKiteHud();
+      if (kiteTime <= 0) finishKiteGame('time');
+    }, 1000);
+
+    scheduleNextKite();
+    kiteLastTs = performance.now();
+    kiteRaf = requestAnimationFrame(loopKites);
+  }
+
+  function stopKiteGame() {
+    kiteRunning = false;
+    clearInterval(kiteClockTimer);
+    clearTimeout(kiteSpawnTimer);
+    cancelAnimationFrame(kiteRaf);
+  }
+
+  function scheduleNextKite() {
+    if (!kiteRunning) return;
+    const elapsed = 45 - kiteTime;
+    const delay = Math.max(430, 960 - elapsed * 10);
+    spawnKite();
+    kiteSpawnTimer = setTimeout(scheduleNextKite, delay);
+  }
+
+  function spawnKite() {
+    const arena = document.getElementById('kite-arena');
+    const w = arena.clientWidth || 640;
+    const h = arena.clientHeight || 380;
+    const r = Math.random();
+    let type = 'saffron', size = 62, speed = 58 + Math.random() * 28;
+    if (r < 0.16) { type = 'gold'; size = 56; speed = 95 + Math.random() * 35; }
+    else if (r < 0.28) { type = 'lantern'; size = 54; speed = 64 + Math.random() * 24; }
+    else if (r < 0.48) { type = 'storm'; size = 66; speed = 56 + Math.random() * 26; }
+
+    const el = document.createElement('button');
+    el.className = 'kite-entity';
+    el.style.width = `${size}px`;
+    el.style.height = `${size * 1.15}px`;
+    el.innerHTML = KITE_SVGS[type];
+    el.setAttribute('aria-label', type === 'storm' ? 'ਤੂਫ਼ਾਨੀ ਬੱਦਲ' : 'ਪਤੰਗ');
+
+    const entity = {
+      type,
+      el,
+      x: 52 + Math.random() * Math.max(80, w - 104),
+      y: h + 38,
+      baseX: 0,
+      amp: 16 + Math.random() * 28,
+      freq: 0.002 + Math.random() * 0.002,
+      phase: Math.random() * Math.PI * 2,
+      speed: speed * (1 + (45 - Math.max(0, kiteTime)) * 0.012),
+      alive: true
+    };
+    entity.baseX = entity.x;
+
+    const hitHandler = e => {
+      e.preventDefault();
+      if (!kiteRunning || !entity.alive) return;
+      entity.alive = false;
+      el.remove();
+      if (type === 'storm') {
+        kiteLives -= 1;
+        kiteCombo = 0;
+        sfx.bad();
+        popText(entity.x, entity.y, '-1 ❤️', '#FB7185');
+        if (kiteLives <= 0) finishKiteGame('lives');
+      } else {
+        kiteCombo += 1;
+        const mult = Math.min(3, 1 + Math.floor((kiteCombo - 1) / 3));
+        const base = type === 'gold' ? 30 : type === 'lantern' ? 15 : 10;
+        const pts = base * mult;
+        kiteScore += pts;
+        if (type === 'lantern') {
+          kiteTime = Math.min(60, kiteTime + 2);
+          sfx.gold();
+          popText(entity.x, entity.y, `+${pts} • +2s`, '#FDE047');
+        } else if (type === 'gold') {
+          sfx.gold();
+          popText(entity.x, entity.y, `✨ +${pts}`, '#FDE047');
+        } else {
+          sfx.pop();
+          popText(entity.x, entity.y, `+${pts}${mult > 1 ? ` ×${mult}` : ''}`, '#FFFFFF');
+        }
+      }
+      updateKiteHud();
+    };
+    el.addEventListener('pointerdown', hitHandler);
+    document.getElementById('kite-layer').appendChild(el);
+    kiteEntities.push(entity);
+  }
+
+  function popText(x, y, text, color) {
+    const p = document.createElement('div');
+    p.className = 'float-pop';
+    p.style.left = `${x}px`;
+    p.style.top = `${y}px`;
+    p.style.color = color;
+    p.textContent = text;
+    document.getElementById('kite-layer').appendChild(p);
+    setTimeout(() => p.remove(), 800);
+  }
+
+  function loopKites(ts) {
+    if (!kiteRunning) return;
+    const dt = Math.min(0.05, (ts - kiteLastTs) / 1000);
+    kiteLastTs = ts;
+    kiteEntities = kiteEntities.filter(e => {
+      if (!e.alive) return false;
+      e.y -= e.speed * dt;
+      e.x = e.baseX + Math.sin(ts * e.freq + e.phase) * e.amp;
+      e.el.style.left = `${e.x}px`;
+      e.el.style.top = `${e.y}px`;
+      if (e.y < -60) {
+        e.alive = false;
+        e.el.remove();
+        return false;
+      }
+      return true;
+    });
+    kiteRaf = requestAnimationFrame(loopKites);
+  }
+
+  function updateKiteHud() {
+    document.getElementById('kite-score').textContent = `ਸਕੋਰ: ${kiteScore}`;
+    document.getElementById('kite-time').textContent = `⏱️ ${Math.max(0, kiteTime)}s`;
+    document.getElementById('kite-lives').textContent = '❤️'.repeat(Math.max(0, kiteLives)) || '💔';
+    const mult = Math.min(3, 1 + Math.floor(Math.max(0, kiteCombo - 1) / 3));
+    document.getElementById('kite-combo').textContent = `×${mult}`;
+  }
+
+  function finishKiteGame(reason) {
+    stopKiteGame();
+    document.getElementById('kite-layer').innerHTML = '';
+    const coins = Math.max(10, Math.min(90, Math.round(kiteScore / 5)));
+    if (kiteScore >= 150) unlockBadge('kite_hawk');
+    recordGamePlay('kite', kiteScore, coins);
+    if (kiteScore >= 100) { sfx.win(); launchConfetti(60); }
+
+    const ov = document.getElementById('kite-overlay');
+    ov.classList.remove('hidden');
+    ov.innerHTML = `
+      <div style="font-size:2.8rem">${reason === 'lives' ? '⚡' : '🎉'}</div>
+      <h3>${reason === 'lives' ? 'ਤੂਫ਼ਾਨੀ ਬੱਦਲ ਲੱਗ ਗਿਆ!' : 'ਬਸੰਤ ਰਾਊਂਡ ਪੂਰਾ!'}</h3>
+      <p style="font-size:1.8rem;font-weight:800;color:#FDE047">${kiteScore} ਅੰਕ</p>
+      <p>+${coins} ਮੁਫ਼ਤ ਵਰਚੁਅਲ ਸਿੱਕੇ 🪙</p>
+      <button class="btn btn-primary" id="btn-kite-again">🔄 ਫੇਰ ਖੇਡੋ</button>
+    `;
+    document.getElementById('btn-kite-again').addEventListener('click', startKiteGame);
+  }
+
+  /* =========================================================
+     10. GAME 4: TRIKADI (Traditional 3-Goti Board Game)
+  ========================================================= */
+  let triInitialized = false;
+  let triMode = 'cpu-easy'; // cpu-easy, cpu-med, cpu-hard, pvp
+  let triBoard = Array(9).fill(0); // 0 empty, 1 player1, 2 player2/CPU
+  let triTurn = 1;
+  let triPlaced = { 1: 0, 2: 0 };
+  let triSelected = -1;
+  let triOver = false;
+  let triWinLine = null;
+  let triScore = { 1: 0, 2: 0 };
+  let triCpuPending = false;
+  let triCpuTimer = null;
+
+  const TRI_COORDS = [
+    [44, 44], [160, 44], [276, 44],
+    [44, 160], [160, 160], [276, 160],
+    [44, 276], [160, 276], [276, 276]
+  ];
+  const TRI_LINES = [
+    [0,1,2], [3,4,5], [6,7,8],
+    [0,3,6], [1,4,7], [2,5,8],
+    [0,4,8], [2,4,6]
+  ];
+  const TRI_ADJ = {
+    0: [1, 3, 4], 1: [0, 2, 4], 2: [1, 5, 4],
+    3: [0, 6, 4], 4: [0, 1, 2, 3, 5, 6, 7, 8], 5: [2, 8, 4],
+    6: [3, 7, 4], 7: [6, 8, 4], 8: [5, 7, 4]
+  };
+
+  document.querySelectorAll('#tri-mode .seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      sfx.tap();
+      document.querySelectorAll('#tri-mode .seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      triMode = btn.dataset.mode;
+      triScore = { 1: 0, 2: 0 };
+      resetTrikadi();
+    });
+  });
+  document.getElementById('btn-tri-reset').addEventListener('click', () => { sfx.tap(); resetTrikadi(); });
+
+  function initTrikadi() {
+    triInitialized = true;
+    resetTrikadi();
+  }
+
+  function resetTrikadi() {
+    clearTimeout(triCpuTimer);
+    triBoard = Array(9).fill(0);
+    triTurn = 1;
+    triPlaced = { 1: 0, 2: 0 };
+    triSelected = -1;
+    triOver = false;
+    triWinLine = null;
+    triCpuPending = false;
+    document.getElementById('tri-p1-lbl').textContent = triMode === 'pvp' ? 'ਖਿਡਾਰੀ 1 (ਕੇਸਰੀ)' : 'ਤੁਸੀਂ (ਕੇਸਰੀ)';
+    document.getElementById('tri-p2-lbl').textContent = triMode === 'pvp' ? 'ਖਿਡਾਰੀ 2 (ਰਾਣੀ)' : 'ਕੰਪਿਊਟਰ (ਰਾਣੀ)';
+    document.getElementById('tri-p1-score').textContent = triScore[1];
+    document.getElementById('tri-p2-score').textContent = triScore[2];
+    document.getElementById('tri-status').textContent = 'ਖਾਲੀ ਬਿੰਦੂ ਉੱਤੇ ਕਲਿੱਕ ਕਰਕੇ ਆਪਣੀ ਪਹਿਲੀ ਗੋਟੀ ਰੱਖੋ।';
+    renderTrikadi();
+  }
+
+  function checkTriWin(board) {
+    for (const ln of TRI_LINES) {
+      const [a, b, c] = ln;
+      if (board[a] !== 0 && board[a] === board[b] && board[b] === board[c]) return { winner: board[a], line: ln };
+    }
+    return null;
+  }
+
+  function renderTrikadi() {
+    const winG = document.getElementById('tri-win-line');
+    if (triWinLine) {
+      const [x1, y1] = TRI_COORDS[triWinLine[0]];
+      const [x2, y2] = TRI_COORDS[triWinLine[2]];
+      winG.innerHTML = `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#16A34A" stroke-width="14" stroke-linecap="round" opacity="0.72"/>`;
+    } else winG.innerHTML = '';
+
+    const nodesG = document.getElementById('tri-nodes');
+    const legalMoves = triSelected !== -1 ? TRI_ADJ[triSelected].filter(i => triBoard[i] === 0) : [];
+
+    nodesG.innerHTML = TRI_COORDS.map(([x, y], i) => {
+      const val = triBoard[i];
+      const isSel = i === triSelected;
+      const isLegal = legalMoves.includes(i);
+      let piece = '';
+      if (val === 1) {
+        piece = `<circle cx="${x}" cy="${y}" r="21" fill="#F59E0B" stroke="${isSel ? '#FFFFFF' : '#78350F'}" stroke-width="${isSel ? 5 : 4}"/><circle cx="${x - 5}" cy="${y - 6}" r="5" fill="#FEF3C7" opacity="0.65"/>`;
+      } else if (val === 2) {
+        piece = `<circle cx="${x}" cy="${y}" r="21" fill="#C2185B" stroke="${isSel ? '#FFFFFF' : '#6B0731'}" stroke-width="${isSel ? 5 : 4}"/><circle cx="${x - 5}" cy="${y - 6}" r="5" fill="#FCE4EC" opacity="0.55"/>`;
+      } else if (isLegal) {
+        piece = `<circle class="hint-dot" cx="${x}" cy="${y}" r="11" fill="#16A34A" stroke="#FFFFFF" stroke-width="3"/>`;
+      } else {
+        piece = `<circle cx="${x}" cy="${y}" r="8" fill="#5C3612"/><circle class="ring" cx="${x}" cy="${y}" r="17" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-opacity="0"/>`;
+      }
+      return `<g class="trikadi-node" data-i="${i}"><circle class="hit" cx="${x}" cy="${y}" r="30"/>${piece}</g>`;
+    }).join('');
+
+    nodesG.querySelectorAll('.trikadi-node').forEach(g => {
+      g.addEventListener('click', () => onTriNodeClick(Number(g.dataset.i)));
+    });
+
+    const turnEl = document.getElementById('tri-turn');
+    if (triOver) {
+      const winRes = checkTriWin(triBoard);
+      const pName = winRes.winner === 1 ? (triMode === 'pvp' ? 'ਖਿਡਾਰੀ 1' : 'ਤੁਸੀਂ') : (triMode === 'pvp' ? 'ਖਿਡਾਰੀ 2' : 'ਕੰਪਿਊਟਰ');
+      turnEl.innerHTML = `<span class="token-swatch p${winRes.winner}"></span><span>🎉 ${pName} ਜੇਤੂ ਰਹੇ!</span>`;
+    } else {
+      const phasePlace = triPlaced[triTurn] < 3;
+      const who = triTurn === 1 ? (triMode === 'pvp' ? 'ਖਿਡਾਰੀ 1' : 'ਤੁਹਾਡੀ') : (triMode === 'pvp' ? 'ਖਿਡਾਰੀ 2' : 'ਕੰਪਿਊਟਰ ਦੀ');
+      turnEl.innerHTML = `<span class="token-swatch p${triTurn}"></span><span>${who} ਵਾਰੀ: ${phasePlace ? `ਗੋਟੀ ਰੱਖੋ (${triPlaced[triTurn] + 1}/3)` : 'ਗੋਟੀ ਖਿਸਕਾਓ'}</span>`;
+    }
+  }
+
+  function onTriNodeClick(idx) {
+    if (triOver || triCpuPending) return;
+    if (triMode !== 'pvp' && triTurn === 2) return;
+
+    const phasePlace = triPlaced[triTurn] < 3;
+    if (phasePlace) {
+      if (triBoard[idx] !== 0) return;
+      triBoard[idx] = triTurn;
+      triPlaced[triTurn] += 1;
+      sfx.tap();
+      afterTriMove();
+    } else {
+      if (triBoard[idx] === triTurn) {
+        triSelected = triSelected === idx ? -1 : idx;
+        sfx.tap();
+        document.getElementById('tri-status').textContent = triSelected !== -1 ? 'ਹੁਣ ਹਰੇ ਬਿੰਦੂ ਉੱਤੇ ਕਲਿੱਕ ਕਰਕੇ ਗੋਟੀ ਖਿਸਕਾਓ।' : 'ਆਪਣੀ ਕੋਈ ਗੋਟੀ ਚੁਣੋ।';
+        renderTrikadi();
+      } else if (triBoard[idx] === 0 && triSelected !== -1 && TRI_ADJ[triSelected].includes(idx)) {
+        triBoard[idx] = triTurn;
+        triBoard[triSelected] = 0;
+        triSelected = -1;
+        sfx.pop();
+        afterTriMove();
+      }
+    }
+  }
+
+  function afterTriMove() {
+    const res = checkTriWin(triBoard);
+    if (res) {
+      triOver = true;
+      triWinLine = res.line;
+      triScore[res.winner] += 1;
+      document.getElementById('tri-p1-score').textContent = triScore[1];
+      document.getElementById('tri-p2-score').textContent = triScore[2];
+      if (res.winner === 1) {
+        state.triWins = (state.triWins || 0) + 1;
+        const coins = triMode === 'cpu-hard' ? 40 : triMode === 'cpu-med' ? 28 : 18;
+        if (triMode === 'cpu-med' || triMode === 'cpu-hard') unlockBadge('tri_master');
+        recordGamePlay('trikadi', state.triWins, coins);
+        document.getElementById('tri-status').textContent = `🏆 ਸ਼ਾਨਦਾਰ ਜਿੱਤ! +${coins} ਮੁਫ਼ਤ ਵਰਚੁਅਲ ਸਿੱਕੇ!`;
+        sfx.win(); launchConfetti(55);
+      } else {
+        recordGamePlay('trikadi', state.triWins || 0, 5);
+        document.getElementById('tri-status').textContent = triMode === 'pvp' ? '🎉 ਖਿਡਾਰੀ 2 ਨੇ ਮੈਚ ਜਿੱਤਿਆ!' : '🤖 ਇਸ ਵਾਰ ਕੰਪਿਊਟਰ ਜਿੱਤ ਗਿਆ, ਫੇਰ ਖੇਡੋ!';
+        sfx.bad();
+      }
+      renderTrikadi();
+      return;
+    }
+
+    triTurn = triTurn === 1 ? 2 : 1;
+    const nextPlace = triPlaced[triTurn] < 3;
+    document.getElementById('tri-status').textContent =
+      nextPlace ? 'ਖਾਲੀ ਬਿੰਦੂ ਉੱਤੇ ਗੋਟੀ ਰੱਖੋ।' : 'ਆਪਣੀ ਗੋਟੀ ਚੁਣ ਕੇ ਨਾਲ ਲੱਗਦੇ ਖਾਲੀ ਬਿੰਦੂ ਵੱਲ ਖਿਸਕਾਓ।';
+    renderTrikadi();
+
+    if (triMode !== 'pvp' && triTurn === 2) {
+      triCpuPending = true;
+      triCpuTimer = setTimeout(() => {
+        triCpuPending = false;
+        if (!triOver && triTurn === 2 && triMode !== 'pvp') doTriCpuMove();
+      }, 480);
+    }
+  }
+
+  function listTriMoves(board, placedCount, player) {
+    const moves = [];
+    if (placedCount < 3) {
+      for (let i = 0; i < 9; i++) if (board[i] === 0) moves.push({ from: -1, to: i });
+    } else {
+      for (let i = 0; i < 9; i++) {
+        if (board[i] === player) {
+          for (const nb of TRI_ADJ[i]) if (board[nb] === 0) moves.push({ from: i, to: nb });
+        }
+      }
+    }
+    return moves;
+  }
+
+  function doTriCpuMove() {
+    const moves = listTriMoves(triBoard, triPlaced[2], 2);
+    if (!moves.length) return;
+    let pick = moves[Math.floor(Math.random() * moves.length)];
+
+    const testWin = (m, p) => {
+      const b = triBoard.slice();
+      if (m.from !== -1) b[m.from] = 0;
+      b[m.to] = p;
+      return checkTriWin(b)?.winner === p;
+    };
+
+    if (triMode !== 'cpu-easy') {
+      // Immediate win
+      const winMove = moves.find(m => testWin(m, 2));
+      if (winMove) pick = winMove;
+      else {
+        // Block player immediate win
+        const oppMoves = listTriMoves(triBoard, triPlaced[1], 1);
+        const threats = oppMoves.filter(om => testWin(om, 1)).map(om => om.to);
+        const blockMove = moves.find(m => threats.includes(m.to));
+        if (blockMove) pick = blockMove;
+        else if (triMode === 'cpu-hard') {
+          // Prefer center, or positions that create 2-in-a-row threat without letting opponent win next turn
+          const scored = moves.map(m => {
+            const b = triBoard.slice();
+            if (m.from !== -1) b[m.from] = 0;
+            b[m.to] = 2;
+            const nextP2 = triPlaced[2] + (m.from === -1 ? 1 : 0);
+            const oppAfter = listTriMoves(b, triPlaced[1], 1);
+            let danger = 0;
+            for (const om of oppAfter) {
+              const b2 = b.slice();
+              if (om.from !== -1) b2[om.from] = 0;
+              b2[om.to] = 1;
+              if (checkTriWin(b2)?.winner === 1) { danger = 100; break; }
+            }
+            const myThreats = listTriMoves(b, nextP2, 2).filter(nm => {
+              const b3 = b.slice();
+              if (nm.from !== -1) b3[nm.from] = 0;
+              b3[nm.to] = 2;
+              return checkTriWin(b3)?.winner === 2;
+            }).length;
+            const centerBonus = m.to === 4 ? 6 : 0;
+            return { m, sc: myThreats * 12 + centerBonus - danger + Math.random() * 2 };
+          }).sort((a, b) => b.sc - a.sc);
+          pick = scored[0].m;
+        } else {
+          const center = moves.find(m => m.to === 4);
+          if (center) pick = center;
+        }
+      }
+    }
+
+    if (pick.from === -1) {
+      triBoard[pick.to] = 2;
+      triPlaced[2] += 1;
+    } else {
+      triBoard[pick.to] = 2;
+      triBoard[pick.from] = 0;
+    }
+    sfx.tap();
+    afterTriMove();
+  }
+
+  /* =========================================================
+     11. GAME 5: AKKHAR BUNAI (Gurmukhi Word Scramble)
+  ========================================================= */
+  // Explicit grapheme-cluster arrays so Gurmukhi matras NEVER break!
+  const WORD_LIST = [
+    { diff: 'easy', tokens: ['ਪ', 'ਤੰ', 'ਗ'], clue: 'ਬਸੰਤ ਵਿੱਚ ਡੋਰ ਨਾਲ ਅਸਮਾਨ ਵਿੱਚ ਉੱਡਣ ਵਾਲੀ ਰੰਗੀਨ ਚੀਜ਼' },
+    { diff: 'easy', tokens: ['ਲੱ', 'ਸੀ'], clue: 'ਦਹੀਂ ਤੋਂ ਬਣਿਆ ਪੰਜਾਬ ਦਾ ਮਸ਼ਹੂਰ ਠੰਢਾ ਪੀਣ ਵਾਲਾ ਪਦਾਰਥ' },
+    { diff: 'easy', tokens: ['ਗਿੱ', 'ਧਾ'], clue: 'ਪੰਜਾਬੀ ਔਰਤਾਂ ਦਾ ਸਭ ਤੋਂ ਪ੍ਰਸਿੱਧ ਲੋਕ-ਨਾਚ' },
+    { diff: 'easy', tokens: ['ਤੂੰ', 'ਬੀ'], clue: 'ਇੱਕ ਤਾਰ ਵਾਲਾ ਪੰਜਾਬੀ ਲੋਕ ਸਾਜ਼' },
+    { diff: 'easy', tokens: ['ਕ', 'ਣ', 'ਕ'], clue: 'ਪੰਜਾਬ ਦੇ ਖੇਤਾਂ ਵਿੱਚ ਉਗਾਈ ਜਾਣ ਵਾਲੀ ਮੁੱਖ ਫ਼ਸਲ' },
+    { diff: 'easy', tokens: ['ਮ', 'ਟ', 'ਕਾ'], clue: 'ਗਰਮੀਆਂ ਵਿੱਚ ਪਾਣੀ ਠੰਢਾ ਰੱਖਣ ਵਾਲਾ ਮਿੱਟੀ ਦਾ ਭਾਂਡਾ' },
+    { diff: 'easy', tokens: ['ਚ', 'ਰ', 'ਖਾ'], clue: 'ਪੁਰਾਣੇ ਵੇਲੇ ਸੂਤ ਕੱਤਣ ਲਈ ਵਰਤਿਆ ਜਾਣ ਵਾਲਾ ਸਾਧਨ' },
+    { diff: 'easy', tokens: ['ਮੋ', 'ਰ'], clue: 'ਰੰਗ-ਬਿਰੰਗੇ ਖੰਭਾਂ ਵਾਲਾ ਖੂਬਸੂਰਤ ਪੰਛੀ' },
+    { diff: 'easy', tokens: ['ਮੇ', 'ਲਾ'], clue: 'ਖ਼ੁਸ਼ੀਆਂ, ਝੂਲਿਆਂ ਤੇ ਖੇਡਾਂ ਵਾਲਾ ਵੱਡਾ ਇਕੱਠ' },
+    { diff: 'easy', tokens: ['ਦੀ', 'ਵਾ'], clue: 'ਹਨੇਰੇ ਵਿੱਚ ਰੌਸ਼ਨੀ ਦੇਣ ਵਾਲਾ ਮਿੱਟੀ ਦਾ ਚਿਰਾਗ਼' },
+    { diff: 'hard', tokens: ['ਫੁ', 'ਲ', 'ਕਾ', 'ਰੀ'], clue: 'ਪੰਜਾਬ ਦੀ ਰਵਾਇਤੀ ਰੰਗੀਨ ਕਢਾਈ ਕਲਾ' },
+    { diff: 'hard', tokens: ['ਵਿ', 'ਸਾ', 'ਖੀ'], clue: 'ਅਪ੍ਰੈਲ ਵਿੱਚ ਵਾਢੀ ਵੇਲੇ ਮਨਾਇਆ ਜਾਣ ਵਾਲਾ ਤਿਉਹਾਰ' },
+    { diff: 'hard', tokens: ['ਭੰ', 'ਗ', 'ੜਾ'], clue: 'ਢੋਲ ਦੀ ਤਾਲ ਉੱਤੇ ਪਾਇਆ ਜਾਣ ਵਾਲਾ ਜੋਸ਼ੀਲਾ ਪੰਜਾਬੀ ਨਾਚ' },
+    { diff: 'hard', tokens: ['ਪੰ', 'ਜਾ', 'ਬੀ'], clue: 'ਸਾਡੀ ਪਿਆਰੀ ਮਾਂ ਬੋਲੀ' },
+    { diff: 'hard', tokens: ['ਬ', 'ਸੰ', 'ਤ'], clue: 'ਪੀਲੇ ਸਰ੍ਹੋਂ ਦੇ ਫੁੱਲਾਂ ਤੇ ਪਤੰਗਾਂ ਵਾਲੀ ਰੁੱਤ' },
+    { diff: 'hard', tokens: ['ਕਿ', 'ਤਾ', 'ਬ'], clue: 'ਪੜ੍ਹ ਕੇ ਗਿਆਨ ਵਧਾਉਣ ਵਾਲੀ ਚੀਜ਼' },
+    { diff: 'hard', tokens: ['ਰੌ', 'ਣ', 'ਕ'], clue: 'ਖ਼ੁਸ਼ੀ ਅਤੇ ਚਹਿਲ-ਪਹਿਲ ਭਰਿਆ ਮਾਹੌਲ' },
+    { diff: 'hard', tokens: ['ਦੋ', 'ਸ', 'ਤੀ'], clue: 'ਮਿੱਤਰਾਂ ਵਿਚਲਾ ਪਿਆਰਾ ਤੇ ਪੱਕਾ ਰਿਸ਼ਤਾ' },
+    { diff: 'hard', tokens: ['ਸੁ', 'ਨੇ', 'ਹਾ'], clue: 'ਕਿਸੇ ਨੂੰ ਭੇਜੀ ਜਾਣ ਵਾਲੀ ਗੱਲ ਜਾਂ ਖ਼ਬਰ' },
+    { diff: 'hard', tokens: ['ਪ', 'ਰਿ', 'ਵਾ', 'ਰ'], clue: 'ਮਾਤਾ, ਪਿਤਾ ਤੇ ਭੈਣ-ਭਰਾ ਨਾਲ ਬਣਿਆ ਘਰ' }
+  ];
+
+  let wordInitialized = false;
+  let wordDiff = 'easy';
+  let wordQueue = [];
+  let wordCurrent = null;
+  let wordBank = []; // { token, used }
+  let wordSlots = []; // index into wordBank or null
+  let wordScore = 0;
+  let wordStreak = 0;
+  let wordLocked = false;
+  let wordHintUsed = false;
+  let wordNextTimer = null;
+
+  document.querySelectorAll('#word-diff .seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      sfx.tap();
+      document.querySelectorAll('#word-diff .seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      wordDiff = btn.dataset.diff;
+      wordQueue = [];
+      document.getElementById('word-level').textContent = `ਪੱਧਰ: ${wordDiff === 'easy' ? 'ਆਸਾਨ' : wordDiff === 'hard' ? 'ਵੱਡੇ' : 'ਰਲਵੇਂ'}`;
+      nextWord();
+    });
+  });
+
+  function initWordGame() {
+    wordInitialized = true;
+    wordScore = 0; wordStreak = 0;
+    document.getElementById('word-score').textContent = 'ਸਕੋਰ: 0';
+    document.getElementById('word-streak').textContent = 'ਲੜੀ: 0';
+    nextWord();
+  }
+
+  function nextWord() {
+    clearTimeout(wordNextTimer);
+    wordLocked = false;
+    wordHintUsed = false;
+    if (!wordQueue.length) {
+      const pool = wordDiff === 'all' ? WORD_LIST : WORD_LIST.filter(w => w.diff === wordDiff);
+      wordQueue = shuffle(pool);
+    }
+    wordCurrent = wordQueue.pop();
+    const orig = wordCurrent.tokens;
+    let scr = shuffle(orig);
+    if (scr.join('') === orig.join('') && orig.length > 1) {
+      scr = orig.slice(1).concat(orig[0]);
+    }
+    wordBank = scr.map(t => ({ token: t, used: false }));
+    wordSlots = Array(orig.length).fill(null);
+    document.getElementById('word-clue').textContent = wordCurrent.clue;
+    document.getElementById('word-msg').textContent = '';
+    renderWord();
+  }
+
+  function renderWord(statusClass = '') {
+    const slotsEl = document.getElementById('word-slots');
+    slotsEl.innerHTML = wordSlots.map((bankIdx, si) => {
+      const txt = bankIdx !== null ? wordBank[bankIdx].token : '';
+      return `<button class="akkhar-slot ${bankIdx !== null ? 'filled' : ''} ${statusClass}" data-si="${si}" ${bankIdx === null ? 'disabled' : ''}>${txt}</button>`;
+    }).join('');
+    slotsEl.querySelectorAll('.akkhar-slot').forEach(b => {
+      b.addEventListener('click', () => {
+        if (wordLocked) return;
+        const si = Number(b.dataset.si);
+        if (wordSlots[si] === null) return;
+        sfx.tap();
+        wordBank[wordSlots[si]].used = false;
+        wordSlots[si] = null;
+        document.getElementById('word-msg').textContent = '';
+        renderWord();
+      });
+    });
+
+    const bankEl = document.getElementById('word-bank');
+    bankEl.innerHTML = wordBank.map((item, bi) => `
+      <button class="akkhar-tile" data-bi="${bi}" ${item.used ? 'disabled' : ''}>${item.token}</button>
+    `).join('');
+    bankEl.querySelectorAll('.akkhar-tile').forEach(b => {
+      b.addEventListener('click', () => {
+        if (wordLocked) return;
+        const bi = Number(b.dataset.bi);
+        if (wordBank[bi].used) return;
+        const emptyIdx = wordSlots.indexOf(null);
+        if (emptyIdx === -1) return;
+        sfx.tap();
+        wordBank[bi].used = true;
+        wordSlots[emptyIdx] = bi;
+        renderWord();
+        if (!wordSlots.includes(null)) checkWord();
+      });
+    });
+  }
+
+  function checkWord() {
+    const guess = wordSlots.map(bi => wordBank[bi].token).join('');
+    const target = wordCurrent.tokens.join('');
+    const msg = document.getElementById('word-msg');
+    if (guess === target) {
+      wordLocked = true;
+      wordStreak += 1;
+      const pts = (wordCurrent.diff === 'hard' ? 35 : 20) + Math.min(20, wordStreak * 4) - (wordHintUsed ? 5 : 0);
+      wordScore += Math.max(10, pts);
+      if (wordStreak > (state.wordBestStreak || 0)) state.wordBestStreak = wordStreak;
+      if (wordStreak >= 5) unlockBadge('word_sage');
+      recordGamePlay('word', wordScore, 14);
+      document.getElementById('word-score').textContent = `ਸਕੋਰ: ${wordScore}`;
+      document.getElementById('word-streak').textContent = `ਲੜੀ: ${wordStreak}`;
+      msg.style.color = 'var(--good)';
+      msg.textContent = `🎉 ਬਿਲਕੁਲ ਸਹੀ — “${target}”! +${Math.max(10, pts)} ਅੰਕ, +14 🪙`;
+      sfx.good();
+      launchConfetti(32);
+      renderWord('good');
+      wordNextTimer = setTimeout(() => { if (currentView === 'word') nextWord(); }, 1350);
+    } else {
+      wordStreak = 0;
+      document.getElementById('word-streak').textContent = 'ਲੜੀ: 0';
+      msg.style.color = 'var(--bad)';
+      msg.textContent = '❌ ਅਜੇ ਸਹੀ ਨਹੀਂ ਬਣਿਆ — ਕਿਸੇ ਅੱਖਰ ਨੂੰ ਟੈਪ ਕਰਕੇ ਬਦਲੋ!';
+      sfx.bad();
+      renderWord('wrong');
+      setTimeout(() => { if (!wordLocked) renderWord(); }, 450);
+    }
+  }
+
+  document.getElementById('btn-word-clear').addEventListener('click', () => {
+    if (wordLocked) return;
+    sfx.tap();
+    wordBank.forEach(x => x.used = false);
+    wordSlots.fill(null);
+    document.getElementById('word-msg').textContent = '';
+    renderWord();
+  });
+  document.getElementById('btn-word-shuffle').addEventListener('click', () => {
+    if (wordLocked) return;
+    sfx.tap();
+    wordBank = shuffle(wordCurrent.tokens.map(t => ({ token: t, used: false })));
+    wordSlots.fill(null);
+    document.getElementById('word-msg').textContent = '';
+    renderWord();
+  });
+  document.getElementById('btn-word-hint').addEventListener('click', () => {
+    if (wordLocked) return;
+    sfx.pop();
+    wordHintUsed = true;
+    const firstEmpty = wordSlots.findIndex((bi, i) => bi === null || wordBank[bi].token !== wordCurrent.tokens[i]);
+    if (firstEmpty === -1) return;
+    const needed = wordCurrent.tokens[firstEmpty];
+    // Free up if already filled wrong
+    if (wordSlots[firstEmpty] !== null) {
+      wordBank[wordSlots[firstEmpty]].used = false;
+      wordSlots[firstEmpty] = null;
+    }
+    const availIdx = wordBank.findIndex(x => !x.used && x.token === needed);
+    if (availIdx !== -1) {
+      wordBank[availIdx].used = true;
+      wordSlots[firstEmpty] = availIdx;
+    } else {
+      // Pull it out from a wrong slot
+      const wrongPos = wordSlots.findIndex((bi, i) => i !== firstEmpty && bi !== null && wordBank[bi].token === needed && wordCurrent.tokens[i] !== needed);
+      if (wrongPos !== -1) {
+        wordSlots[firstEmpty] = wordSlots[wrongPos];
+        wordSlots[wrongPos] = null;
+      }
+    }
+    renderWord();
+    if (!wordSlots.includes(null)) checkWord();
+  });
+  document.getElementById('btn-word-skip').addEventListener('click', () => { sfx.tap(); nextWord(); });
+
+  /* =========================================================
+     12. MODALS (Profile, Leaderboard/Badges, Themes, Share, About)
+  ========================================================= */
+  const modalBack = document.getElementById('modal-backdrop');
+  const modalTitle = document.getElementById('modal-title');
+  const modalBody = document.getElementById('modal-body');
+
+  function openModal(title, html) {
+    modalTitle.textContent = title;
+    modalBody.innerHTML = html;
+    modalBack.classList.remove('hidden');
+  }
+  function closeModal() { modalBack.classList.add('hidden'); }
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  modalBack.addEventListener('click', e => { if (e.target === modalBack) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // Profile
+  document.getElementById('btn-profile').addEventListener('click', () => {
+    sfx.tap();
+    openModal('👤 ਖਿਡਾਰੀ ਪ੍ਰੋਫਾਈਲ', `
+      <label style="font-weight:800;font-size:0.9rem;color:var(--ink);display:block;margin-bottom:6px">ਤੁਹਾਡਾ ਨਾਮ (ਸਿਰਫ਼ ਇਸ ਡਿਵਾਈਸ ਲਈ)</label>
+      <input class="text-input" id="inp-name" maxlength="20" value="${escHtml(state.name)}" placeholder="ਜਿਵੇਂ: ਹਰਪ੍ਰੀਤ">
+      <div style="font-weight:800;font-size:0.9rem;color:var(--ink);margin-top:16px">ਆਪਣਾ ਚਿੰਨ੍ਹ (Avatar) ਚੁਣੋ</div>
+      <div class="avatar-grid" id="av-grid">
+        ${AVATARS.map(a => `<button type="button" class="av-opt ${a === state.avatar ? 'active' : ''}" data-av="${a}">${a}</button>`).join('')}
+      </div>
+      <button class="btn btn-primary" style="width:100%" id="btn-save-prof">✅ ਸੰਭਾਲੋ</button>
+    `);
+    let picked = state.avatar;
+    modalBody.querySelectorAll('.av-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        picked = btn.dataset.av;
+        modalBody.querySelectorAll('.av-opt').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        sfx.tap();
+      });
+    });
+    document.getElementById('btn-save-prof').addEventListener('click', () => {
+      const val = document.getElementById('inp-name').value.trim();
+      state.name = val || 'ਮਹਿਮਾਨ';
+      state.avatar = picked;
+      saveState();
+      renderHeader();
+      closeModal();
+      sfx.good();
+      showToast('ਪ੍ਰੋਫਾਈਲ ਅੱਪਡੇਟ ਹੋ ਗਈ!');
+    });
+  });
+
+  // Leaderboard & Badges
+  document.getElementById('btn-leaderboard').addEventListener('click', () => {
+    sfx.tap();
+    const myBest = state.totalScore;
+    const rows = [
+      { name: 'ਮੇਲਾ ਚੈਂਪੀਅਨ ਟੀਚਾ', tag: 'ਨਮੂਨਾ ਟੀਚਾ', score: 1500, isYou: false },
+      { name: 'ਪਿੰਡ ਦਾ ਖਿਡਾਰੀ ਟੀਚਾ', tag: 'ਨਮੂਨਾ ਟੀਚਾ', score: 650, isYou: false },
+      { name: 'ਸ਼ੁਰੂਆਤੀ ਟੀਚਾ', tag: 'ਨਮੂਨਾ ਟੀਚਾ', score: 200, isYou: false },
+      { name: `${state.avatar} ${state.name}`, tag: 'ਤੁਸੀਂ (ਲੋਕਲ)', score: myBest, isYou: true }
+    ].sort((a, b) => b.score - a.score);
+
+    openModal('🏆 ਮੇਰੇ ਰਿਕਾਰਡ ਤੇ ਬੈਜ', `
+      <p style="font-size:0.84rem;color:var(--ink-muted);margin-top:0">ਇਹ ਇੱਕ ਲੋਕਲ ਰਿਕਾਰਡ ਬੋਰਡ ਹੈ (ਕੋਈ ਔਨਲਾਈਨ ਸਰਵਰ ਜਾਂ ਅਸਲ ਪੈਸੇ ਦੀ ਰੈਂਕਿੰਗ ਨਹੀਂ)।</p>
+      <table class="lb-table" style="margin-bottom:18px">
+        <thead><tr><th>#</th><th>ਖਿਡਾਰੀ / ਟੀਚਾ</th><th style="text-align:right">ਕੁੱਲ ਸਕੋਰ</th></tr></thead>
+        <tbody>
+          ${rows.map((r, i) => `
+            <tr style="${r.isYou ? 'background:var(--good-soft)' : ''}">
+              <td><b>${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1}</b></td>
+              <td><b>${escHtml(r.name)}</b><span class="lb-tag ${r.isYou ? 'you' : ''}">${escHtml(r.tag)}</span></td>
+              <td class="num">${r.score}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+
+      <h4 style="margin:12px 0 8px;color:var(--ink)">🎮 ਹਰ ਗੇਮ ਦੇ ਸਭ ਤੋਂ ਵਧੀਆ ਸਕੋਰ</h4>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:18px;font-size:0.85rem">
+        ${GAMES_META.map((g, i) => `<div style="background:var(--surface-alt);border:1.5px solid var(--border);border-radius:12px;padding:8px 10px;${i === GAMES_META.length - 1 ? 'grid-column:1 / -1;display:flex;justify-content:space-between;align-items:center;' : ''}"><b>${g.title}</b><div style="color:var(--primary);font-weight:800">${g.bestFmt(state.best[g.id] || 0)}</div></div>`).join('')}
+      </div>
+
+      <h4 style="margin:12px 0 8px;color:var(--ink)">🏅 ਇਨਾਮੀ ਬੈਜ (${state.badges.length}/${BADGES.length})</h4>
+      <div class="badge-grid">
+        ${BADGES.map(b => {
+          const ok = state.badges.includes(b.id);
+          return `<div class="badge-card ${ok ? 'unlocked' : ''}"><div class="b-ico">${b.icon}</div><div class="b-name">${b.name}</div><div class="b-desc">${ok ? '✅ ਅਨਲੌਕ' : b.desc}</div></div>`;
+        }).join('')}
+      </div>
+    `);
+  });
+
+  // Themes (fun virtual coin sink!)
+  document.getElementById('btn-themes').addEventListener('click', () => {
+    sfx.tap();
+    const render = () => {
+      openModal('🎨 ਰੰਗ ਥੀਮ (ਵਰਚੁਅਲ ਸਿੱਕਿਆਂ ਨਾਲ)', `
+        <p style="font-size:0.85rem;color:var(--ink-muted);margin-top:0">ਗੇਮਾਂ ਖੇਡ ਕੇ ਕਮਾਏ ਮੁਫ਼ਤ ਵਰਚੁਅਲ ਸਿੱਕਿਆਂ (<b>🪙 ${state.coins}</b>) ਨਾਲ ਨਵੇਂ ਪੰਜਾਬੀ ਥੀਮ ਅਨਲੌਕ ਕਰੋ!</p>
+        ${THEMES.map(t => {
+          const owned = state.themesUnlocked.includes(t.id);
+          const active = state.theme === t.id;
+          return `
+            <div class="theme-card ${active ? 'active' : ''}">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <strong style="color:var(--ink)">${t.name}</strong>
+                  <div class="theme-swatches">${t.colors.map(c => `<i style="background:${c}"></i>`).join('')}</div>
+                </div>
+                <div style="font-size:0.8rem;color:var(--ink-muted);margin-top:2px">${t.desc}</div>
+              </div>
+              <button class="btn ${active ? 'btn-teal' : owned ? 'btn-soft' : 'btn-primary'} btn-sm" data-theme-id="${t.id}">
+                ${active ? '✓ ਲਾਗੂ' : owned ? 'ਲਗਾਓ' : `${t.cost} 🪙`}
+              </button>
+            </div>
+          `;
+        }).join('')}
+      `);
+      modalBody.querySelectorAll('[data-theme-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = THEMES.find(x => x.id === btn.dataset.themeId);
+          if (!t) return;
+          if (state.themesUnlocked.includes(t.id)) {
+            state.theme = t.id;
+            saveState(); renderHeader(); sfx.pop(); render();
+            showToast(`🎨 ਥੀਮ ਬਦਲ ਗਿਆ: ${t.name}`);
+          } else if (state.coins >= t.cost) {
+            state.coins -= t.cost;
+            state.themesUnlocked.push(t.id);
+            state.theme = t.id;
+            saveState(); renderHeader(); sfx.win(); launchConfetti(35); render();
+            showToast(`🎉 “${t.name}” ਥੀਮ ਅਨਲੌਕ ਹੋ ਗਿਆ!`);
+          } else {
+            sfx.bad();
+            showToast(`🪙 ਹੋਰ ${t.cost - state.coins} ਵਰਚੁਅਲ ਸਿੱਕੇ ਚਾਹੀਦੇ ਹਨ — ਗੇਮ ਖੇਡ ਕੇ ਕਮਾਓ!`);
+          }
+        });
+      });
+    };
+    render();
+  });
+
+  // Share modal
+  function openShareModal() {
+    sfx.tap();
+    const urlLine = /^https?:/.test(location.href) ? `\nਲਿੰਕ: ${location.href}` : '';
+    const msg = `🎪 ਖੇਡ ਮੇਲਾ — 100% ਮੁਫ਼ਤ ਪੰਜਾਬੀ ਗੇਮ ਹੱਬ!\nਮੈਂ ${state.totalScore} ਅੰਕ ਬਣਾਏ ਅਤੇ ${state.badges.length}/${BADGES.length} ਬੈਜ ਜਿੱਤੇ! ਕੀ ਤੁਸੀਂ ਮੇਰਾ ਰਿਕਾਰਡ ਤੋੜ ਸਕਦੇ ਹੋ?\n(ਕੋਈ ਅਸਲ ਪੈਸਾ ਨਹੀਂ — ਸਿਰਫ਼ ਮਨੋਰੰਜਨ ਲਈ)${urlLine}`;
+    openModal('🔗 ਦੋਸਤਾਂ ਨਾਲ ਸਾਂਝਾ ਕਰੋ', `
+      <p style="font-size:0.88rem;color:var(--ink-body);margin-top:0">ਇਹ ਸੁਨੇਹਾ ਕਾਪੀ ਕਰਕੇ WhatsApp ਜਾਂ ਦੋਸਤਾਂ ਨੂੰ ਭੇਜੋ:</p>
+      <textarea class="share-box" id="share-text" readonly></textarea>
+      <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+        <button class="btn btn-primary" id="btn-copy-share">📋 ਸੁਨੇਹਾ ਕਾਪੀ ਕਰੋ</button>
+      </div>
+      <div style="margin-top:16px;padding:12px;border-radius:14px;background:var(--surface-alt);border:1.5px solid var(--border);font-size:0.82rem;color:var(--ink-muted)">
+        <strong style="color:var(--ink)">💡 ਜਨਤਕ ਲਿੰਕ ਕਿਵੇਂ ਬਣਾਈਏ?</strong><br>
+        ਇਸ ਇਕੱਲੀ HTML ਫਾਈਲ (<code>punjabi-khed-mela.html</code>) ਨੂੰ ਤੁਸੀਂ <b>GitHub Pages</b> ਜਾਂ <b>Netlify Drop</b> ਉੱਤੇ ਮੁਫ਼ਤ ਅਪਲੋਡ ਕਰਕੇ ਸਿੱਧਾ ਇੱਕ ਲਿੰਕ ਬਣਾ ਕੇ ਦੋਸਤਾਂ ਨਾਲ ਸਾਂਝਾ ਕਰ ਸਕਦੇ ਹੋ — ਬਿਨਾਂ ਕਿਸੇ ਖਰਚੇ ਦੇ!
+      </div>
+    `);
+    document.getElementById('share-text').value = msg;
+    document.getElementById('btn-copy-share').addEventListener('click', async () => {
+      const box = document.getElementById('share-text');
+      box.select();
+      try {
+        await navigator.clipboard.writeText(box.value);
+        sfx.good(); showToast('📋 ਸੁਨੇਹਾ ਕਾਪੀ ਹੋ ਗਿਆ!');
+      } catch {
+        try { document.execCommand('copy'); sfx.good(); showToast('📋 ਸੁਨੇਹਾ ਕਾਪੀ ਹੋ ਗਿਆ!'); }
+        catch { showToast('ਸੁਨੇਹਾ ਚੁਣਿਆ ਗਿਆ ਹੈ — Ctrl+C ਨਾਲ ਕਾਪੀ ਕਰੋ।'); }
+      }
+    });
+  }
+  document.getElementById('btn-share-hero').addEventListener('click', openShareModal);
+  document.getElementById('foot-share').addEventListener('click', openShareModal);
+
+  // About modal
+  document.getElementById('foot-about').addEventListener('click', () => {
+    sfx.tap();
+    openModal('ℹ️ ਗੇਮ ਬਾਰੇ ਤੇ ਪਾਰਦਰਸ਼ਤਾ', `
+      <ul style="font-size:0.9rem;color:var(--ink-body);padding-left:20px;line-height:1.7">
+        <li><b>100% ਮੁਫ਼ਤ ਮਨੋਰੰਜਨ:</b> ਇਸ ਵੈੱਬ ਗੇਮ ਵਿੱਚ ਕੋਈ ਅਸਲ ਪੈਸਾ, QR ਡਿਪਾਜ਼ਿਟ, ਸੱਟਾ, ਦਾਅ ਜਾਂ ਪੈਸੇ ਕਢਵਾਉਣ (withdrawal) ਦੀ ਸੁਵਿਧਾ ਨਹੀਂ ਹੈ।</li>
+        <li><b>ਵਰਚੁਅਲ ਸਿੱਕੇ:</b> ਇੱਥੋਂ ਦੇ ਸਿੱਕਿਆਂ ਦੀ ਕੋਈ ਅਸਲ ਕੀਮਤ ਨਹੀਂ ਹੈ। ਇਹ ਸਿਰਫ਼ ਖੇਡਾਂ ਦੇ ਅੰਦਰ ਥੀਮ ਅਨਲੌਕ ਕਰਨ ਅਤੇ ਮਜ਼ੇ ਲਈ ਹਨ।</li>
+        <li><b>ਪਾਰਦਰਸ਼ਤਾ:</b> ਜਦੋਂ ਤੁਸੀਂ ਇਸ ਫਾਈਲ ਨੂੰ ਵੈੱਬ ਉੱਤੇ ਹੋਸਟ ਕਰੋ, ਤਾਂ ਹਮੇਸ਼ਾ ਫੁੱਟਰ ਵਿੱਚ ਆਪਣਾ/ਟੀਮ ਦਾ ਸੱਚਾ ਨਾਮ ਤੇ ਸੰਪਰਕ ਜਾਣਕਾਰੀ ਲਿਖਣਾ ਇੱਕ ਚੰਗਾ ਤੇ ਭਰੋਸੇਮੰਦ ਅਭਿਆਸ ਹੈ।</li>
+        <li><b>ਨਿੱਜਤਾ:</b> ਸਾਰਾ ਡਾਟਾ (ਨਾਮ, ਸਕੋਰ, ਬੈਜ) ਸਿਰਫ਼ ਤੁਹਾਡੇ ਆਪਣੇ ਬ੍ਰਾਊਜ਼ਰ (<code>localStorage</code>) ਵਿੱਚ ਸੇਵ ਹੁੰਦਾ ਹੈ; ਕਿਤੇ ਬਾਹਰ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ।</li>
+      </ul>
+    `);
+  });
+
+  // Reset modal
+  document.getElementById('foot-reset').addEventListener('click', () => {
+    sfx.tap();
+    openModal('⚠️ ਸਾਰਾ ਡਾਟਾ ਰੀਸੈਟ ਕਰੀਏ?', `
+      <p style="font-size:0.92rem;color:var(--ink-body)">ਕੀ ਤੁਸੀਂ ਪੱਕਾ ਆਪਣਾ ਸਾਰਾ ਲੋਕਲ ਸਕੋਰ, ਬੈਜ ਅਤੇ ਥੀਮ ਰੀਸੈਟ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?</p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px">
+        <button class="btn btn-soft btn-sm" id="rst-cancel">ਨਹੀਂ, ਵਾਪਸ</button>
+        <button class="btn btn-accent btn-sm" id="rst-yes">ਹਾਂ, ਰੀਸੈਟ ਕਰੋ</button>
+      </div>
+    `);
+    document.getElementById('rst-cancel').addEventListener('click', closeModal);
+    document.getElementById('rst-yes').addEventListener('click', () => {
+      state = defaultState();
+      saveState();
+      triScore = { 1: 0, 2: 0 };
+      renderHeader();
+      renderGameCards();
+      openView('hub');
+      closeModal();
+      showToast('ਸਾਰਾ ਡਾਟਾ ਰੀਸੈਟ ਹੋ ਗਿਆ।');
+    });
+  });
+
+  /* =========================================================
+     INIT
+  ========================================================= */
+  renderHeader();
+  renderGameCards();
+})();
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6e035ec8bb9d04c',t:'MTc5Nzk1Mzg3NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6e035ec8bb9d04c',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
